@@ -1,0 +1,29 @@
+<UserControl
+	x:Class="dnSpy.Documents.Tabs.DocViewer.WaitAdorner"
+	x:ClassModifier="internal" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="clr-namespace:dnSpy.Properties" xmlns:docviewer="clr-namespace:dnSpy.Documents.Tabs.DocViewer">
+	<Border
+		Background="{DynamicResource DecompilerTextViewWaitAdornerBackground}"
+		TextBlock.Foreground="{DynamicResource DecompilerTextViewWaitAdornerForeground}">
+		<StackPanel
+			HorizontalAlignment="Center"
+			VerticalAlignment="Center">
+			<TextBlock
+				Name="textBlock"
+				FontSize="14pt"
+				HorizontalAlignment="Center" />
+			<ProgressBar
+				Name="progressBar"
+				IsIndeterminate="True"
+				Height="16"
+				MinWidth="200"
+				Margin="0 4"
+				HorizontalAlignment="Center" />
+			<Button
+				Name="button"
+				Style="{StaticResource DialogButton}"
+				HorizontalAlignment="Center"
+				Content="{x:Static p:dnSpy_Resources.DecompileCancelButton}"
+				Click="button_Click" />
+		</StackPanel>
+	</Border>
+</UserControl>

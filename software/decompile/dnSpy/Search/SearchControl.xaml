@@ -1,0 +1,140 @@
+<UserControl
+	x:Class="dnSpy.Search.SearchControl"
+	x:ClassModifier="internal" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="clr-namespace:dnSpy.Properties" xmlns:local="clr-namespace:dnSpy.Search" xmlns:mvvm="clr-namespace:dnSpy.Contracts.MVVM;assembly=dnSpy.Contracts.DnSpy" xmlns:img="clr-namespace:dnSpy.Contracts.Images;assembly=dnSpy.Contracts.DnSpy">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<DataTemplate
+				DataType="{x:Type local:SearchTypeVM}"
+				x:Key="{DataTemplateKey {x:Type local:SearchTypeVM}}">
+				<Grid
+					Background="#00FFFFFF"
+					ToolTip="{Binding ToolTip}">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							Width="Auto" />
+						<ColumnDefinition
+							Width="*" />
+					</Grid.ColumnDefinitions>
+					<img:DsImage
+						Grid.Column="0"
+						Margin="0 0 4 0"
+						ImageReference="{Binding Image}" />
+					<TextBlock
+						Grid.Column="1"
+						HorizontalAlignment="Stretch"
+						Text="{Binding Name}" />
+				</Grid>
+			</DataTemplate>
+			<local:BooleanToThicknessConverter
+				x:Key="BooleanToThicknessConverter" />
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				Height="Auto" />
+			<RowDefinition
+				Height="*" />
+		</Grid.RowDefinitions>
+		<Grid
+			Row="0">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition
+					Width="*" />
+				<ColumnDefinition
+					Width="Auto" />
+				<ColumnDefinition
+					Width="Auto" />
+				<ColumnDefinition
+					Width="Auto" />
+				<ColumnDefinition
+					Width="Auto" />
+			</Grid.ColumnDefinitions>
+			<Grid.RowDefinitions>
+				<RowDefinition
+					Height="Auto" />
+				<RowDefinition
+					Height="Auto" />
+			</Grid.RowDefinitions>
+			<TextBox
+				Name="searchTextBox"
+				Grid.Row="0"
+				Grid.Column="0"
+				VerticalAlignment="Stretch"
+				Margin="0 0 5 0"
+				Text="{Binding SearchText, ValidatesOnDataErrors=True, ValidatesOnExceptions=True, UpdateSourceTrigger=PropertyChanged}" />
+			<Expander
+				Name="expander"
+				Grid.Row="0"
+				Grid.Column="1"
+				VerticalContentAlignment="Center"
+				IsExpanded="False"
+				Header="{x:Static p:dnSpy_Resources.SearchWindow_Options}" />
+			<Label
+				Grid.Row="0"
+				Grid.Column="2"
+				VerticalContentAlignment="Center"
+				Content="{x:Static p:dnSpy_Resources.SearchWindow_SearchFor}" />
+			<ComboBox
+				Grid.Row="0"
+				Grid.Column="3"
+				Width="130"
+				Margin="1 1 0 1"
+				HorizontalAlignment="Stretch"
+				VerticalContentAlignment="Center"
+				ItemsSource="{Binding SearchTypeVMs}"
+				SelectedItem="{Binding SelectedSearchTypeVM}"
+				img:DsImage.BackgroundBrush="{Binding Background, RelativeSource={RelativeSource Self}}" />
+			<ComboBox
+				Grid.Row="0"
+				Grid.Column="4"
+				Width="130"
+				Margin="1"
+				HorizontalAlignment="Stretch"
+				VerticalContentAlignment="Center"
+				ItemsSource="{Binding SearchLocationVM.Items}"
+				SelectedIndex="{Binding SearchLocationVM.SelectedIndex}" />
+			<WrapPanel
+				Grid.Row="1"
+				Grid.ColumnSpan="5"
+				Margin="2 0 2 2"
+				Orientation="Horizontal"
+				Visibility="{Binding IsExpanded, ElementName=expander, Converter={StaticResource BooleanToVisibilityConverter}}">
+				<CheckBox
+					Margin="0 5 5 0"
+					Content="{x:Static p:dnSpy_Resources.SearchWindow_MatchWholeWords}"
+					IsChecked="{Binding SearchSettings.MatchWholeWords}" />
+				<CheckBox
+					Margin="0 5 5 0"
+					Content="{x:Static p:dnSpy_Resources.SearchWindow_CaseSensitiveSearch}"
+					IsChecked="{Binding SearchSettings.CaseSensitive}" />
+				<CheckBox
+					Margin="0 5 5 0"
+					Content="{x:Static p:dnSpy_Resources.SearchWindow_MatchAny}"
+					IsChecked="{Binding SearchSettings.MatchAnySearchTerm}" />
+				<CheckBox
+					Margin="0 5 5 0"
+					Content="{x:Static p:dnSpy_Resources.SearchWindow_DecompileResources}"
+					IsChecked="{Binding SearchSettings.SearchDecompiledData}" />
+				<CheckBox
+					Margin="0 5 5 0"
+					Content="{x:Static p:dnSpy_Resources.SearchWindow_SearchFrameworkAssemblies}"
+					IsChecked="{Binding SearchSettings.SearchFrameworkAssemblies}" />
+			</WrapPanel>
+		</Grid>
+		<ListBox
+			Name="searchListBox"
+			Grid.Row="1"
+			SelectionMode="Single"
+			VirtualizingPanel.IsVirtualizing="True"
+			VirtualizingPanel.VirtualizationMode="Standard"
+			mvvm:AutomationPeerMemoryLeakWorkaround.Initialize="True"
+			BorderBrush="{DynamicResource CommonControlsTextBoxBorderError}"
+			HorizontalContentAlignment="Stretch"
+			BorderThickness="{Binding TooManyResults, Converter={StaticResource BooleanToThicknessConverter}, ConverterParameter=1|0}"
+			img:DsImage.BackgroundBrush="{Binding Background, RelativeSource={RelativeSource Self}}"
+			ItemsSource="{Binding SearchResultsCollectionView}"
+			SelectedItem="{Binding SelectedSearchResult}"
+			MouseDoubleClick="searchListBox_MouseDoubleClick" />
+	</Grid>
+</UserControl>

@@ -1,0 +1,34 @@
+﻿using System;
+
+namespace MS.Internal.Interop
+{
+	// Token: 0x02000097 RID: 151
+	[Flags]
+	internal enum SHCONTF
+	{
+		// Token: 0x04000A49 RID: 2633
+		CHECKING_FOR_CHILDREN = 16,
+		// Token: 0x04000A4A RID: 2634
+		FOLDERS = 32,
+		// Token: 0x04000A4B RID: 2635
+		NONFOLDERS = 64,
+		// Token: 0x04000A4C RID: 2636
+		INCLUDEHIDDEN = 128,
+		// Token: 0x04000A4D RID: 2637
+		INIT_ON_FIRST_NEXT = 256,
+		// Token: 0x04000A4E RID: 2638
+		NETPRINTERSRCH = 512,
+		// Token: 0x04000A4F RID: 2639
+		SHAREABLE = 1024,
+		// Token: 0x04000A50 RID: 2640
+		STORAGE = 2048,
+		// Token: 0x04000A51 RID: 2641
+		NAVIGATION_ENUM = 4096,
+		// Token: 0x04000A52 RID: 2642
+		FASTITEMS = 8192,
+		// Token: 0x04000A53 RID: 2643
+		FLATLIST = 16384,
+		// Token: 0x04000A54 RID: 2644
+		ENABLE_ASYNC = 32768
+	}
+}

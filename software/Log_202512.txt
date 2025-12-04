@@ -1,0 +1,60 @@
+2025-01-02 오후 2:52:47Begin
+2025-01-02 오후 2:52:49Initialize device
+2025-01-02 오후 2:52:55Spectroscopy ccd initialized.
+2025-01-02 오후 2:52:55Image CCD initialized.
+2025-01-02 오후 2:52:56Imaging ccd initialized.
+2025-01-02 오후 2:52:56Motor serial port connected.
+2025-01-02 오후 2:52:56Can not found connected stage.
+2025-01-02 오후 2:53:08Move laser filter motor
+2025-01-02 오후 2:53:08Move beam splitter motor
+2025-01-02 오후 2:53:08Motor initialized.
+2025-01-02 오후 2:53:08Stage initialization failed.
+2025-01-02 오후 2:53:09Auto calibration
+2025-01-02 오후 2:53:09Auto calibration
+2025-01-02 오후 2:53:09Reset calibration
+2025-01-02 오후 2:53:09MoveHomeAllAxis
+2025-01-02 오후 2:53:15SetSysParam
+2025-01-02 오후 2:53:15MoveNDFilter
+2025-01-02 오후 2:53:15MotorMove
+2025-01-02 오후 2:53:15SetCmdPos
+2025-01-02 오후 2:53:15MovePinHole
+2025-01-02 오후 2:53:15MoveLaserFilter
+2025-01-02 오후 2:53:15MoveBeamSplitter
+2025-01-02 오후 2:53:17UpdateParameter and SetupSpectorscopyCCD
+2025-01-02 오후 2:53:17Cooling CCD
+2025-01-02 오후 2:54:34blsCooled = true
+2025-01-02 오후 2:54:35Auto Calibration
+2025-01-02 오후 2:54:35AcquireSingle
+2025-01-02 오후 2:54:36Check Peak Position
+2025-01-02 오후 2:54:36Max = 2586
+2025-01-02 오후 2:54:36PeakIndex = 788
+2025-01-02 오후 2:54:36MoveGrating -4986
+2025-01-02 오후 2:54:36AcquireSingle
+2025-01-02 오후 2:54:36Check Peak Position
+2025-01-02 오후 2:54:36Max = 2602
+2025-01-02 오후 2:54:36PeakIndex = 523
+2025-01-02 오후 2:54:36MoveGrating -216
+2025-01-02 오후 2:54:36AcquireSingle
+2025-01-02 오후 2:54:37Check Peak Position
+2025-01-02 오후 2:54:37Max = 2601
+2025-01-02 오후 2:54:37PeakIndex = 510
+2025-01-02 오후 2:54:37MoveGrating 18
+2025-01-02 오후 2:54:37AcquireSingle
+2025-01-02 오후 2:54:37Check Peak Position
+2025-01-02 오후 2:54:37Max = 2608
+2025-01-02 오후 2:54:37PeakIndex = 511
+2025-01-02 오후 2:54:37GetCurrentPos
+2025-01-02 오후 2:54:37Set Grating Offset
+2025-01-02 오후 2:54:37ccd 설정 값 복구
+2025-01-02 오후 2:54:37각 filter motor 원래 위치로 복귀
+2025-01-02 오후 2:54:38X Axis Data Reset
+2025-01-02 오후 2:54:48Peak information : 6.9,90.5,191.36,240.59,512.02,644.47,920.44,
+2025-01-02 오후 2:54:48Target peak is centered.
+2025-01-02 오후 2:54:50X calibration
+2025-01-02 오후 2:54:51Done auto calibration.
+2025-01-02 오후 2:54:51System initialized.
+2025-01-02 오후 2:54:51Play imaging ccd
+2025-01-02 오후 2:56:24Change current lens
+2025-01-02 오후 3:04:19Stop imaging ccd
+2025-01-02 오후 3:04:20Play imaging ccd
+2025-01-02 오후 9:29:04End

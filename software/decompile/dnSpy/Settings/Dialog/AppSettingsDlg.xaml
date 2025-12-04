@@ -1,0 +1,579 @@
+<ctrls:WindowBase
+	x:Class="dnSpy.Settings.Dialog.AppSettingsDlg"
+	x:ClassModifier="internal" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:dnSpy.Settings.Dialog" xmlns:ctrls="clr-namespace:dnSpy.Contracts.Controls;assembly=dnSpy.Contracts.DnSpy" xmlns:img="clr-namespace:dnSpy.Contracts.Images;assembly=dnSpy.Contracts.DnSpy" xmlns:p="clr-namespace:dnSpy.Properties"
+	Style="{StaticResource DialogWindowStyle}"
+	WindowStartupLocation="CenterOwner"
+	MinHeight="300"
+	MinWidth="650"
+	Title="{x:Static p:dnSpy_Resources.OptionsTitle}"
+	Height="500"
+	Width="850">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<Style
+				TargetType="{x:Type CheckBox}"
+				x:Key="{x:Type CheckBox}">
+				<Setter
+					Property="FrameworkElement.FocusVisualStyle"
+					Value="{StaticResource FocusVisual}" />
+				<Setter
+					Property="Foreground"
+					Value="{DynamicResource CommonControlsCheckBoxText}" />
+				<Setter
+					Property="HorizontalContentAlignment"
+					Value="Stretch" />
+				<Setter
+					Property="VerticalContentAlignment"
+					Value="Center" />
+				<Setter
+					Property="Template">
+					<Setter.Value>
+						<ControlTemplate
+							TargetType="{x:Type CheckBox}">
+							<Grid
+								Name="templateRoot">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										Width="Auto" />
+									<ColumnDefinition
+										Width="Auto" />
+									<ColumnDefinition
+										Width="*" />
+								</Grid.ColumnDefinitions>
+								<Grid
+									SnapsToDevicePixels="True"
+									Width="16"
+									Height="16"
+									HorizontalAlignment="Left"
+									VerticalAlignment="Center">
+									<Border
+										Name="checkBoxBorder"
+										BorderThickness="1"
+										Background="{DynamicResource CommonControlsCheckBoxBackground}"
+										BorderBrush="{DynamicResource CommonControlsCheckBoxBorder}" />
+									<Grid
+										Name="markGrid">
+										<Path
+											Name="optionMark"
+											Stretch="Uniform"
+											Margin="3,1,2,2"
+											Fill="{DynamicResource CommonControlsCheckBoxGlyph}"
+											Data="M6.22,11.02 C6.22,11.02 2.5,7.24 2.5,7.24 C2.5,7.24 4.05,5.71 4.05,5.71 C4.05,5.71 5.97,7.65 5.97,7.65 C5.97,7.65 10.52,1.38 10.52,1.38 C10.52,1.38 13.19,1.38 13.19,1.38 C13.19,1.38 6.22,11.02 6.22,11.02 C6.22,11.02 6.22,11.02 6.22,11.02"
+											Visibility="Collapsed"
+											Width="9"
+											Height="8" />
+										<Rectangle
+											Name="indeterminateMark"
+											Margin="3"
+											Fill="{DynamicResource CommonControlsCheckBoxGlyph}"
+											Visibility="Hidden" />
+									</Grid>
+								</Grid>
+								<Border
+									Name="paddingBorder"
+									Grid.Column="1"
+									Background="#00FFFFFF"
+									Width="6"
+									Visibility="Collapsed" />
+								<local:ContentConverterPresenter
+									RecognizesAccessKey="True"
+									Grid.Column="2"
+									Text="{TemplateBinding Content}"
+									Margin="{TemplateBinding Padding}"
+									SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+									HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+									VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+									Focusable="False"
+									OwnerControl="{Binding Mode=OneTime, RelativeSource={RelativeSource TemplatedParent}}"
+									ContentConverter="{Binding Path=(local:ContentConverterProperties.ContentConverter), RelativeSource={RelativeSource Self}}"
+									ContentConverterVersion="{Binding Path=(local:ContentConverterProperties.ContentConverterVersion), RelativeSource={RelativeSource Self}}" />
+							</Grid>
+							<ControlTemplate.Triggers>
+								<Trigger
+									Property="HasContent"
+									Value="True">
+									<Setter
+										Property="Padding"
+										Value="0,1,0,0" />
+									<Setter
+										TargetName="paddingBorder"
+										Property="Visibility"
+										Value="Visible" />
+								</Trigger>
+								<Trigger
+									Property="ToggleButton.IsChecked"
+									Value="true">
+									<Setter
+										TargetName="optionMark"
+										Property="Visibility"
+										Value="Visible" />
+								</Trigger>
+								<Trigger
+									Property="ToggleButton.IsChecked"
+									Value="{x:Null}">
+									<Setter
+										TargetName="indeterminateMark"
+										Property="Visibility"
+										Value="Visible" />
+								</Trigger>
+								<Trigger
+									Property="IsEnabled"
+									Value="False">
+									<Setter
+										TargetName="checkBoxBorder"
+										Value="{DynamicResource CommonControlsCheckBoxBackgroundDisabled}"
+										Property="Background" />
+									<Setter
+										TargetName="checkBoxBorder"
+										Value="{DynamicResource CommonControlsCheckBoxBorderDisabled}"
+										Property="BorderBrush" />
+									<Setter
+										TargetName="optionMark"
+										Value="{DynamicResource CommonControlsCheckBoxGlyphDisabled}"
+										Property="Fill" />
+									<Setter
+										Value="{DynamicResource CommonControlsCheckBoxTextDisabled}"
+										Property="Foreground" />
+								</Trigger>
+								<Trigger
+									Property="UIElement.IsFocused"
+									Value="True">
+									<Setter
+										TargetName="checkBoxBorder"
+										Value="{DynamicResource CommonControlsCheckBoxBackgroundFocused}"
+										Property="Background" />
+									<Setter
+										TargetName="checkBoxBorder"
+										Value="{DynamicResource CommonControlsCheckBoxBorderFocused}"
+										Property="BorderBrush" />
+									<Setter
+										TargetName="optionMark"
+										Value="{DynamicResource CommonControlsCheckBoxGlyphFocused}"
+										Property="Fill" />
+									<Setter
+										Value="{DynamicResource CommonControlsCheckBoxTextFocused}"
+										Property="Foreground" />
+								</Trigger>
+								<Trigger
+									Property="UIElement.IsMouseOver"
+									Value="True">
+									<Setter
+										TargetName="checkBoxBorder"
+										Value="{DynamicResource CommonControlsCheckBoxBackgroundHover}"
+										Property="Background" />
+									<Setter
+										TargetName="checkBoxBorder"
+										Value="{DynamicResource CommonControlsCheckBoxBorderHover}"
+										Property="BorderBrush" />
+									<Setter
+										TargetName="optionMark"
+										Value="{DynamicResource CommonControlsCheckBoxGlyphHover}"
+										Property="Fill" />
+									<Setter
+										Value="{DynamicResource CommonControlsCheckBoxTextHover}"
+										Property="Foreground" />
+								</Trigger>
+								<Trigger
+									Property="IsPressed"
+									Value="True">
+									<Setter
+										TargetName="checkBoxBorder"
+										Value="{DynamicResource CommonControlsCheckBoxBackgroundPressed}"
+										Property="Background" />
+									<Setter
+										TargetName="checkBoxBorder"
+										Value="{DynamicResource CommonControlsCheckBoxBorderPressed}"
+										Property="BorderBrush" />
+									<Setter
+										TargetName="optionMark"
+										Value="{DynamicResource CommonControlsCheckBoxGlyphPressed}"
+										Property="Fill" />
+									<Setter
+										Value="{DynamicResource CommonControlsCheckBoxTextPressed}"
+										Property="Foreground" />
+								</Trigger>
+							</ControlTemplate.Triggers>
+						</ControlTemplate>
+					</Setter.Value>
+				</Setter>
+			</Style>
+			<Style
+				TargetType="{x:Type Label}"
+				x:Key="{x:Type Label}">
+				<Setter
+					Property="Foreground"
+					Value="{DynamicResource SystemColorsControlText}" />
+				<Setter
+					Property="Background"
+					Value="#00FFFFFF" />
+				<Setter
+					Property="Padding"
+					Value="5" />
+				<Setter
+					Property="HorizontalContentAlignment"
+					Value="Left" />
+				<Setter
+					Property="VerticalContentAlignment"
+					Value="Top" />
+				<Setter
+					Property="Template">
+					<Setter.Value>
+						<ControlTemplate
+							TargetType="{x:Type Label}">
+							<Border
+								Background="{TemplateBinding Background}"
+								BorderThickness="{TemplateBinding BorderThickness}"
+								BorderBrush="{TemplateBinding BorderBrush}"
+								Padding="{TemplateBinding Padding}"
+								SnapsToDevicePixels="true">
+								<local:ContentConverterPresenter
+									HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+									VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+									Text="{TemplateBinding Content}"
+									RecognizesAccessKey="True"
+									SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+									OwnerControl="{Binding Mode=OneTime, RelativeSource={RelativeSource TemplatedParent}}"
+									ContentConverter="{Binding Path=(local:ContentConverterProperties.ContentConverter), RelativeSource={RelativeSource Self}}"
+									ContentConverterVersion="{Binding Path=(local:ContentConverterProperties.ContentConverterVersion), RelativeSource={RelativeSource Self}}" />
+							</Border>
+							<ControlTemplate.Triggers>
+								<Trigger
+									Property="IsEnabled"
+									Value="false">
+									<Setter
+										Value="{DynamicResource SystemColorsGrayText}"
+										Property="Foreground" />
+								</Trigger>
+							</ControlTemplate.Triggers>
+						</ControlTemplate>
+					</Setter.Value>
+				</Setter>
+			</Style>
+			<Style
+				TargetType="{x:Type GroupBox}"
+				x:Key="{x:Type GroupBox}">
+				<Setter
+					Property="BorderBrush"
+					Value="{DynamicResource GroupBoxBorderBrush}" />
+				<Setter
+					Property="BorderThickness"
+					Value="2" />
+				<Setter
+					Property="Template">
+					<Setter.Value>
+						<ControlTemplate
+							TargetType="{x:Type GroupBox}">
+							<Grid
+								SnapsToDevicePixels="true">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										Width="6" />
+									<ColumnDefinition
+										Width="Auto" />
+									<ColumnDefinition
+										Width="*" />
+									<ColumnDefinition
+										Width="6" />
+								</Grid.ColumnDefinitions>
+								<Grid.RowDefinitions>
+									<RowDefinition
+										Height="Auto" />
+									<RowDefinition
+										Height="Auto" />
+									<RowDefinition
+										Height="*" />
+									<RowDefinition
+										Height="6" />
+								</Grid.RowDefinitions>
+								<Border
+									CornerRadius="4"
+									Grid.Row="1"
+									Grid.RowSpan="3"
+									Grid.Column="0"
+									Grid.ColumnSpan="4"
+									BorderThickness="{TemplateBinding BorderThickness}"
+									BorderBrush="#00FFFFFF"
+									Background="{TemplateBinding Background}" />
+								<Border
+									CornerRadius="4"
+									Grid.Row="1"
+									Grid.RowSpan="3"
+									Grid.ColumnSpan="4"
+									BorderThickness="{TemplateBinding BorderThickness}"
+									BorderBrush="{TemplateBinding BorderBrush}">
+									<UIElement.OpacityMask>
+										<MultiBinding
+											ConverterParameter="7"
+											Converter="{StaticResource BorderGapMaskConverter}">
+											<Binding
+												ElementName="Header"
+												Path="ActualWidth" />
+											<Binding
+												Path="ActualWidth"
+												RelativeSource="{RelativeSource Self}" />
+											<Binding
+												Path="ActualHeight"
+												RelativeSource="{RelativeSource Self}" />
+										</MultiBinding>
+									</UIElement.OpacityMask>
+								</Border>
+								<Border
+									Name="Header"
+									Padding="3,1,3,1"
+									Grid.Row="0"
+									Grid.RowSpan="2"
+									Grid.Column="1">
+									<local:ContentConverterPresenter
+										ContentSource="Header"
+										RecognizesAccessKey="True"
+										Text="{TemplateBinding Header}"
+										SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+										OwnerControl="{Binding Mode=OneTime, RelativeSource={RelativeSource TemplatedParent}}"
+										ContentConverter="{Binding Path=(local:ContentConverterProperties.ContentConverter), RelativeSource={RelativeSource Self}}"
+										ContentConverterVersion="{Binding Path=(local:ContentConverterProperties.ContentConverterVersion), RelativeSource={RelativeSource Self}}" />
+								</Border>
+								<ContentPresenter
+									Grid.Row="2"
+									Grid.Column="1"
+									Grid.ColumnSpan="2"
+									Margin="{TemplateBinding Padding}"
+									SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+							</Grid>
+						</ControlTemplate>
+					</Setter.Value>
+				</Setter>
+			</Style>
+			<Style
+				TargetType="{x:Type ButtonBase}"
+				x:Key="BaseButtonStyle">
+				<Setter
+					Property="FrameworkElement.FocusVisualStyle"
+					Value="{x:Null}" />
+				<Setter
+					Property="Background"
+					Value="{DynamicResource CommonControlsButton}" />
+				<Setter
+					Property="BorderBrush"
+					Value="{DynamicResource CommonControlsButtonBorder}" />
+				<Setter
+					Property="Foreground"
+					Value="{DynamicResource CommonControlsButtonText}" />
+				<Setter
+					Property="BorderThickness"
+					Value="1" />
+				<Setter
+					Property="HorizontalContentAlignment"
+					Value="Center" />
+				<Setter
+					Property="VerticalContentAlignment"
+					Value="Center" />
+				<Setter
+					Property="Padding"
+					Value="1" />
+				<Setter
+					Property="Template">
+					<Setter.Value>
+						<ControlTemplate
+							TargetType="{x:Type ButtonBase}">
+							<Border
+								BorderThickness="{TemplateBinding BorderThickness}"
+								Background="{TemplateBinding Background}"
+								BorderBrush="{TemplateBinding BorderBrush}"
+								SnapsToDevicePixels="True">
+								<local:ContentConverterPresenter
+									RecognizesAccessKey="True"
+									Text="{TemplateBinding Content}"
+									Margin="{TemplateBinding Padding}"
+									SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+									HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+									VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+									Focusable="False"
+									OwnerControl="{Binding Mode=OneTime, RelativeSource={RelativeSource TemplatedParent}}"
+									ContentConverter="{Binding Path=(local:ContentConverterProperties.ContentConverter), RelativeSource={RelativeSource Self}}"
+									ContentConverterVersion="{Binding Path=(local:ContentConverterProperties.ContentConverterVersion), RelativeSource={RelativeSource Self}}" />
+							</Border>
+						</ControlTemplate>
+					</Setter.Value>
+				</Setter>
+				<Style.Triggers>
+					<Trigger
+						Property="Button.IsDefaulted"
+						Value="True">
+						<Setter
+							Property="Background"
+							Value="{DynamicResource CommonControlsButtonDefault}" />
+						<Setter
+							Property="Foreground"
+							Value="{DynamicResource CommonControlsButtonDefaultText}" />
+						<Setter
+							Property="BorderBrush"
+							Value="{DynamicResource CommonControlsButtonBorderDefault}" />
+					</Trigger>
+					<Trigger
+						Property="UIElement.IsKeyboardFocused"
+						Value="True">
+						<Setter
+							Property="Background"
+							Value="{DynamicResource CommonControlsButtonFocused}" />
+						<Setter
+							Property="Foreground"
+							Value="{DynamicResource CommonControlsButtonFocusedText}" />
+						<Setter
+							Property="BorderBrush"
+							Value="{DynamicResource CommonControlsButtonBorderFocused}" />
+					</Trigger>
+					<Trigger
+						Property="UIElement.IsMouseOver"
+						Value="True">
+						<Setter
+							Property="Background"
+							Value="{DynamicResource CommonControlsButtonHover}" />
+						<Setter
+							Property="Foreground"
+							Value="{DynamicResource CommonControlsButtonHoverText}" />
+						<Setter
+							Property="BorderBrush"
+							Value="{DynamicResource CommonControlsButtonBorderHover}" />
+					</Trigger>
+					<Trigger
+						Property="IsPressed"
+						Value="True">
+						<Setter
+							Property="Background"
+							Value="{DynamicResource CommonControlsButtonPressed}" />
+						<Setter
+							Property="Foreground"
+							Value="{DynamicResource CommonControlsButtonPressedText}" />
+						<Setter
+							Property="BorderBrush"
+							Value="{DynamicResource CommonControlsButtonBorderPressed}" />
+					</Trigger>
+					<Trigger
+						Property="IsEnabled"
+						Value="False">
+						<Setter
+							Property="Background"
+							Value="{DynamicResource CommonControlsButtonDisabled}" />
+						<Setter
+							Property="Foreground"
+							Value="{DynamicResource CommonControlsButtonDisabledText}" />
+						<Setter
+							Property="BorderBrush"
+							Value="{DynamicResource CommonControlsButtonBorderDisabled}" />
+					</Trigger>
+				</Style.Triggers>
+			</Style>
+			<Style
+				BasedOn="{StaticResource BaseButtonStyle}"
+				TargetType="{x:Type ToggleButton}"
+				x:Key="{x:Type ToggleButton}" />
+			<Style
+				BasedOn="{StaticResource BaseButtonStyle}"
+				TargetType="{x:Type RepeatButton}"
+				x:Key="{x:Type RepeatButton}">
+				<Setter
+					Property="Stylus.IsPressAndHoldEnabled"
+					Value="false" />
+			</Style>
+			<Style
+				BasedOn="{StaticResource BaseButtonStyle}"
+				TargetType="{x:Type Button}"
+				x:Key="{x:Type Button}" />
+			<Style
+				BasedOn="{StaticResource BaseButtonStyle}"
+				TargetType="{x:Type Button}"
+				x:Key="ButtonResource" />
+			<Style
+				TargetType="{x:Type ctrls:TextControl}"
+				x:Key="{x:Type ctrls:TextControl}">
+				<Setter
+					Property="Template">
+					<Setter.Value>
+						<ControlTemplate
+							TargetType="{x:Type ctrls:TextControl}">
+							<local:ContentConverterPresenter
+								RecognizesAccessKey="True"
+								Margin="{TemplateBinding Padding}"
+								Text="{TemplateBinding Content}"
+								SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+								HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+								VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+								Focusable="False"
+								OwnerControl="{Binding Mode=OneTime, RelativeSource={RelativeSource TemplatedParent}}"
+								ContentConverter="{Binding Path=(local:ContentConverterProperties.ContentConverter), RelativeSource={RelativeSource Self}}"
+								ContentConverterVersion="{Binding Path=(local:ContentConverterProperties.ContentConverterVersion), RelativeSource={RelativeSource Self}}" />
+						</ControlTemplate>
+					</Setter.Value>
+				</Setter>
+			</Style>
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				Height="*" />
+			<RowDefinition
+				Height="Auto" />
+		</Grid.RowDefinitions>
+		<Grid
+			Row="0"
+			Margin="5 5 5 0">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition
+					Width="250" />
+				<ColumnDefinition
+					Width="*" />
+			</Grid.ColumnDefinitions>
+			<Grid
+				Column="0">
+				<Grid.RowDefinitions>
+					<RowDefinition
+						Height="Auto" />
+					<RowDefinition
+						Height="*" />
+				</Grid.RowDefinitions>
+				<TextBox
+					Name="searchTextBox"
+					Grid.Row="0"
+					Margin="0 0 0 0"
+					Text="{Binding SearchText, ValidatesOnDataErrors=True, ValidatesOnExceptions=True, UpdateSourceTrigger=PropertyChanged}" />
+				<ContentPresenter
+					Name="treeViewContentPresenter"
+					Grid.Row="1"
+					Margin="0 5 0 0"
+					Content="{Binding TreeViewUIObject}" />
+			</Grid>
+			<ContentPresenter
+				Grid.Column="1"
+				Margin="5 0 5 0"
+				img:DsImage.BackgroundBrush="{DynamicResource AppSettingsTreeViewBackground}"
+				Content="{Binding ElementName=treeViewContentPresenter, Path=Content.SelectedItem.Data.UIObject}" />
+		</Grid>
+		<Grid
+			Row="1"
+			Margin="5">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition
+					Width="*" />
+				<ColumnDefinition
+					Width="Auto" />
+				<ColumnDefinition
+					Width="Auto" />
+			</Grid.ColumnDefinitions>
+			<Button
+				Grid.Column="1"
+				Content="{x:Static p:dnSpy_Resources.Button_OK}"
+				Style="{StaticResource DialogButton}"
+				Margin="0 0 5 0"
+				IsDefault="True"
+				Click="okButton_Click" />
+			<Button
+				Grid.Column="2"
+				Content="{x:Static p:dnSpy_Resources.Button_Cancel}"
+				Style="{StaticResource DialogButton}"
+				Margin="0 0 0 0"
+				IsCancel="True"
+				Click="cancelButton_Click" />
+		</Grid>
+	</Grid>
+</ctrls:WindowBase>

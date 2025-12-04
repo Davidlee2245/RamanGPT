@@ -1,0 +1,40 @@
+<UserControl
+	x:Class="dnSpy.MainApp.DsLoaderControl"
+	x:ClassModifier="internal" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:img="clr-namespace:dnSpy.Contracts.Images;assembly=dnSpy.Contracts.DnSpy" xmlns:p="clr-namespace:dnSpy.Properties" xmlns:mainapp="clr-namespace:dnSpy.MainApp">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				Height="*" />
+			<RowDefinition
+				Height="Auto" />
+			<RowDefinition
+				Height="Auto" />
+			<RowDefinition
+				Height="Auto" />
+			<RowDefinition
+				Height="*" />
+		</Grid.RowDefinitions>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition />
+		</Grid.ColumnDefinitions>
+		<img:DsImage
+			Grid.Row="1"
+			BackgroundBrush="{DynamicResource EnvironmentBackgroundBrush}"
+			Width="64"
+			Height="64"
+			ImageReference="{x:Static DsImages.Assembly}" />
+		<TextBlock
+			Grid.Row="2"
+			FontSize="20"
+			HorizontalAlignment="Center"
+			VerticalAlignment="Center"
+			Text="{x:Static p:dnSpy_Resources.LoadingDnSpyPleaseWait}" />
+		<ProgressBar
+			Name="progressBar"
+			Grid.Row="3"
+			Height="20"
+			Width="150"
+			Margin="0 5 0 0"
+			IsIndeterminate="True" />
+	</Grid>
+</UserControl>

@@ -1,0 +1,597 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProjectGuid>{6A55D97D-28AF-4C9F-A2C3-5CA1026226CB}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>WindowsBase</RootNamespace>
+    <AssemblyName>WindowsBase</AssemblyName>
+    <TargetFrameworkVersion>v5.0</TargetFrameworkVersion>
+    <TargetFrameworkIdentifier>.NETCoreApp</TargetFrameworkIdentifier>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <NoStdLib>true</NoStdLib>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <NoStdLib>true</NoStdLib>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Accessibility">
+      <HintPath>..\..\dnSpy\bin\Accessibility.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Win32.Primitives">
+      <HintPath>..\..\dnSpy\bin\Microsoft.Win32.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Win32.Registry">
+      <HintPath>..\..\dnSpy\bin\Microsoft.Win32.Registry.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections">
+      <HintPath>..\..\dnSpy\bin\System.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.NonGeneric">
+      <HintPath>..\..\dnSpy\bin\System.Collections.NonGeneric.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Specialized">
+      <HintPath>..\..\dnSpy\bin\System.Collections.Specialized.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel">
+      <HintPath>..\..\dnSpy\bin\System.ComponentModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Primitives">
+      <HintPath>..\..\dnSpy\bin\System.ComponentModel.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.TypeConverter">
+      <HintPath>..\..\dnSpy\bin\System.ComponentModel.TypeConverter.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration.ConfigurationManager">
+      <HintPath>..\..\dnSpy\bin\System.Configuration.ConfigurationManager.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.EventLog">
+      <HintPath>..\..\dnSpy\bin\System.Diagnostics.EventLog.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.Process">
+      <HintPath>..\..\dnSpy\bin\System.Diagnostics.Process.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.TraceSource">
+      <HintPath>..\..\dnSpy\bin\System.Diagnostics.TraceSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Compression">
+      <HintPath>..\..\dnSpy\bin\System.IO.Compression.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.FileSystem">
+      <HintPath>..\..\dnSpy\bin\System.IO.FileSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.IsolatedStorage">
+      <HintPath>..\..\dnSpy\bin\System.IO.IsolatedStorage.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Packaging">
+      <HintPath>..\..\dnSpy\bin\System.IO.Packaging.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ObjectModel">
+      <HintPath>..\..\dnSpy\bin\System.ObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices">
+      <HintPath>..\..\dnSpy\bin\System.Runtime.InteropServices.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Algorithms">
+      <HintPath>..\..\dnSpy\bin\System.Security.Cryptography.Algorithms.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Primitives">
+      <HintPath>..\..\dnSpy\bin\System.Security.Cryptography.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.X509Certificates">
+      <HintPath>..\..\dnSpy\bin\System.Security.Cryptography.X509Certificates.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Xml">
+      <HintPath>..\..\dnSpy\bin\System.Security.Cryptography.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Permissions">
+      <HintPath>..\..\dnSpy\bin\System.Security.Permissions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Principal.Windows">
+      <HintPath>..\..\dnSpy\bin\System.Security.Principal.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encoding.Extensions">
+      <HintPath>..\..\dnSpy\bin\System.Text.Encoding.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading">
+      <HintPath>..\..\dnSpy\bin\System.Threading.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Thread">
+      <HintPath>..\..\dnSpy\bin\System.Threading.Thread.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.ThreadPool">
+      <HintPath>..\..\dnSpy\bin\System.Threading.ThreadPool.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Extensions">
+      <HintPath>..\..\dnSpy\bin\System.Windows.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.ReaderWriter">
+      <HintPath>..\..\dnSpy\bin\System.Xml.ReaderWriter.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="FxResources\WindowsBase\SR.cs" />
+    <Compile Include="Interop.cs" />
+    <Compile Include="MS\Internal\AssemblyHelper.cs" />
+    <Compile Include="MS\Internal\AvTrace.cs" />
+    <Compile Include="MS\Internal\AvTraceBuilder.cs" />
+    <Compile Include="MS\Internal\AvTraceDetails.cs" />
+    <Compile Include="MS\Internal\AvTraceEventHandler.cs" />
+    <Compile Include="MS\Internal\AvTraceFormat.cs" />
+    <Compile Include="MS\Internal\BaseAppContextSwitches.cs" />
+    <Compile Include="MS\Internal\BaseHashHelper.cs" />
+    <Compile Include="MS\Internal\CleanupHelper.cs" />
+    <Compile Include="MS\Internal\ClearTraceSourceDelegate.cs" />
+    <Compile Include="MS\Internal\ComponentModel\APCustomTypeDescriptor.cs" />
+    <Compile Include="MS\Internal\ComponentModel\AttachedPropertyMethodSelector.cs" />
+    <Compile Include="MS\Internal\ComponentModel\AttachInfo.cs" />
+    <Compile Include="MS\Internal\ComponentModel\DependencyObjectPropertyDescriptor.cs" />
+    <Compile Include="MS\Internal\ComponentModel\DependencyObjectProvider.cs" />
+    <Compile Include="MS\Internal\ComponentModel\DependencyPropertyAttribute.cs" />
+    <Compile Include="MS\Internal\ComponentModel\DependencyPropertyKind.cs" />
+    <Compile Include="MS\Internal\ComponentModel\DPCustomTypeDescriptor.cs" />
+    <Compile Include="MS\Internal\ComponentModel\PropertyChangeTracker.cs" />
+    <Compile Include="MS\Internal\ComponentModel\PropertyDescriptorComparer.cs" />
+    <Compile Include="MS\Internal\ComponentModel\PropertyKey.cs" />
+    <Compile Include="MS\Internal\ContentType.cs" />
+    <Compile Include="MS\Internal\CopyOnWriteList.cs" />
+    <Compile Include="MS\Internal\CriticalExceptions.cs" />
+    <Compile Include="MS\Internal\CulturePreservingExecutionContext.cs" />
+    <Compile Include="MS\Internal\DefaultValueFactory.cs" />
+    <Compile Include="MS\Internal\DoubleUtil.cs" />
+    <Compile Include="MS\Internal\FreezableDefaultValueFactory.cs" />
+    <Compile Include="MS\Internal\GenericsInstances.cs" />
+    <Compile Include="MS\Internal\GetTraceSourceDelegate.cs" />
+    <Compile Include="MS\Internal\Hashing\WindowsBase\HashHelper.cs" />
+    <Compile Include="MS\Internal\InheritanceContextChangedEventManager.cs" />
+    <Compile Include="MS\Internal\InheritanceContextHelper.cs" />
+    <Compile Include="MS\Internal\Interop\ADLT.cs" />
+    <Compile Include="MS\Internal\Interop\CHANGEFILTERSTRUCT.cs" />
+    <Compile Include="MS\Internal\Interop\DOGIF.cs" />
+    <Compile Include="MS\Internal\Interop\Facility.cs" />
+    <Compile Include="MS\Internal\Interop\FDAP.cs" />
+    <Compile Include="MS\Internal\Interop\FDEOR.cs" />
+    <Compile Include="MS\Internal\Interop\FDESVR.cs" />
+    <Compile Include="MS\Internal\Interop\FOS.cs" />
+    <Compile Include="MS\Internal\Interop\GPS.cs" />
+    <Compile Include="MS\Internal\Interop\HRESULT.cs" />
+    <Compile Include="MS\Internal\Interop\KDC.cs" />
+    <Compile Include="MS\Internal\Interop\KF_FLAG.cs" />
+    <Compile Include="MS\Internal\Interop\MSGFLT.cs" />
+    <Compile Include="MS\Internal\Interop\MSGFLTINFO.cs" />
+    <Compile Include="MS\Internal\Interop\PROPVARIANT.cs" />
+    <Compile Include="MS\Internal\Interop\SFGAO.cs" />
+    <Compile Include="MS\Internal\Interop\SHARD.cs" />
+    <Compile Include="MS\Internal\Interop\SHCONTF.cs" />
+    <Compile Include="MS\Internal\Interop\SHGDN.cs" />
+    <Compile Include="MS\Internal\Interop\SIATTRIBFLAGS.cs" />
+    <Compile Include="MS\Internal\Interop\SICHINT.cs" />
+    <Compile Include="MS\Internal\Interop\SIGDN.cs" />
+    <Compile Include="MS\Internal\Interop\SLGP.cs" />
+    <Compile Include="MS\Internal\Interop\SM.cs" />
+    <Compile Include="MS\Internal\Interop\STPF.cs" />
+    <Compile Include="MS\Internal\Interop\STR_GPS.cs" />
+    <Compile Include="MS\Internal\Interop\TBPF.cs" />
+    <Compile Include="MS\Internal\Interop\THB.cs" />
+    <Compile Include="MS\Internal\Interop\THBF.cs" />
+    <Compile Include="MS\Internal\Interop\Win32Constant.cs" />
+    <Compile Include="MS\Internal\Interop\Win32Error.cs" />
+    <Compile Include="MS\Internal\Interop\WIN32_FIND_DATAW.cs" />
+    <Compile Include="MS\Internal\Interop\WindowMessage.cs" />
+    <Compile Include="MS\Internal\Invariant.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\BLOB.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\BSTRBLOB.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CArray.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CaseInsensitiveOrdinalStringComparer.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CertificatePart.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\CFStream.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\CompoundFileDeflateTransform.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\CompoundFileReference.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\CompoundFileStorageReference.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\CompoundFileStreamReference.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\CompressionTransform.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\ContainerFlags.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\ContainerUtilities.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\FormatVersion.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\IEnumSTATPROPSETSTG.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\IEnumSTATPROPSTG.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\IEnumSTATSTG.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\IPropertySetStorage.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\IPropertyStorage.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\IStorage.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\IStream.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\RightsManagementEncryptedStream.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\RightsManagementEncryptionTransform.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\SafeNativeCompoundFileConstants.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\SafeNativeCompoundFileMethods.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\StreamWithDictionary.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\UnsafeNativeCompoundFileMethods.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\UserUseLicenseDictionaryLoader.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\VersionedStream.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\VersionedStreamOwner.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompoundFile\VersionPair.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CompressEmulationStream.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CustomSignedXml.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\CY.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\DeflateEmulationTransform.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\Extensions\PackagePartExtensions.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\Extensions\PackageRelationship.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\FormatId.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\IDeflateTransform.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\IgnoreFlushAndCloseStream.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\InternalRelationshipCollection.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\ITrackingMemoryStreamFactory.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\MemoryStreamBlock.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\PackagePartExtensions.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\PackageXmlEnum.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\PackageXmlStringTable.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\PackagingUtilities.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\PackUriHelper.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\PartManifestEntry.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\PropertyId.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\PROPSPEC.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\PropSpecType.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\PROPSPECunion.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\PROPVARIANT.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\PropVariantUnion.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\SparseMemoryStream.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\STATPROPSETSTG.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\STATPROPSTG.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\StorageBasedPackageProperties.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\TrackingMemoryStream.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\TrackingMemoryStreamFactory.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\VARTYPE.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\XmlDigitalSignatureProcessor.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\XmlSignatureManifest.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\XmlSignatureProperties.cs" />
+    <Compile Include="MS\Internal\IO\Packaging\XTable.cs" />
+    <Compile Include="MS\Internal\KnownBoxes\BooleanBoxes.cs" />
+    <Compile Include="MS\Internal\MatrixTypes.cs" />
+    <Compile Include="MS\Internal\MatrixUtil.cs" />
+    <Compile Include="MS\Internal\NamedObject.cs" />
+    <Compile Include="MS\Internal\ObservableCollectionDefaultValueFactory.cs" />
+    <Compile Include="MS\Internal\PlatformCulture.cs" />
+    <Compile Include="MS\Internal\ReaderWriterLockSlimWrapper.cs" />
+    <Compile Include="MS\Internal\ReaderWriterLockWrapper.cs" />
+    <Compile Include="MS\Internal\RegistryKeys.cs" />
+    <Compile Include="MS\Internal\ResourceIDHelper.cs" />
+    <Compile Include="MS\Internal\SecurityCriticalData.cs" />
+    <Compile Include="MS\Internal\SecurityCriticalDataClass.cs" />
+    <Compile Include="MS\Internal\SecurityCriticalDataForSet.cs" />
+    <Compile Include="MS\Internal\Security\AttachmentService.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\AcquireLicenseFlags.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\ActivationFlags.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\ActivationServerInfo.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\BoundLicenseParams.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\CallbackDelegate.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\CallbackHandler.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\ClientSession.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\DistributionPointInfo.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\EnumerateLicenseFlags.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\Errors.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\IssuanceLicense.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\LicenseAttributeEncoding.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\NativeConstants.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\RevocationPoint.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\RightNameExpirationInfoPair.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\SafeNativeMethods.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\SafeRightsManagementEnvironmentHandle.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\SafeRightsManagementHandle.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\SafeRightsManagementPubHandle.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\SafeRightsManagementQueryHandle.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\SafeRightsManagementSessionHandle.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\SecurityProviderType.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\ServiceLocation.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\ServiceType.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\SignIssuanceLicenseFlags.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\SpecType.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\StatusMessage.cs" />
+    <Compile Include="MS\Internal\Security\RightsManagement\SystemTime.cs" />
+    <Compile Include="MS\Internal\ShutDownEvents.cs" />
+    <Compile Include="MS\Internal\ShutDownListener.cs" />
+    <Compile Include="MS\Internal\SystemCoreExtensionMethods.cs" />
+    <Compile Include="MS\Internal\SystemDataExtensionMethods.cs" />
+    <Compile Include="MS\Internal\SystemDrawingExtensionMethods.cs" />
+    <Compile Include="MS\Internal\SystemXmlExtensionMethods.cs" />
+    <Compile Include="MS\Internal\SystemXmlLinqExtensionMethods.cs" />
+    <Compile Include="MS\Internal\TextServicesLoader.cs" />
+    <Compile Include="MS\Internal\Threading\CatchExceptionDelegate.cs" />
+    <Compile Include="MS\Internal\Threading\ExceptionFilterHelper.cs" />
+    <Compile Include="MS\Internal\Threading\FilterExceptionDelegate.cs" />
+    <Compile Include="MS\Internal\Threading\InternalRealCallDelegate.cs" />
+    <Compile Include="MS\Internal\TokenizerHelper.cs" />
+    <Compile Include="MS\Internal\TraceDependencyProperty.cs" />
+    <Compile Include="MS\Internal\TraceFreezable.cs" />
+    <Compile Include="MS\Internal\TraceLevelStore.cs" />
+    <Compile Include="MS\Internal\TraceNameScope.cs" />
+    <Compile Include="MS\Internal\UncommonAssembly.cs" />
+    <Compile Include="MS\Internal\Utilities.cs" />
+    <Compile Include="MS\Internal\Utility\WeakReferenceKey.cs" />
+    <Compile Include="MS\Internal\Verify.cs" />
+    <Compile Include="MS\Internal\WeakEventTable.cs" />
+    <Compile Include="MS\Internal\WeakReferenceList.cs" />
+    <Compile Include="MS\Internal\WeakReferenceListEnumerator.cs" />
+    <Compile Include="MS\Internal\WindowsBase\BuildInfo.cs" />
+    <Compile Include="MS\Internal\WindowsBase\DllImport.cs" />
+    <Compile Include="MS\Internal\WindowsBase\FriendAccessAllowedAttribute.cs" />
+    <Compile Include="MS\Internal\WindowsBase\GCNotificationToken.cs" />
+    <Compile Include="MS\Internal\WindowsBase\Interop\OperatingSystemVersion.cs" />
+    <Compile Include="MS\Internal\WindowsBase\Interop\OSVersionHelper.cs" />
+    <Compile Include="MS\Internal\WindowsBase\NativeMethodsSetLastError.cs" />
+    <Compile Include="MS\Internal\WindowsBase\SafeSecurityHelper.cs" />
+    <Compile Include="MS\Internal\WindowsBase\SecurityHelper.cs" />
+    <Compile Include="MS\Internal\WindowsBase\SR.cs" />
+    <Compile Include="MS\Internal\WindowsBase\SRID.cs" />
+    <Compile Include="MS\Internal\WindowsBase\WeakRefKey.cs" />
+    <Compile Include="MS\Utility\ArrayItemList.cs" />
+    <Compile Include="MS\Utility\ArrayObjectMap.cs" />
+    <Compile Include="MS\Utility\ClassicTraceProvider.cs" />
+    <Compile Include="MS\Utility\DpiAwarenessContextHandle.cs" />
+    <Compile Include="MS\Utility\DpiAwarenessContextValue.cs" />
+    <Compile Include="MS\Utility\EventData.cs" />
+    <Compile Include="MS\Utility\EventTrace.cs" />
+    <Compile Include="MS\Utility\FrugalListBase.cs" />
+    <Compile Include="MS\Utility\FrugalListStoreState.cs" />
+    <Compile Include="MS\Utility\FrugalMap.cs" />
+    <Compile Include="MS\Utility\FrugalMapBase.cs" />
+    <Compile Include="MS\Utility\FrugalMapIterationCallback.cs" />
+    <Compile Include="MS\Utility\FrugalMapStoreState.cs" />
+    <Compile Include="MS\Utility\FrugalObjectList.cs" />
+    <Compile Include="MS\Utility\FrugalStructList.cs" />
+    <Compile Include="MS\Utility\HashObjectMap.cs" />
+    <Compile Include="MS\Utility\InsertionSortMap.cs" />
+    <Compile Include="MS\Utility\ItemStructList.cs" />
+    <Compile Include="MS\Utility\LargeSortedObjectMap.cs" />
+    <Compile Include="MS\Utility\ManifestTraceProvider.cs" />
+    <Compile Include="MS\Utility\SingleItemList.cs" />
+    <Compile Include="MS\Utility\SingleObjectMap.cs" />
+    <Compile Include="MS\Utility\SixItemList.cs" />
+    <Compile Include="MS\Utility\SixObjectMap.cs" />
+    <Compile Include="MS\Utility\SortedObjectMap.cs" />
+    <Compile Include="MS\Utility\ThreeItemList.cs" />
+    <Compile Include="MS\Utility\ThreeObjectMap.cs" />
+    <Compile Include="MS\Utility\TraceProvider.cs" />
+    <Compile Include="MS\Win32\ClassicEtw.cs" />
+    <Compile Include="MS\Win32\ExternDll.cs" />
+    <Compile Include="MS\Win32\HandleCollector.cs" />
+    <Compile Include="MS\Win32\HwndSubclass.cs" />
+    <Compile Include="MS\Win32\HwndWrapper.cs" />
+    <Compile Include="MS\Win32\HwndWrapperHook.cs" />
+    <Compile Include="MS\Win32\ManagedWndProcTracker.cs" />
+    <Compile Include="MS\Win32\ManifestEtw.cs" />
+    <Compile Include="MS\Win32\MessageOnlyHwndWrapper.cs" />
+    <Compile Include="MS\Win32\NativeMethods.cs" />
+    <Compile Include="MS\Win32\SafeNativeMethods.cs" />
+    <Compile Include="MS\Win32\UnsafeNativeMethods.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="System\AppContextDefaultValues.cs" />
+    <Compile Include="System\Collections\ObjectModel\WeakReadOnlyCollection.cs" />
+    <Compile Include="System\Collections\Specialized\CollectionChangedEventManager.cs" />
+    <Compile Include="System\ComponentModel\CurrentChangedEventManager.cs" />
+    <Compile Include="System\ComponentModel\CurrentChangingEventArgs.cs" />
+    <Compile Include="System\ComponentModel\CurrentChangingEventHandler.cs" />
+    <Compile Include="System\ComponentModel\CurrentChangingEventManager.cs" />
+    <Compile Include="System\ComponentModel\DependencyPropertyDescriptor.cs" />
+    <Compile Include="System\ComponentModel\ErrorsChangedEventManager.cs" />
+    <Compile Include="System\ComponentModel\GroupDescription.cs" />
+    <Compile Include="System\ComponentModel\ICollectionView.cs" />
+    <Compile Include="System\ComponentModel\ICollectionViewFactory.cs" />
+    <Compile Include="System\ComponentModel\ICollectionViewLiveShaping.cs" />
+    <Compile Include="System\ComponentModel\IEditableCollectionView.cs" />
+    <Compile Include="System\ComponentModel\IEditableCollectionViewAddNewItem.cs" />
+    <Compile Include="System\ComponentModel\IItemProperties.cs" />
+    <Compile Include="System\ComponentModel\ItemPropertyInfo.cs" />
+    <Compile Include="System\ComponentModel\NewItemPlaceholderPosition.cs" />
+    <Compile Include="System\ComponentModel\PropertyChangedEventManager.cs" />
+    <Compile Include="System\ComponentModel\PropertyFilterAttribute.cs" />
+    <Compile Include="System\ComponentModel\PropertyFilterOptions.cs" />
+    <Compile Include="System\ComponentModel\SortDescription.cs" />
+    <Compile Include="System\ComponentModel\SortDescriptionCollection.cs" />
+    <Compile Include="System\Diagnostics\PresentationTraceLevel.cs" />
+    <Compile Include="System\Diagnostics\PresentationTraceSources.cs" />
+    <Compile Include="System\Diagnostics\TraceRefreshEventHandler.cs" />
+    <Compile Include="System\IO\Compression\ZLibNative.cs" />
+    <Compile Include="System\IO\Packaging\CertificateEmbeddingOption.cs" />
+    <Compile Include="System\IO\Packaging\DataSpaceManager.cs" />
+    <Compile Include="System\IO\Packaging\EncryptedPackageEnvelope.cs" />
+    <Compile Include="System\IO\Packaging\IDataTransform.cs" />
+    <Compile Include="System\IO\Packaging\InvalidSignatureEventHandler.cs" />
+    <Compile Include="System\IO\Packaging\PackageDigitalSignature.cs" />
+    <Compile Include="System\IO\Packaging\PackageDigitalSignatureManager.cs" />
+    <Compile Include="System\IO\Packaging\RightsManagementInformation.cs" />
+    <Compile Include="System\IO\Packaging\SignatureVerificationEventArgs.cs" />
+    <Compile Include="System\IO\Packaging\StorageInfo.cs" />
+    <Compile Include="System\IO\Packaging\StorageInfoCore.cs" />
+    <Compile Include="System\IO\Packaging\StorageRoot.cs" />
+    <Compile Include="System\IO\Packaging\StreamInfo.cs" />
+    <Compile Include="System\IO\Packaging\StreamInfoCore.cs" />
+    <Compile Include="System\IO\Packaging\TransformEnvironment.cs" />
+    <Compile Include="System\IO\Packaging\TransformInitializationEventArgs.cs" />
+    <Compile Include="System\IO\Packaging\VerifyResult.cs" />
+    <Compile Include="System\LocalAppContext.cs" />
+    <Compile Include="System\Security\RightsManagement\AuthenticationType.cs" />
+    <Compile Include="System\Security\RightsManagement\ContentGrant.cs" />
+    <Compile Include="System\Security\RightsManagement\ContentRight.cs" />
+    <Compile Include="System\Security\RightsManagement\ContentUser.cs" />
+    <Compile Include="System\Security\RightsManagement\CryptoProvider.cs" />
+    <Compile Include="System\Security\RightsManagement\LocalizedNameDescriptionPair.cs" />
+    <Compile Include="System\Security\RightsManagement\PublishLicense.cs" />
+    <Compile Include="System\Security\RightsManagement\RightsManagementException.cs" />
+    <Compile Include="System\Security\RightsManagement\RightsManagementFailureCode.cs" />
+    <Compile Include="System\Security\RightsManagement\SecureEnvironment.cs" />
+    <Compile Include="System\Security\RightsManagement\UnsignedPublishLicense.cs" />
+    <Compile Include="System\Security\RightsManagement\UseLicense.cs" />
+    <Compile Include="System\Security\RightsManagement\UserActivationMode.cs" />
+    <Compile Include="System\Windows\AccessibilitySwitches.cs" />
+    <Compile Include="System\Windows\AlternativeExpressionStorageCallback.cs" />
+    <Compile Include="System\Windows\AttachedPropertyBrowsableAttribute.cs" />
+    <Compile Include="System\Windows\AttachedPropertyBrowsableForTypeAttribute.cs" />
+    <Compile Include="System\Windows\AttachedPropertyBrowsableWhenAttributePresentAttribute.cs" />
+    <Compile Include="System\Windows\BaseCompatibilityPreferences.cs" />
+    <Compile Include="System\Windows\BaseValueSourceInternal.cs" />
+    <Compile Include="System\Windows\CoerceValueCallback.cs" />
+    <Compile Include="System\Windows\Converters\Int32RectValueSerializer.cs" />
+    <Compile Include="System\Windows\Converters\PointValueSerializer.cs" />
+    <Compile Include="System\Windows\Converters\RectValueSerializer.cs" />
+    <Compile Include="System\Windows\Converters\SizeValueSerializer.cs" />
+    <Compile Include="System\Windows\Converters\VectorValueSerializer.cs" />
+    <Compile Include="System\Windows\Data\DataSourceProvider.cs" />
+    <Compile Include="System\Windows\DeferredMutableDefaultReference.cs" />
+    <Compile Include="System\Windows\DeferredReference.cs" />
+    <Compile Include="System\Windows\DependencyObject.cs" />
+    <Compile Include="System\Windows\DependencyObjectType.cs" />
+    <Compile Include="System\Windows\DependencyProperty.cs" />
+    <Compile Include="System\Windows\DependencyPropertyChangedEventArgs.cs" />
+    <Compile Include="System\Windows\DependencyPropertyChangedEventHandler.cs" />
+    <Compile Include="System\Windows\DependencyPropertyKey.cs" />
+    <Compile Include="System\Windows\DependencyPropertyValueSerializer.cs" />
+    <Compile Include="System\Windows\DependencySource.cs" />
+    <Compile Include="System\Windows\Dependent.cs" />
+    <Compile Include="System\Windows\DependentList.cs" />
+    <Compile Include="System\Windows\EffectiveValueEntry.cs" />
+    <Compile Include="System\Windows\EntryIndex.cs" />
+    <Compile Include="System\Windows\Expression.cs" />
+    <Compile Include="System\Windows\ExpressionConverter.cs" />
+    <Compile Include="System\Windows\ExpressionMode.cs" />
+    <Compile Include="System\Windows\Freezable.cs" />
+    <Compile Include="System\Windows\FreezeValueCallback.cs" />
+    <Compile Include="System\Windows\FullValueSource.cs" />
+    <Compile Include="System\Windows\GetReadOnlyValueCallback.cs" />
+    <Compile Include="System\Windows\Input\FocusNavigationDirection.cs" />
+    <Compile Include="System\Windows\Input\Key.cs" />
+    <Compile Include="System\Windows\Input\KeyConverter.cs" />
+    <Compile Include="System\Windows\Input\KeyInterop.cs" />
+    <Compile Include="System\Windows\Input\KeyValueSerializer.cs" />
+    <Compile Include="System\Windows\Input\ModifierKeys.cs" />
+    <Compile Include="System\Windows\Input\ModifierKeysConverter.cs" />
+    <Compile Include="System\Windows\Input\ModifierKeysValueSerializer.cs" />
+    <Compile Include="System\Windows\Input\TraversalRequest.cs" />
+    <Compile Include="System\Windows\Int32Rect.cs" />
+    <Compile Include="System\Windows\Int32RectConverter.cs" />
+    <Compile Include="System\Windows\Interop\ComponentDispatcher.cs" />
+    <Compile Include="System\Windows\Interop\ComponentDispatcherThread.cs" />
+    <Compile Include="System\Windows\Interop\IKeyboardInputSink.cs" />
+    <Compile Include="System\Windows\Interop\IKeyboardInputSite.cs" />
+    <Compile Include="System\Windows\Interop\MSG.cs" />
+    <Compile Include="System\Windows\Interop\ThreadMessageEventHandler.cs" />
+    <Compile Include="System\Windows\ISealable.cs" />
+    <Compile Include="System\Windows\IWeakEventListener.cs" />
+    <Compile Include="System\Windows\LocalValueEntry.cs" />
+    <Compile Include="System\Windows\LocalValueEnumerator.cs" />
+    <Compile Include="System\Windows\Markup\DateTimeConverter2.cs" />
+    <Compile Include="System\Windows\Markup\DateTimeValueSerializerContext.cs" />
+    <Compile Include="System\Windows\Markup\DesignerSerializationOptions.cs" />
+    <Compile Include="System\Windows\Markup\DesignerSerializationOptionsAttribute.cs" />
+    <Compile Include="System\Windows\Markup\HandleAttributeCallback.cs" />
+    <Compile Include="System\Windows\Markup\HandleElementCallback.cs" />
+    <Compile Include="System\Windows\Markup\InternalTypeHelper.cs" />
+    <Compile Include="System\Windows\Markup\IReceiveMarkupExtension.cs" />
+    <Compile Include="System\Windows\Markup\IsXmlNamespaceSupportedCallback.cs" />
+    <Compile Include="System\Windows\Markup\NameValidationHelper.cs" />
+    <Compile Include="System\Windows\Markup\Primitives\MarkupObject.cs" />
+    <Compile Include="System\Windows\Markup\Primitives\MarkupProperty.cs" />
+    <Compile Include="System\Windows\Markup\ReflectionHelper.cs" />
+    <Compile Include="System\Windows\Markup\ServiceProviders.cs" />
+    <Compile Include="System\Windows\Markup\TypeConverterHelper.cs" />
+    <Compile Include="System\Windows\Markup\TypeTypeConverter.cs" />
+    <Compile Include="System\Windows\Markup\XmlCompatibilityReader.cs" />
+    <Compile Include="System\Windows\Markup\XmlWrappingReader.cs" />
+    <Compile Include="System\Windows\Media\Converters\MatrixValueSerializer.cs" />
+    <Compile Include="System\Windows\Media\DisableDpiAwarenessAttribute.cs" />
+    <Compile Include="System\Windows\Media\Matrix.cs" />
+    <Compile Include="System\Windows\Media\MatrixConverter.cs" />
+    <Compile Include="System\Windows\Media\TextFormattingMode.cs" />
+    <Compile Include="System\Windows\ModifiedValue.cs" />
+    <Compile Include="System\Windows\NameScope.cs" />
+    <Compile Include="System\Windows\OperationType.cs" />
+    <Compile Include="System\Windows\Point.cs" />
+    <Compile Include="System\Windows\PointConverter.cs" />
+    <Compile Include="System\Windows\PropertyChangedCallback.cs" />
+    <Compile Include="System\Windows\PropertyMetadata.cs" />
+    <Compile Include="System\Windows\Rect.cs" />
+    <Compile Include="System\Windows\RectConverter.cs" />
+    <Compile Include="System\Windows\RequestFlags.cs" />
+    <Compile Include="System\Windows\Size.cs" />
+    <Compile Include="System\Windows\SizeConverter.cs" />
+    <Compile Include="System\Windows\SplashScreen.cs" />
+    <Compile Include="System\Windows\Threading\Dispatcher.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherEventArgs.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherFrame.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherHookEventArgs.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherHookEventHandler.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherHooks.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherObject.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherOperation.2.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherOperation.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherOperationCallback.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherOperationStatus.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherOperationTaskMapping.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherOperationTaskSource.2.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherOperationTaskSource.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherPriority.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherPriorityAwaitable.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherPriorityAwaiter.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherProcessingDisabled.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherSynchronizationContext.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherTimer.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherUnhandledExceptionEventArgs.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherUnhandledExceptionEventHandler.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherUnhandledExceptionFilterEventArgs.cs" />
+    <Compile Include="System\Windows\Threading\DispatcherUnhandledExceptionFilterEventHandler.cs" />
+    <Compile Include="System\Windows\Threading\ExceptionWrapper.cs" />
+    <Compile Include="System\Windows\Threading\PriorityChain.cs" />
+    <Compile Include="System\Windows\Threading\PriorityItem.cs" />
+    <Compile Include="System\Windows\Threading\PriorityQueue.cs" />
+    <Compile Include="System\Windows\Threading\PriorityRange.cs" />
+    <Compile Include="System\Windows\UncommonField.cs" />
+    <Compile Include="System\Windows\UpdateResult.cs" />
+    <Compile Include="System\Windows\ValidateValueCallback.cs" />
+    <Compile Include="System\Windows\Vector.cs" />
+    <Compile Include="System\Windows\VectorConverter.cs" />
+    <Compile Include="System\Windows\WeakEventManager.2.cs" />
+    <Compile Include="System\Windows\WeakEventManager.cs" />
+    <Compile Include="System\Xaml\Replacements\TypeUriConverter.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="FxResources\WindowsBase\SR.resources" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\System.Linq\System.Linq.csproj">
+      <Project>{6A55D97D-28AF-4C9F-A2C3-5CA1026226C5}</Project>
+      <Name>System.Linq</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\System.Runtime\System.Runtime.csproj">
+      <Project>{6A55D97D-28AF-4C9F-A2C3-5CA1026226C9}</Project>
+      <Name>System.Runtime</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\System.Xaml\System.Xaml.csproj">
+      <Project>{6A55D97D-28AF-4C9F-A2C3-5CA1026226CA}</Project>
+      <Name>System.Xaml</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

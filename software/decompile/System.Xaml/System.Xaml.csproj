@@ -1,0 +1,342 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProjectGuid>{6A55D97D-28AF-4C9F-A2C3-5CA1026226CA}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>System.Xaml</RootNamespace>
+    <AssemblyName>System.Xaml</AssemblyName>
+    <TargetFrameworkVersion>v5.0</TargetFrameworkVersion>
+    <TargetFrameworkIdentifier>.NETCoreApp</TargetFrameworkIdentifier>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <NoStdLib>true</NoStdLib>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <NoStdLib>true</NoStdLib>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Collections">
+      <HintPath>..\..\dnSpy\bin\System.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Concurrent">
+      <HintPath>..\..\dnSpy\bin\System.Collections.Concurrent.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Specialized">
+      <HintPath>..\..\dnSpy\bin\System.Collections.Specialized.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel">
+      <HintPath>..\..\dnSpy\bin\System.ComponentModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Primitives">
+      <HintPath>..\..\dnSpy\bin\System.ComponentModel.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.TypeConverter">
+      <HintPath>..\..\dnSpy\bin\System.ComponentModel.TypeConverter.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ObjectModel">
+      <HintPath>..\..\dnSpy\bin\System.ObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reflection.Emit.ILGeneration">
+      <HintPath>..\..\dnSpy\bin\System.Reflection.Emit.ILGeneration.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reflection.Emit.Lightweight">
+      <HintPath>..\..\dnSpy\bin\System.Reflection.Emit.Lightweight.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reflection.Primitives">
+      <HintPath>..\..\dnSpy\bin\System.Reflection.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices">
+      <HintPath>..\..\dnSpy\bin\System.Runtime.InteropServices.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization.Formatters">
+      <HintPath>..\..\dnSpy\bin\System.Runtime.Serialization.Formatters.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Permissions">
+      <HintPath>..\..\dnSpy\bin\System.Security.Permissions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encoding.Extensions">
+      <HintPath>..\..\dnSpy\bin\System.Text.Encoding.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading">
+      <HintPath>..\..\dnSpy\bin\System.Threading.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Thread">
+      <HintPath>..\..\dnSpy\bin\System.Threading.Thread.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.ThreadPool">
+      <HintPath>..\..\dnSpy\bin\System.Threading.ThreadPool.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Extensions">
+      <HintPath>..\..\dnSpy\bin\System.Windows.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.ReaderWriter">
+      <HintPath>..\..\dnSpy\bin\System.Xml.ReaderWriter.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="FxResources\System\Xaml\SR.cs" />
+    <Compile Include="MS\Internal\Serialization\StringValueSerializer.cs" />
+    <Compile Include="MS\Internal\Serialization\TypeConverterValueSerializer.cs" />
+    <Compile Include="MS\Internal\WindowsBase\FriendAccessAllowedAttribute.cs" />
+    <Compile Include="MS\Internal\Xaml\Context\ContextServices.cs" />
+    <Compile Include="MS\Internal\Xaml\Context\FixupTarget.cs" />
+    <Compile Include="MS\Internal\Xaml\Context\FixupTargetKeyHolder.cs" />
+    <Compile Include="MS\Internal\Xaml\Context\FixupType.cs" />
+    <Compile Include="MS\Internal\Xaml\Context\ICheckIfInitialized.cs" />
+    <Compile Include="MS\Internal\Xaml\Context\NameFixupGraph.cs" />
+    <Compile Include="MS\Internal\Xaml\Context\NameFixupToken.cs" />
+    <Compile Include="MS\Internal\Xaml\Context\ObjectWriterContext.cs" />
+    <Compile Include="MS\Internal\Xaml\Context\ObjectWriterFrame.cs" />
+    <Compile Include="MS\Internal\Xaml\Context\XamlCommonFrame.cs" />
+    <Compile Include="MS\Internal\Xaml\Context\XamlContextStack.cs" />
+    <Compile Include="MS\Internal\Xaml\Context\XamlFrame.cs" />
+    <Compile Include="MS\Internal\Xaml\Context\XamlObjectWriterFactory.cs" />
+    <Compile Include="MS\Internal\Xaml\Context\XamlParserContext.cs" />
+    <Compile Include="MS\Internal\Xaml\Context\XamlParserFrame.cs" />
+    <Compile Include="MS\Internal\Xaml\NodeStreamSorter.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\BracketModeParseParameters.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\GenericTypeNameParser.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\GenericTypeNameScanner.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\GenericTypeNameScannerToken.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\MePullParser.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\MeScanner.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\MeTokenType.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\NamespacePrefixLookup.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\Sample_StringParserBase.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\ScannerAttributeKind.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\ScannerNodeType.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\SpecialBracketCharacters.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\TypeNameFrame.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\XamlAttribute.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\XamlName.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\XamlPropertyName.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\XamlPullParser.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\XamlQualifiedName.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\XamlScanner.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\XamlScannerFrame.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\XamlScannerNode.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\XamlScannerStack.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\XamlText.cs" />
+    <Compile Include="MS\Internal\Xaml\Parser\XamlUnexpectedParseException.cs" />
+    <Compile Include="MS\Internal\Xaml\Runtime\ClrObjectRuntime.cs" />
+    <Compile Include="MS\Internal\Xaml\Runtime\DynamicMethodRuntime.cs" />
+    <Compile Include="MS\Internal\Xaml\Runtime\IAddLineInfo.cs" />
+    <Compile Include="MS\Internal\Xaml\Runtime\PartialTrustTolerantRuntime.cs" />
+    <Compile Include="MS\Internal\Xaml\Runtime\XamlRuntime.cs" />
+    <Compile Include="MS\Internal\Xaml\Runtime\XamlRuntimeSettings.cs" />
+    <Compile Include="MS\Internal\Xaml\SecurityCriticalDataForSet.cs" />
+    <Compile Include="MS\Internal\Xaml\ServiceProviderContext.cs" />
+    <Compile Include="MS\Internal\Xaml\XamlContext.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="System\SR.cs" />
+    <Compile Include="System\SRID.cs" />
+    <Compile Include="System\Windows\Markup\AcceptedMarkupExtensionExpressionTypeAttribute.cs" />
+    <Compile Include="System\Windows\Markup\AmbientAttribute.cs" />
+    <Compile Include="System\Windows\Markup\ArrayExtension.cs" />
+    <Compile Include="System\Windows\Markup\ConstructorArgumentAttribute.cs" />
+    <Compile Include="System\Windows\Markup\ContentPropertyAttribute.cs" />
+    <Compile Include="System\Windows\Markup\ContentWrapperAttribute.cs" />
+    <Compile Include="System\Windows\Markup\DateTimeOffsetConverter2.cs" />
+    <Compile Include="System\Windows\Markup\DateTimeValueSerializer.cs" />
+    <Compile Include="System\Windows\Markup\DependsOnAttribute.cs" />
+    <Compile Include="System\Windows\Markup\DictionaryKeyPropertyAttribute.cs" />
+    <Compile Include="System\Windows\Markup\IComponentConnector.cs" />
+    <Compile Include="System\Windows\Markup\INameScope.cs" />
+    <Compile Include="System\Windows\Markup\INameScopeDictionary.cs" />
+    <Compile Include="System\Windows\Markup\IProvideValueTarget.cs" />
+    <Compile Include="System\Windows\Markup\IQueryAmbient.cs" />
+    <Compile Include="System\Windows\Markup\IUriContext.cs" />
+    <Compile Include="System\Windows\Markup\IValueSerializerContext.cs" />
+    <Compile Include="System\Windows\Markup\IXamlTypeResolver.cs" />
+    <Compile Include="System\Windows\Markup\MarkupExtension.cs" />
+    <Compile Include="System\Windows\Markup\MarkupExtensionBracketCharactersAttribute.cs" />
+    <Compile Include="System\Windows\Markup\MarkupExtensionReturnTypeAttribute.cs" />
+    <Compile Include="System\Windows\Markup\MemberDefinition.cs" />
+    <Compile Include="System\Windows\Markup\NameReferenceConverter.cs" />
+    <Compile Include="System\Windows\Markup\NameScopePropertyAttribute.cs" />
+    <Compile Include="System\Windows\Markup\NullExtension.cs" />
+    <Compile Include="System\Windows\Markup\PropertyDefinition.cs" />
+    <Compile Include="System\Windows\Markup\Reference.cs" />
+    <Compile Include="System\Windows\Markup\RootNamespaceAttribute.cs" />
+    <Compile Include="System\Windows\Markup\RuntimeNamePropertyAttribute.cs" />
+    <Compile Include="System\Windows\Markup\StaticExtension.cs" />
+    <Compile Include="System\Windows\Markup\StaticExtensionConverter.cs" />
+    <Compile Include="System\Windows\Markup\TrimSurroundingWhitespaceAttribute.cs" />
+    <Compile Include="System\Windows\Markup\TypeExtension.cs" />
+    <Compile Include="System\Windows\Markup\TypeExtensionConverter.cs" />
+    <Compile Include="System\Windows\Markup\UidPropertyAttribute.cs" />
+    <Compile Include="System\Windows\Markup\UsableDuringInitializationAttribute.cs" />
+    <Compile Include="System\Windows\Markup\ValueSerializer.cs" />
+    <Compile Include="System\Windows\Markup\WhitespaceSignificantCollectionAttribute.cs" />
+    <Compile Include="System\Windows\Markup\XamlDeferLoadAttribute.cs" />
+    <Compile Include="System\Windows\Markup\XamlSetMarkupExtensionAttribute.cs" />
+    <Compile Include="System\Windows\Markup\XamlSetMarkupExtensionEventArgs.cs" />
+    <Compile Include="System\Windows\Markup\XamlSetTypeConverterAttribute.cs" />
+    <Compile Include="System\Windows\Markup\XamlSetTypeConverterEventArgs.cs" />
+    <Compile Include="System\Windows\Markup\XamlSetValueEventArgs.cs" />
+    <Compile Include="System\Windows\Markup\XData.cs" />
+    <Compile Include="System\Windows\Markup\XmlLangPropertyAttribute.cs" />
+    <Compile Include="System\Windows\Markup\XmlnsCompatibleWithAttribute.cs" />
+    <Compile Include="System\Windows\Markup\XmlnsDefinitionAttribute.cs" />
+    <Compile Include="System\Windows\Markup\XmlnsPrefixAttribute.cs" />
+    <Compile Include="System\Xaml\AmbientPropertyValue.cs" />
+    <Compile Include="System\Xaml\ArrayHelper.cs" />
+    <Compile Include="System\Xaml\AttachableMemberIdentifier.cs" />
+    <Compile Include="System\Xaml\AttachablePropertyServices.cs" />
+    <Compile Include="System\Xaml\BoolMemberBits.cs" />
+    <Compile Include="System\Xaml\BoolTypeBits.cs" />
+    <Compile Include="System\Xaml\CriticalExceptions.cs" />
+    <Compile Include="System\Xaml\DeferringMode.cs" />
+    <Compile Include="System\Xaml\DeferringWriter.cs" />
+    <Compile Include="System\Xaml\EventConverter.cs" />
+    <Compile Include="System\Xaml\GCNotificationToken.cs" />
+    <Compile Include="System\Xaml\HandleAttributeCallback.cs" />
+    <Compile Include="System\Xaml\HandleElementCallback.cs" />
+    <Compile Include="System\Xaml\IAmbientProvider.cs" />
+    <Compile Include="System\Xaml\IAttachedPropertyStore.cs" />
+    <Compile Include="System\Xaml\IDestinationTypeProvider.cs" />
+    <Compile Include="System\Xaml\INamespacePrefixLookup.cs" />
+    <Compile Include="System\Xaml\IRootObjectProvider.cs" />
+    <Compile Include="System\Xaml\IsXmlNamespaceSupportedCallback.cs" />
+    <Compile Include="System\Xaml\IXamlIndexingReader.cs" />
+    <Compile Include="System\Xaml\IXamlLineInfo.cs" />
+    <Compile Include="System\Xaml\IXamlLineInfoConsumer.cs" />
+    <Compile Include="System\Xaml\IXamlNameProvider.cs" />
+    <Compile Include="System\Xaml\IXamlNameResolver.cs" />
+    <Compile Include="System\Xaml\IXamlNamespaceResolver.cs" />
+    <Compile Include="System\Xaml\IXamlObjectWriterFactory.cs" />
+    <Compile Include="System\Xaml\IXamlSchemaContextProvider.cs" />
+    <Compile Include="System\Xaml\LineInfo.cs" />
+    <Compile Include="System\Xaml\LooseTypeExtensions.cs" />
+    <Compile Include="System\Xaml\MS\Impl\ArrayItemList.cs" />
+    <Compile Include="System\Xaml\MS\Impl\AssemblyNamespacePair.cs" />
+    <Compile Include="System\Xaml\MS\Impl\FrugalListBase.cs" />
+    <Compile Include="System\Xaml\MS\Impl\FrugalListStoreState.cs" />
+    <Compile Include="System\Xaml\MS\Impl\FrugalObjectList.cs" />
+    <Compile Include="System\Xaml\MS\Impl\FrugalStructList.cs" />
+    <Compile Include="System\Xaml\MS\Impl\KnownStrings.cs" />
+    <Compile Include="System\Xaml\MS\Impl\KS.cs" />
+    <Compile Include="System\Xaml\MS\Impl\PositionalParameterDescriptor.cs" />
+    <Compile Include="System\Xaml\MS\Impl\SingleItemList.cs" />
+    <Compile Include="System\Xaml\MS\Impl\SixItemList.cs" />
+    <Compile Include="System\Xaml\MS\Impl\ThreeItemList.cs" />
+    <Compile Include="System\Xaml\MS\Impl\XmlNsInfo.cs" />
+    <Compile Include="System\Xaml\NameScope.cs" />
+    <Compile Include="System\Xaml\NameScopeDictionary.cs" />
+    <Compile Include="System\Xaml\NamespaceDeclaration.cs" />
+    <Compile Include="System\Xaml\NameValidationHelper.cs" />
+    <Compile Include="System\Xaml\NullableReference.cs" />
+    <Compile Include="System\Xaml\ReaderBaseDelegate.cs" />
+    <Compile Include="System\Xaml\ReaderDelegate.cs" />
+    <Compile Include="System\Xaml\ReaderMultiIndexDelegate.cs" />
+    <Compile Include="System\Xaml\ReflectionHelper.cs" />
+    <Compile Include="System\Xaml\Replacements\DateTimeConverter2.cs" />
+    <Compile Include="System\Xaml\Replacements\DateTimeValueSerializerContext.cs" />
+    <Compile Include="System\Xaml\Replacements\StringHelpers.cs" />
+    <Compile Include="System\Xaml\Replacements\TypeListConverter.cs" />
+    <Compile Include="System\Xaml\Replacements\TypeTypeConverter.cs" />
+    <Compile Include="System\Xaml\Replacements\TypeUriConverter.cs" />
+    <Compile Include="System\Xaml\SafeSecurityHelper.cs" />
+    <Compile Include="System\Xaml\SavedContextType.cs" />
+    <Compile Include="System\Xaml\Schema\AllowedMemberLocations.cs" />
+    <Compile Include="System\Xaml\Schema\BuiltInValueConverter.2.cs" />
+    <Compile Include="System\Xaml\Schema\BuiltInValueConverter.cs" />
+    <Compile Include="System\Xaml\Schema\ClrNamespaceUriParser.cs" />
+    <Compile Include="System\Xaml\Schema\CollectionReflector.cs" />
+    <Compile Include="System\Xaml\Schema\MemberReflector.cs" />
+    <Compile Include="System\Xaml\Schema\ReferenceEqualityTuple.2.cs" />
+    <Compile Include="System\Xaml\Schema\ReferenceEqualityTuple.cs" />
+    <Compile Include="System\Xaml\Schema\Reflector.cs" />
+    <Compile Include="System\Xaml\Schema\SafeReflectionInvoker.cs" />
+    <Compile Include="System\Xaml\Schema\ShouldSerializeResult.cs" />
+    <Compile Include="System\Xaml\Schema\TypeReflector.cs" />
+    <Compile Include="System\Xaml\Schema\XamlCollectionKind.cs" />
+    <Compile Include="System\Xaml\Schema\XamlMemberInvoker.cs" />
+    <Compile Include="System\Xaml\Schema\XamlNamespace.cs" />
+    <Compile Include="System\Xaml\Schema\XamlTypeInvoker.cs" />
+    <Compile Include="System\Xaml\Schema\XamlTypeName.cs" />
+    <Compile Include="System\Xaml\Schema\XamlTypeTypeConverter.cs" />
+    <Compile Include="System\Xaml\Schema\XamlValueConverter.cs" />
+    <Compile Include="System\Xaml\ThreeValuedBool.cs" />
+    <Compile Include="System\Xaml\TypeConverterHelper.cs" />
+    <Compile Include="System\Xaml\WeakRefKey.cs" />
+    <Compile Include="System\Xaml\WriterDelegate.cs" />
+    <Compile Include="System\Xaml\XamlBackgroundReader.cs" />
+    <Compile Include="System\Xaml\XamlDeferringLoader.cs" />
+    <Compile Include="System\Xaml\XamlDirective.cs" />
+    <Compile Include="System\Xaml\XamlDuplicateMemberException.cs" />
+    <Compile Include="System\Xaml\XamlException.cs" />
+    <Compile Include="System\Xaml\XamlInternalException.cs" />
+    <Compile Include="System\Xaml\XamlLanguage.cs" />
+    <Compile Include="System\Xaml\XamlLineInfoAddDelegate.cs" />
+    <Compile Include="System\Xaml\XamlMarkupExtensionWriter.cs" />
+    <Compile Include="System\Xaml\XamlMarkupExtensionWriterSettings.cs" />
+    <Compile Include="System\Xaml\XamlMember.cs" />
+    <Compile Include="System\Xaml\XamlNode.cs" />
+    <Compile Include="System\Xaml\XamlNodeAddDelegate.cs" />
+    <Compile Include="System\Xaml\XamlNodeIndexDelegate.cs" />
+    <Compile Include="System\Xaml\XamlNodeList.cs" />
+    <Compile Include="System\Xaml\XamlNodeNextDelegate.cs" />
+    <Compile Include="System\Xaml\XamlNodeQueue.cs" />
+    <Compile Include="System\Xaml\XamlNodeType.cs" />
+    <Compile Include="System\Xaml\XamlObjectEventArgs.cs" />
+    <Compile Include="System\Xaml\XamlObjectReader.cs" />
+    <Compile Include="System\Xaml\XamlObjectReaderException.cs" />
+    <Compile Include="System\Xaml\XamlObjectReaderSettings.cs" />
+    <Compile Include="System\Xaml\XamlObjectWriter.cs" />
+    <Compile Include="System\Xaml\XamlObjectWriterException.cs" />
+    <Compile Include="System\Xaml\XamlObjectWriterSettings.cs" />
+    <Compile Include="System\Xaml\XamlParseException.cs" />
+    <Compile Include="System\Xaml\XamlPropertySet.cs" />
+    <Compile Include="System\Xaml\XamlReader.cs" />
+    <Compile Include="System\Xaml\XamlReaderSettings.cs" />
+    <Compile Include="System\Xaml\XamlSavedContext.cs" />
+    <Compile Include="System\Xaml\XamlSchemaContext.cs" />
+    <Compile Include="System\Xaml\XamlSchemaContextSettings.cs" />
+    <Compile Include="System\Xaml\XamlSchemaException.cs" />
+    <Compile Include="System\Xaml\XamlServices.cs" />
+    <Compile Include="System\Xaml\XamlSubreader.cs" />
+    <Compile Include="System\Xaml\XamlType.cs" />
+    <Compile Include="System\Xaml\XamlWriter.cs" />
+    <Compile Include="System\Xaml\XamlWriterSettings.cs" />
+    <Compile Include="System\Xaml\XamlXmlReader.cs" />
+    <Compile Include="System\Xaml\XamlXmlReaderSettings.cs" />
+    <Compile Include="System\Xaml\XamlXmlWriter.cs" />
+    <Compile Include="System\Xaml\XamlXmlWriterException.cs" />
+    <Compile Include="System\Xaml\XamlXmlWriterSettings.cs" />
+    <Compile Include="System\Xaml\XmlCompatibilityReader.cs" />
+    <Compile Include="System\Xaml\XmlWrappingReader.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="FxResources\System\Xaml\SR.resources" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\System.Runtime\System.Runtime.csproj">
+      <Project>{6A55D97D-28AF-4C9F-A2C3-5CA1026226C9}</Project>
+      <Name>System.Runtime</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

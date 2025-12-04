@@ -1,0 +1,269 @@
+<ctrls:WindowBase
+	x:Class="dnSpy.Documents.Tabs.Dialogs.ExportToProjectDlg"
+	x:ClassModifier="internal" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ctrls="clr-namespace:dnSpy.Contracts.Controls;assembly=dnSpy.Contracts.DnSpy" xmlns:mvvmvc="clr-namespace:dnSpy.Contracts.MVVM.Converters;assembly=dnSpy.Contracts.DnSpy" xmlns:p="clr-namespace:dnSpy.Properties"
+	Style="{StaticResource DialogWindowStyle}"
+	WindowStartupLocation="CenterOwner"
+	SizeToContent="Height"
+	MinWidth="300"
+	MinHeight="200"
+	Title="{x:Static p:dnSpy_Resources.ExportToProject_Title}"
+	Width="400" xmlns:dialogs="clr-namespace:dnSpy.Documents.Tabs.Dialogs"
+	FocusManager.FocusedElement="{Binding ElementName=destDirTextBox}">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<BooleanToVisibilityConverter
+				x:Key="BooleanToVisibilityConverter" />
+			<mvvmvc:NegateBooleanConverter
+				x:Key="NegateBooleanConverter" />
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				Height="*" />
+			<RowDefinition
+				Height="Auto" />
+		</Grid.RowDefinitions>
+		<ScrollViewer
+			Grid.Row="0"
+			VerticalScrollBarVisibility="Auto">
+			<Grid>
+				<Grid
+					Row="0"
+					Margin="0 5 5 0"
+					IsEnabled="{Binding CanEditSettings}"
+					Visibility="{Binding NoExportErrors, Converter={StaticResource BooleanToVisibilityConverter}}">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							Width="Auto" />
+						<ColumnDefinition
+							Width="*" />
+						<ColumnDefinition
+							Width="Auto" />
+					</Grid.ColumnDefinitions>
+					<Grid.RowDefinitions>
+						<RowDefinition
+							Height="Auto" />
+						<RowDefinition
+							Height="Auto" />
+						<RowDefinition
+							Height="Auto" />
+						<RowDefinition
+							Height="Auto" />
+						<RowDefinition
+							Height="Auto" />
+						<RowDefinition
+							Height="Auto" />
+						<RowDefinition
+							Height="Auto" />
+						<RowDefinition
+							Height="Auto" />
+						<RowDefinition
+							Height="Auto" />
+						<RowDefinition
+							Height="Auto" />
+						<RowDefinition
+							Height="*" />
+					</Grid.RowDefinitions>
+					<Label
+						Grid.Row="0"
+						Grid.Column="0"
+						Margin="0 5 0 0"
+						Content="{x:Static p:dnSpy_Resources.ExportToProject_DestinationFolder}"
+						Target="{Binding ElementName=destDirTextBox}" />
+					<TextBox
+						Name="destDirTextBox"
+						Grid.Row="0"
+						Grid.Column="1"
+						Margin="5 5 0 0"
+						Text="{Binding Directory, ValidatesOnDataErrors=True, ValidatesOnExceptions=True, UpdateSourceTrigger=PropertyChanged}" />
+					<Button
+						Grid.Row="0"
+						Grid.Column="2"
+						Margin="5 5 0 0"
+						Style="{StaticResource EllipsisButton}"
+						Command="{Binding PickDestDirCommand}" />
+					<Label
+						Grid.Row="1"
+						Grid.Column="0"
+						Margin="0 5 0 0"
+						Content="{x:Static p:dnSpy_Resources.ExportToProject_SolutionFilename}"
+						Target="{Binding ElementName=solutionTextBox}" />
+					<TextBox
+						Name="solutionTextBox"
+						Grid.Row="1"
+						Grid.Column="1"
+						Margin="5 5 0 0"
+						Text="{Binding SolutionFilename, ValidatesOnDataErrors=True, ValidatesOnExceptions=True, UpdateSourceTrigger=PropertyChanged}"
+						IsEnabled="{Binding CreateSolution}" />
+					<CheckBox
+						Grid.Row="1"
+						Grid.Column="2"
+						Margin="5 5 0 0"
+						VerticalAlignment="Center"
+						HorizontalAlignment="Left"
+						IsChecked="{Binding CreateSolution}" />
+					<Label
+						Grid.Row="2"
+						Grid.Column="0"
+						Margin="0 5 0 0"
+						Content="{x:Static p:dnSpy_Resources.ExportToProject_ProjectVersion}"
+						Target="{Binding ElementName=versionComboBox}" />
+					<ComboBox
+						Name="versionComboBox"
+						Grid.Row="2"
+						Grid.Column="1"
+						Margin="5 5 0 0"
+						DisplayMemberPath="Name"
+						HorizontalAlignment="Stretch"
+						VerticalContentAlignment="Center"
+						ItemsSource="{Binding ProjectVersionVM.Items}"
+						SelectedIndex="{Binding ProjectVersionVM.SelectedIndex}" />
+					<Label
+						Grid.Row="3"
+						Grid.Column="0"
+						Margin="0 5 0 0"
+						Content="{x:Static p:dnSpy_Resources.ExportToProject_Language}"
+						Target="{Binding ElementName=decompilerComboBox}" />
+					<ComboBox
+						Name="decompilerComboBox"
+						Grid.Row="3"
+						Grid.Column="1"
+						Margin="5 0 0 0"
+						DisplayMemberPath="UniqueNameUI"
+						HorizontalAlignment="Stretch"
+						VerticalContentAlignment="Center"
+						ItemsSource="{Binding AllDecompilers}"
+						SelectedItem="{Binding Decompiler}" />
+					<Label
+						Grid.Row="4"
+						Grid.Column="0"
+						Margin="0 5 0 0"
+						Content="{x:Static p:dnSpy_Resources.ExportToProject_ProjectGuid}"
+						Target="{Binding ElementName=projectGuidTextBox}" />
+					<TextBox
+						Name="projectGuidTextBox"
+						Grid.Row="4"
+						Grid.Column="1"
+						Margin="5 5 0 0"
+						Text="{Binding ProjectGuid.StringValue, ValidatesOnDataErrors=True, ValidatesOnExceptions=True, UpdateSourceTrigger=PropertyChanged}" />
+					<Button
+						Grid.Row="4"
+						Grid.Column="2"
+						Margin="5 5 0 0"
+						Content="{x:Static p:dnSpy_Resources.ExportToProject_NewGuid}"
+						Command="{Binding GenerateNewProjectGuidCommand}" />
+					<CheckBox
+						Grid.Row="5"
+						Grid.Column="0"
+						Grid.ColumnSpan="2"
+						Margin="5 5 0 0"
+						Content="{x:Static p:dnSpy_Resources.ExportToProject_UnpackResources}"
+						IsChecked="{Binding UnpackResources}" />
+					<CheckBox
+						Grid.Row="6"
+						Grid.Column="0"
+						Grid.ColumnSpan="2"
+						Margin="5 5 0 0"
+						Content="{x:Static p:dnSpy_Resources.ExportToProject_CreateResX}"
+						IsChecked="{Binding CreateResX}"
+						IsEnabled="{Binding CanCreateResX}" />
+					<CheckBox
+						Grid.Row="7"
+						Grid.Column="0"
+						Grid.ColumnSpan="2"
+						Margin="5 5 0 0"
+						Content="{x:Static p:dnSpy_Resources.ExportToProject_DecompileXaml}"
+						IsChecked="{Binding DecompileXaml}"
+						IsEnabled="{Binding CanDecompileBaml}" />
+					<CheckBox
+						Grid.Row="8"
+						Grid.Column="0"
+						Grid.ColumnSpan="2"
+						Margin="5 5 0 0"
+						Content="{x:Static p:dnSpy_Resources.ExportToProject_OpenProjectInVisualStudio}"
+						IsChecked="{Binding OpenProject}" />
+					<TextBlock
+						Grid.Row="9"
+						Grid.Column="0"
+						Grid.ColumnSpan="3"
+						Margin="5 5 5 0"
+						TextWrapping="Wrap"
+						Text="{Binding FilesToExportMessage}" />
+				</Grid>
+				<Grid
+					Row="0"
+					Margin="5 5 5 0"
+					Visibility="{Binding ExportErrors, Converter={StaticResource BooleanToVisibilityConverter}}">
+					<Grid.RowDefinitions>
+						<RowDefinition
+							Height="Auto" />
+						<RowDefinition
+							Height="*" />
+					</Grid.RowDefinitions>
+					<TextBlock
+						Grid.Row="0"
+						Margin="0 0 0 0"
+						Text="{x:Static p:dnSpy_Resources.ExportToProject_ErrorLogMsg}" />
+					<TextBox
+						Grid.Row="1"
+						Margin="0 5 0 0"
+						Background="{DynamicResource CommonControlsTextBoxErrorBackground}"
+						Foreground="{DynamicResource CommonControlsTextBoxErrorForeground}"
+						TextWrapping="Wrap"
+						HorizontalAlignment="Stretch"
+						VerticalAlignment="Stretch"
+						HorizontalContentAlignment="Left"
+						VerticalContentAlignment="Top"
+						IsReadOnly="True"
+						VerticalScrollBarVisibility="Auto"
+						Text="{Binding ErrorLog, Mode=OneWay}" />
+				</Grid>
+			</Grid>
+		</ScrollViewer>
+		<Grid
+			Row="1"
+			Margin="5">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition
+					Width="*" />
+				<ColumnDefinition
+					Width="Auto" />
+				<ColumnDefinition
+					Width="Auto" />
+			</Grid.ColumnDefinitions>
+			<ProgressBar
+				Name="progressBar"
+				Grid.Column="0"
+				Margin="0 0 5 0"
+				VerticalAlignment="Stretch"
+				HorizontalAlignment="Stretch"
+				IsIndeterminate="{Binding IsIndeterminate}"
+				Minimum="{Binding ProgressMinimum}"
+				Maximum="{Binding ProgressMaximum}"
+				Value="{Binding TotalProgress, Mode=OneWay}"
+				Visibility="{Binding IsExporting, Converter={StaticResource BooleanToVisibilityConverter}}" />
+			<Button
+				Grid.Column="1"
+				Content="{x:Static p:dnSpy_Resources.ExportToProject_Button_Export}"
+				IsDefault="True"
+				Style="{StaticResource DialogButton}"
+				Margin="0 0 5 0"
+				Command="{Binding ExportProjectsCommand}" />
+			<Button
+				Grid.Column="2"
+				Content="{x:Static p:dnSpy_Resources.Button_Cancel}"
+				IsCancel="True"
+				Style="{StaticResource DialogButton}"
+				Margin="0 0 0 0"
+				Visibility="{Binding IsNotComplete, Converter={StaticResource BooleanToVisibilityConverter}}" />
+			<Button
+				Grid.Column="2"
+				Content="{x:Static p:dnSpy_Resources.Button_Close}"
+				IsCancel="True"
+				Style="{StaticResource DialogButton}"
+				Margin="0 0 0 0"
+				Visibility="{Binding IsComplete, Converter={StaticResource BooleanToVisibilityConverter}}" />
+		</Grid>
+	</Grid>
+</ctrls:WindowBase>

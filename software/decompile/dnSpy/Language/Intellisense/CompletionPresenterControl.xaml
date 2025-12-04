@@ -1,0 +1,155 @@
+<UserControl
+	x:Class="dnSpy.Language.Intellisense.CompletionPresenterControl"
+	x:ClassModifier="internal" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:dnSpy.Language.Intellisense" xmlns:img="clr-namespace:dnSpy.Contracts.Images;assembly=dnSpy.Contracts.DnSpy" xmlns:mvvm="clr-namespace:dnSpy.Contracts.MVVM;assembly=dnSpy.Contracts.DnSpy"
+	Name="theControl">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<local:CollectionBooleanToVisibilityConverter
+				x:Key="CollectionBooleanToVisibilityConverter" />
+			<local:CompletionTextConverter
+				x:Key="CompletionTextConverter" />
+			<local:FilterToolTipConverter
+				x:Key="FilterToolTipConverter" />
+			<BooleanToVisibilityConverter
+				x:Key="BooleanToVisibilityConverter" />
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				Height="Auto" />
+			<RowDefinition
+				Height="*" />
+			<RowDefinition
+				Height="Auto" />
+		</Grid.RowDefinitions>
+		<ListBox
+			Name="completionsListBox"
+			Grid.Row="1"
+			SelectionMode="Single"
+			mvvm:AutomationPeerMemoryLeakWorkaround.Initialize="True"
+			VirtualizingPanel.IsVirtualizing="True"
+			VirtualizingPanel.VirtualizationMode="Recycling"
+			HorizontalContentAlignment="Stretch"
+			img:DsImage.BackgroundBrush="{Binding Background, RelativeSource={RelativeSource Self}}">
+			<ItemsControl.ItemTemplate>
+				<DataTemplate>
+					<Grid>
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								Width="Auto" />
+							<ColumnDefinition
+								Width="*" />
+							<ColumnDefinition
+								Width="Auto" />
+							<ColumnDefinition
+								Width="Auto" />
+						</Grid.ColumnDefinitions>
+						<ContentPresenter
+							Grid.Column="0"
+							Margin="1 1 3 1"
+							Content="{Binding ImageUIObject}" />
+						<ContentPresenter
+							Grid.Column="1"
+							Margin="2 0 2 0">
+							<ContentPresenter.Content>
+								<MultiBinding
+									Converter="{StaticResource CompletionTextConverter}"
+									ConverterParameter="DisplayText">
+									<Binding
+										Mode="OneWay"
+										Path="DisplayTextObject" />
+									<Binding
+										Mode="OneWay"
+										Path="DataContext"
+										ElementName="theControl" />
+								</MultiBinding>
+							</ContentPresenter.Content>
+						</ContentPresenter>
+						<ContentPresenter
+							Grid.Column="2">
+							<ContentPresenter.Content>
+								<MultiBinding
+									Converter="{StaticResource CompletionTextConverter}"
+									ConverterParameter="Suffix">
+									<Binding
+										Mode="OneWay"
+										Path="SuffixObject" />
+									<Binding
+										Mode="OneWay"
+										Path="DataContext"
+										ElementName="theControl" />
+								</MultiBinding>
+							</ContentPresenter.Content>
+						</ContentPresenter>
+						<ItemsControl
+							Grid.Column="3"
+							Margin="3 1 1 1"
+							Background="{DynamicResource ListBoxBackground}"
+							VerticalContentAlignment="Center"
+							mvvm:AutomationPeerMemoryLeakWorkaround.Initialize="True"
+							ItemsSource="{Binding AttributeIcons}"
+							Visibility="{Binding AttributeIcons, Converter={StaticResource CollectionBooleanToVisibilityConverter}}">
+							<ItemsControl.ItemsPanel>
+								<ItemsPanelTemplate>
+									<StackPanel
+										Orientation="Horizontal" />
+								</ItemsPanelTemplate>
+							</ItemsControl.ItemsPanel>
+							<ItemsControl.ItemTemplate>
+								<DataTemplate>
+									<ContentPresenter
+										Content="{Binding ImageUIObject}" />
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</Grid>
+				</DataTemplate>
+			</ItemsControl.ItemTemplate>
+		</ListBox>
+		<ItemsControl
+			Grid.Row="2"
+			Background="{DynamicResource ListBoxBackground}"
+			mvvm:AutomationPeerMemoryLeakWorkaround.Initialize="True"
+			BorderBrush="{DynamicResource ListBoxBorder}"
+			BorderThickness="1 0 1 1"
+			VerticalContentAlignment="Center"
+			ItemsSource="{Binding Filters}"
+			Visibility="{Binding HasFilters, Converter={StaticResource BooleanToVisibilityConverter}}"
+			img:DsImage.BackgroundBrush="{Binding Background, RelativeSource={RelativeSource Self}}">
+			<ItemsControl.ItemsPanel>
+				<ItemsPanelTemplate>
+					<StackPanel
+						Orientation="Horizontal" />
+				</ItemsPanelTemplate>
+			</ItemsControl.ItemsPanel>
+			<ItemsControl.ItemTemplate>
+				<DataTemplate>
+					<CheckBox
+						Margin="0 0 0 0"
+						Width="24"
+						Height="24"
+						Focusable="False"
+						Style="{StaticResource ToolBar.ToggleButtonStyleKey}"
+						IsChecked="{Binding IsChecked}"
+						IsEnabled="{Binding IsEnabled}">
+						<img:DsImage
+							Margin="0 0 0 0"
+							ImageReference="{Binding ImageReference}" />
+						<FrameworkElement.ToolTip>
+							<MultiBinding
+								Converter="{StaticResource FilterToolTipConverter}">
+								<Binding
+									Mode="OneWay" />
+								<Binding
+									Mode="OneWay"
+									Path="DataContext"
+									ElementName="theControl" />
+							</MultiBinding>
+						</FrameworkElement.ToolTip>
+					</CheckBox>
+				</DataTemplate>
+			</ItemsControl.ItemTemplate>
+		</ItemsControl>
+	</Grid>
+</UserControl>

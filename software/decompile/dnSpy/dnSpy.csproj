@@ -1,0 +1,2255 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6A55D97D-28AF-4C9F-A2C3-5CA1026226C1}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>dnSpy</RootNamespace>
+    <AssemblyName>dnSpy</AssemblyName>
+    <TargetFrameworkVersion>v5.0</TargetFrameworkVersion>
+    <TargetFrameworkIdentifier>.NETCoreApp</TargetFrameworkIdentifier>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60DC8134-EBA5-43B8-BCC9-BB4BC16C2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>dnSpy.ico</ApplicationIcon>
+    <StartupObject>dnSpy.MainApp.StartUpClass</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <NoStdLib>true</NoStdLib>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <NoStdLib>true</NoStdLib>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="dnSpy.Contracts.Debugger.DotNet">
+      <HintPath>..\..\dnSpy\bin\dnSpy.Contracts.Debugger.DotNet.dll</HintPath>
+    </Reference>
+    <Reference Include="dnSpy.Contracts.DnSpy">
+      <HintPath>..\..\dnSpy\bin\dnSpy.Contracts.DnSpy.dll</HintPath>
+    </Reference>
+    <Reference Include="dnSpy.Contracts.Logic">
+      <HintPath>..\..\dnSpy\bin\dnSpy.Contracts.Logic.dll</HintPath>
+    </Reference>
+    <Reference Include="dnSpy.Decompiler">
+      <HintPath>..\..\dnSpy\bin\dnSpy.Decompiler.dll</HintPath>
+    </Reference>
+    <Reference Include="dnSpy.Roslyn">
+      <HintPath>..\..\dnSpy\bin\dnSpy.Roslyn.dll</HintPath>
+    </Reference>
+    <Reference Include="dnSpy.Roslyn.CSharp.EditorFeatures">
+      <HintPath>..\..\dnSpy\bin\dnSpy.Roslyn.CSharp.EditorFeatures.dll</HintPath>
+    </Reference>
+    <Reference Include="dnSpy.Roslyn.EditorFeatures">
+      <HintPath>..\..\dnSpy\bin\dnSpy.Roslyn.EditorFeatures.dll</HintPath>
+    </Reference>
+    <Reference Include="dnSpy.Roslyn.VisualBasic.EditorFeatures">
+      <HintPath>..\..\dnSpy\bin\dnSpy.Roslyn.VisualBasic.EditorFeatures.dll</HintPath>
+    </Reference>
+    <Reference Include="Iced">
+      <HintPath>..\..\dnSpy\bin\Iced.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.TreeView">
+      <HintPath>..\..\dnSpy\bin\ICSharpCode.TreeView.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp">
+      <HintPath>..\..\dnSpy\bin\Microsoft.CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.Composition">
+      <HintPath>..\..\dnSpy\bin\Microsoft.VisualStudio.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.CoreUtility">
+      <HintPath>..\..\dnSpy\bin\Microsoft.VisualStudio.CoreUtility.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.Language.Intellisense">
+      <HintPath>..\..\dnSpy\bin\Microsoft.VisualStudio.Language.Intellisense.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.Text.Data">
+      <HintPath>..\..\dnSpy\bin\Microsoft.VisualStudio.Text.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.Text.Logic">
+      <HintPath>..\..\dnSpy\bin\Microsoft.VisualStudio.Text.Logic.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.Text.UI">
+      <HintPath>..\..\dnSpy\bin\Microsoft.VisualStudio.Text.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.Text.UI.Wpf">
+      <HintPath>..\..\dnSpy\bin\Microsoft.VisualStudio.Text.UI.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Win32.Primitives">
+      <HintPath>..\..\dnSpy\bin\Microsoft.Win32.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Win32.Registry">
+      <HintPath>..\..\dnSpy\bin\Microsoft.Win32.Registry.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Win32.SystemEvents">
+      <HintPath>..\..\dnSpy\bin\Microsoft.Win32.SystemEvents.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections">
+      <HintPath>..\..\dnSpy\bin\System.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel">
+      <HintPath>..\..\dnSpy\bin\System.ComponentModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition">
+      <HintPath>..\..\dnSpy\bin\System.ComponentModel.Composition.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.TypeConverter">
+      <HintPath>..\..\dnSpy\bin\System.ComponentModel.TypeConverter.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.FileVersionInfo">
+      <HintPath>..\..\dnSpy\bin\System.Diagnostics.FileVersionInfo.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.Process">
+      <HintPath>..\..\dnSpy\bin\System.Diagnostics.Process.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing.Primitives">
+      <HintPath>..\..\dnSpy\bin\System.Drawing.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.FileSystem">
+      <HintPath>..\..\dnSpy\bin\System.IO.FileSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Linq.Expressions">
+      <HintPath>..\..\dnSpy\bin\System.Linq.Expressions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ObjectModel">
+      <HintPath>..\..\dnSpy\bin\System.ObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices">
+      <HintPath>..\..\dnSpy\bin\System.Runtime.InteropServices.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Loader">
+      <HintPath>..\..\dnSpy\bin\System.Runtime.Loader.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Principal.Windows">
+      <HintPath>..\..\dnSpy\bin\System.Security.Principal.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.RegularExpressions">
+      <HintPath>..\..\dnSpy\bin\System.Text.RegularExpressions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading">
+      <HintPath>..\..\dnSpy\bin\System.Threading.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Parallel">
+      <HintPath>..\..\dnSpy\bin\System.Threading.Tasks.Parallel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Thread">
+      <HintPath>..\..\dnSpy\bin\System.Threading.Thread.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms">
+      <HintPath>..\..\dnSpy\bin\System.Windows.Forms.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.ReaderWriter">
+      <HintPath>..\..\dnSpy\bin\System.Xml.ReaderWriter.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.XDocument">
+      <HintPath>..\..\dnSpy\bin\System.Xml.XDocument.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsFormsIntegration" />
+    <Reference Include="System.Windows.Controls.Ribbon" />
+    <Reference Include="PresentationFramework.Aero" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BackgroundImage\BackgroundImageOptionDefinitions.cs" />
+    <Compile Include="BackgroundImage\BackgroundImageOptionDefinitionService.cs" />
+    <Compile Include="BackgroundImage\BackgroundImageService.cs" />
+    <Compile Include="BackgroundImage\BackgroundImageSettings.cs" />
+    <Compile Include="BackgroundImage\BackgroundImageSettingsService.cs" />
+    <Compile Include="BackgroundImage\DefaultRawSettings.cs" />
+    <Compile Include="BackgroundImage\Dialog\AppSettingsPageImpl.cs" />
+    <Compile Include="BackgroundImage\Dialog\AppSettingsPageProvider.cs" />
+    <Compile Include="BackgroundImage\Dialog\Settings.cs" />
+    <Compile Include="BackgroundImage\HexViewBackgroundImageService.cs" />
+    <Compile Include="BackgroundImage\IBackgroundImageOptionDefinitionService.cs" />
+    <Compile Include="BackgroundImage\IBackgroundImageSettings.cs" />
+    <Compile Include="BackgroundImage\IBackgroundImageSettingsService.cs" />
+    <Compile Include="BackgroundImage\IImageSourceService.cs" />
+    <Compile Include="BackgroundImage\IImageSourceServiceListener.cs" />
+    <Compile Include="BackgroundImage\IImageSourceServiceProvider.cs" />
+    <Compile Include="BackgroundImage\ImageSettingsInfo.cs" />
+    <Compile Include="BackgroundImage\ImageSourceService.cs" />
+    <Compile Include="BackgroundImage\ImageSourceServiceProvider.cs" />
+    <Compile Include="BackgroundImage\RawSettings.cs" />
+    <Compile Include="BackgroundImage\TextViewBackgroundImageService.cs" />
+    <Compile Include="BackgroundImage\WpfHexViewCreationListenerImpl.cs" />
+    <Compile Include="BackgroundImage\WpfTextViewCreationListener.cs" />
+    <Compile Include="Bookmarks\BookmarkImageUtilities.cs" />
+    <Compile Include="Bookmarks\BookmarkKind.cs" />
+    <Compile Include="Bookmarks\Commands\AppMenuCommands.cs" />
+    <Compile Include="Bookmarks\Commands\MainMenuOperations.cs" />
+    <Compile Include="Bookmarks\Commands\MainMenuOperationsImpl.cs" />
+    <Compile Include="Bookmarks\DotNet\BookmarkFormatterService.cs" />
+    <Compile Include="Bookmarks\DotNet\BookmarkFormatterServiceImpl.cs" />
+    <Compile Include="Bookmarks\DotNet\BookmarkLocationFormatterProviderImpl.cs" />
+    <Compile Include="Bookmarks\DotNet\DotNetBookmarkFactoryImpl.cs" />
+    <Compile Include="Bookmarks\DotNet\DotNetBookmarkLocationFactory.cs" />
+    <Compile Include="Bookmarks\DotNet\DotNetBookmarkLocationFactoryImpl.cs" />
+    <Compile Include="Bookmarks\DotNet\DotNetBookmarkLocationFormatter.cs" />
+    <Compile Include="Bookmarks\DotNet\DotNetBookmarkLocationSerializer.cs" />
+    <Compile Include="Bookmarks\DotNet\DotNetMethodBodyBookmarkLocationFormatterImpl.cs" />
+    <Compile Include="Bookmarks\DotNet\DotNetMethodBodyBookmarkLocationImpl.cs" />
+    <Compile Include="Bookmarks\DotNet\DotNetMethodBodyBookmarkLocationSerializer.cs" />
+    <Compile Include="Bookmarks\DotNet\DotNetReferenceConverter.cs" />
+    <Compile Include="Bookmarks\DotNet\DotNetTokenBookmarkLocationFormatterImpl.cs" />
+    <Compile Include="Bookmarks\DotNet\DotNetTokenBookmarkLocationImpl.cs" />
+    <Compile Include="Bookmarks\DotNet\DotNetTokenBookmarkLocationSerializer.cs" />
+    <Compile Include="Bookmarks\DotNet\IDotNetBookmarkLocation.cs" />
+    <Compile Include="Bookmarks\DotNet\TextEditor\BookmarkDocumentProviderImpl.cs" />
+    <Compile Include="Bookmarks\DotNet\TextEditor\BookmarkGlyphTextMarkerLocationProviderImpl.cs" />
+    <Compile Include="Bookmarks\DotNet\TextEditor\DeleteBookmarksInRemovedModules.cs" />
+    <Compile Include="Bookmarks\DotNet\TextEditor\TextViewDotNetMethodBodyBookmarkLocationProvider.cs" />
+    <Compile Include="Bookmarks\DotNet\TextEditor\TextViewDotNetTokenBookmarkLocationProvider.cs" />
+    <Compile Include="Bookmarks\Impl\BookmarkDisplaySettingsBase.cs" />
+    <Compile Include="Bookmarks\Impl\BookmarkDisplaySettingsImpl.cs" />
+    <Compile Include="Bookmarks\Impl\BookmarkImpl.cs" />
+    <Compile Include="Bookmarks\Impl\BookmarkLocationFormatterService.cs" />
+    <Compile Include="Bookmarks\Impl\BookmarkLocationFormatterServiceImpl.cs" />
+    <Compile Include="Bookmarks\Impl\BookmarkLocationSerializerService.cs" />
+    <Compile Include="Bookmarks\Impl\BookmarkLocationSerializerServiceImpl.cs" />
+    <Compile Include="Bookmarks\Impl\BookmarkSerializerService.cs" />
+    <Compile Include="Bookmarks\Impl\BookmarkSerializerServiceImpl.cs" />
+    <Compile Include="Bookmarks\Impl\BookmarksListSettings.cs" />
+    <Compile Include="Bookmarks\Impl\BookmarksListSettingsListener.cs" />
+    <Compile Include="Bookmarks\Impl\BookmarksSerializer.cs" />
+    <Compile Include="Bookmarks\Impl\BookmarksServiceImpl.cs" />
+    <Compile Include="Bookmarks\Impl\NullBookmarkLocationFormatter.cs" />
+    <Compile Include="Bookmarks\Navigator\BookmarkNavigator2.cs" />
+    <Compile Include="Bookmarks\Navigator\BookmarkNavigatorImpl.cs" />
+    <Compile Include="Bookmarks\Navigator\ViewBookmarkProvider.cs" />
+    <Compile Include="Bookmarks\Settings\BookmarksAppSettingsPage.cs" />
+    <Compile Include="Bookmarks\Settings\BookmarksAppSettingsPageProvider.cs" />
+    <Compile Include="Bookmarks\Settings\BookmarksSettingsBase.cs" />
+    <Compile Include="Bookmarks\Settings\BookmarksSettingsImpl.cs" />
+    <Compile Include="Bookmarks\TextEditor\BookmarkGlyphTextMarkerHandler.cs" />
+    <Compile Include="Bookmarks\TextEditor\BookmarkGlyphTextMarkerHandlerImpl.cs" />
+    <Compile Include="Bookmarks\TextEditor\BookmarkGlyphTextMarkerLocationProviderService.cs" />
+    <Compile Include="Bookmarks\TextEditor\BookmarkGlyphTextMarkerLocationProviderServiceImpl.cs" />
+    <Compile Include="Bookmarks\TextEditor\BookmarkInfo.cs" />
+    <Compile Include="Bookmarks\TextEditor\BookmarkMarker.cs" />
+    <Compile Include="Bookmarks\TextEditor\BookmarkMarkerDocumentViewerListener.cs" />
+    <Compile Include="Bookmarks\TextEditor\DocViewer\DocumentViewerBookmarksOperations.cs" />
+    <Compile Include="Bookmarks\TextEditor\DocViewer\DocumentViewerBookmarksOperationsImpl.cs" />
+    <Compile Include="Bookmarks\TextEditor\DocViewer\DocumentViewerBookmarksOperationsProvider.cs" />
+    <Compile Include="Bookmarks\TextEditor\DocViewer\DocumentViewerBookmarksOperationsProviderImpl.cs" />
+    <Compile Include="Bookmarks\TextEditor\DocViewer\DocumentViewerCommandInfoProvider.cs" />
+    <Compile Include="Bookmarks\TextEditor\DocViewer\DocumentViewerCommandTargetFilter.cs" />
+    <Compile Include="Bookmarks\TextEditor\DocViewer\DocumentViewerCommandTargetFilterProvider.cs" />
+    <Compile Include="Bookmarks\TextEditor\EnableAllBookmarksKind.cs" />
+    <Compile Include="Bookmarks\TextEditor\TextViewBookmarkService.cs" />
+    <Compile Include="Bookmarks\TextEditor\TextViewBookmarkServiceImpl.cs" />
+    <Compile Include="Bookmarks\TextEditor\ToggleCreateBookmarkKind.cs" />
+    <Compile Include="Bookmarks\TextEditor\ToggleEnableBookmarkKind.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarkColumnConverter.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarkContext.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarkFormatter.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarkFormatterProvider.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarkNameTaggerProvider.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarksCommandsLoader.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarksContent.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarksControl.xaml.cs">
+      <DependentUpon>BookmarksControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarksCtxMenuContext.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarksOperations.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarksOperationsImpl.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarksToolWindowContent.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarksToolWindowContentProvider.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarksVM.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarksWindowColumnIds.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarkTagger.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\BookmarkVM.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\CopyBookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\DisableBookmarkBookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\EditLabelsBookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\EditNameBookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\EnableBookmarkBookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\ExportSelectedBookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\GoToSourceBookmarkCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\IBookmarkContext.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\IBookmarksContent.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\IBookmarksVM.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\RemoveAllBookmarksBookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\RemoveBookmarkBookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\SearchTextClassifierProvider.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\SelectAllBookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\ShowDeclaringTypesBookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\ShowModuleNamesBookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\ShowNamespacesBookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\ShowParameterNamesBookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\ShowParameterTypesBookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\ShowReturnTypesBookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\ShowTokensBookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\ShowTypeKeywordsBookmarksCtxMenuCommand.cs" />
+    <Compile Include="Bookmarks\ToolWindows\Bookmarks\ViewBookmarkProviderImpl.cs" />
+    <Compile Include="Bookmarks\ToolWindows\ILazyToolWindowVM.cs" />
+    <Compile Include="Bookmarks\ToolWindows\LazyToolWindowVMHelper.cs" />
+    <Compile Include="Bookmarks\UI\BulkObservableCollection.cs" />
+    <Compile Include="Bookmarks\UI\ContentTypeDefinitions.cs" />
+    <Compile Include="Bookmarks\UI\FormatterObject.cs" />
+    <Compile Include="Commands\CommandService.cs" />
+    <Compile Include="Commands\DefaultCommandInfoProvider.cs" />
+    <Compile Include="Commands\KeyShortcutCollection.cs" />
+    <Compile Include="Commands\ProviderAndCommand.cs" />
+    <Compile Include="Commands\RegisteredCommandElement.cs" />
+    <Compile Include="Controls\CurrentWinSysType.cs" />
+    <Compile Include="Controls\DpiService.cs" />
+    <Compile Include="Controls\FastTreeNodeView.cs" />
+    <Compile Include="Controls\GridChildLength.cs" />
+    <Compile Include="Controls\IDpiService.cs" />
+    <Compile Include="Controls\IStackedContentChild.cs" />
+    <Compile Include="Controls\Screen.cs" />
+    <Compile Include="Controls\StackedContent.cs" />
+    <Compile Include="Controls\StackedContentChildImpl.cs" />
+    <Compile Include="Controls\StackedContentChildInfo.cs" />
+    <Compile Include="Controls\StackedContentState.cs" />
+    <Compile Include="Controls\StackedContentStateSerializer.cs" />
+    <Compile Include="Controls\SysMenuButton.cs" />
+    <Compile Include="Controls\TabButton.cs" />
+    <Compile Include="Controls\TextElementFactory.cs" />
+    <Compile Include="Controls\TextElementFactoryImpl.cs" />
+    <Compile Include="Controls\WindowDpiChangedEventArgs.cs" />
+    <Compile Include="Controls\WinSysButton.cs" />
+    <Compile Include="Controls\WinSysType.cs" />
+    <Compile Include="Controls\WpfCommands.cs" />
+    <Compile Include="Controls\WpfCommandService.cs" />
+    <Compile Include="Controls\WpfFocusService.cs" />
+    <Compile Include="Controls\ZoomSelector.cs" />
+    <Compile Include="Culture\Constants.cs" />
+    <Compile Include="Culture\CultureService.cs" />
+    <Compile Include="Culture\CultureSettings.cs" />
+    <Compile Include="Culture\CultureSettingsImpl.cs" />
+    <Compile Include="Culture\ICultureService.cs" />
+    <Compile Include="Culture\ICultureSettings.cs" />
+    <Compile Include="Culture\LanguageInfo.cs" />
+    <Compile Include="Culture\LanguageInfoComparer.cs" />
+    <Compile Include="Culture\LanguagesCommand.cs" />
+    <Compile Include="Culture\LanguageType.cs" />
+    <Compile Include="Culture\ShowSupportedLanguagesCommand.cs" />
+    <Compile Include="Culture\SwitchLanguageCommand.cs" />
+    <Compile Include="Decompiler\DecompilerAppSettingsPageContainer.cs" />
+    <Compile Include="Decompiler\DecompilerService.cs" />
+    <Compile Include="Decompiler\DecompilerServiceSettings.cs" />
+    <Compile Include="Decompiler\DecompilerServiceSettingsImpl.cs" />
+    <Compile Include="Decompiler\DummyDecompiler.cs" />
+    <Compile Include="Decompiler\IDecompilerServiceSettings.cs" />
+    <Compile Include="Decompiler\MethodDebugService.cs" />
+    <Compile Include="Decompiler\MethodDebugServiceDocumentViewerListener.cs" />
+    <Compile Include="Disassembly\CodeStyleAppSettingsPageContainer.cs" />
+    <Compile Include="Disassembly\CodeStyleConstants.cs" />
+    <Compile Include="Disassembly\Viewer\CachedSymbolResolver.cs" />
+    <Compile Include="Disassembly\Viewer\DisassemblyAppSettingsPage.cs" />
+    <Compile Include="Disassembly\Viewer\DisassemblyContentOutput.cs" />
+    <Compile Include="Disassembly\Viewer\DisassemblyContentProviderFactoryImpl.cs" />
+    <Compile Include="Disassembly\Viewer\DisassemblyContentSettingsBase.cs" />
+    <Compile Include="Disassembly\Viewer\DisassemblyContentSettingsImpl.cs" />
+    <Compile Include="Disassembly\Viewer\DisassemblyDocumentTabContent.cs" />
+    <Compile Include="Disassembly\Viewer\DisassemblySettingsPageProvider.cs" />
+    <Compile Include="Disassembly\Viewer\DisassemblyViewerServiceImpl.cs" />
+    <Compile Include="Disassembly\Viewer\DisassemblyViewerServiceSettingsImpl.cs" />
+    <Compile Include="Disassembly\Viewer\InternalFormatterOptions.cs" />
+    <Compile Include="Disassembly\Viewer\SymbolResolverUtils.cs" />
+    <Compile Include="Disassembly\Viewer\X86DisassemblerVM.cs" />
+    <Compile Include="Disassembly\Viewer\X86\DisassemblyContentGenerator.cs" />
+    <Compile Include="Disassembly\Viewer\X86\DisassemblyContentProviderFactory.cs" />
+    <Compile Include="Disassembly\Viewer\X86\DisassemblyContentProviderFactoryDependencies.cs" />
+    <Compile Include="Disassembly\Viewer\X86\DisassemblyContentProviderImpl.cs" />
+    <Compile Include="Disassembly\Viewer\X86\DocumentViewerToolTipProvider.cs" />
+    <Compile Include="Disassembly\Viewer\X86\MnemonicReference.cs" />
+    <Compile Include="Disassembly\Viewer\X86\RegisterUtils.cs" />
+    <Compile Include="Disassembly\Viewer\X86\SymbolKindUtils.cs" />
+    <Compile Include="Disassembly\X86\Block.cs" />
+    <Compile Include="Disassembly\X86\BlockFactory.cs" />
+    <Compile Include="Disassembly\X86\CodeStyleSettingsPageProvider.cs" />
+    <Compile Include="Disassembly\X86\DisasmBooleanSetting.cs" />
+    <Compile Include="Disassembly\X86\DisassemblyCodeStyleAppSettingsPage.cs" />
+    <Compile Include="Disassembly\X86\DisassemblySettings.cs" />
+    <Compile Include="Disassembly\X86\DisassemblySettingsUtils.cs" />
+    <Compile Include="Disassembly\X86\FormatterTextKindExtensions.cs" />
+    <Compile Include="Disassembly\X86\GasAppSettingsPage.cs" />
+    <Compile Include="Disassembly\X86\GasDisassemblySettings.cs" />
+    <Compile Include="Disassembly\X86\GasDisassemblySettingsImpl.cs" />
+    <Compile Include="Disassembly\X86\MasmAppSettingsPage.cs" />
+    <Compile Include="Disassembly\X86\MasmDisassemblySettings.cs" />
+    <Compile Include="Disassembly\X86\MasmDisassemblySettingsImpl.cs" />
+    <Compile Include="Disassembly\X86\NasmAppSettingsPage.cs" />
+    <Compile Include="Disassembly\X86\NasmDisassemblySettings.cs" />
+    <Compile Include="Disassembly\X86\NasmDisassemblySettingsImpl.cs" />
+    <Compile Include="Disassembly\X86\X86InstructionInfo.cs" />
+    <Compile Include="Documents\AssemblyResolver.cs" />
+    <Compile Include="Documents\DefaultDsDocumentLoader.cs" />
+    <Compile Include="Documents\DefaultDsDocumentProvider.cs" />
+    <Compile Include="Documents\DocumentToLoad.cs" />
+    <Compile Include="Documents\DotNetPathProvider.cs" />
+    <Compile Include="Documents\DsDocumentLoader.cs" />
+    <Compile Include="Documents\DsDocumentService.cs" />
+    <Compile Include="Documents\DsDocumentServiceAppSettingsModifiedListener.cs" />
+    <Compile Include="Documents\DsDocumentServiceProvider.cs" />
+    <Compile Include="Documents\DsDocumentServiceSettings.cs" />
+    <Compile Include="Documents\DsDocumentServiceSettingsImpl.cs" />
+    <Compile Include="Documents\FileUtils.cs" />
+    <Compile Include="Documents\FrameworkPath.cs" />
+    <Compile Include="Documents\FrameworkPaths.cs" />
+    <Compile Include="Documents\FrameworkVersion.cs" />
+    <Compile Include="Documents\IDsDocumentLoader.cs" />
+    <Compile Include="Documents\IDsDocumentServiceSettings.cs" />
+    <Compile Include="Documents\MethodAnnotations.cs" />
+    <Compile Include="Documents\ReferenceNavigatorServiceImpl.cs" />
+    <Compile Include="Documents\Tabs\AllTabsMenuItemCommand.cs" />
+    <Compile Include="Documents\Tabs\AppCommandLineArgsHandler.cs" />
+    <Compile Include="Documents\Tabs\AsyncShowResult.cs" />
+    <Compile Include="Documents\Tabs\BrowseBackCommand.cs" />
+    <Compile Include="Documents\Tabs\BrowseForwardCommand.cs" />
+    <Compile Include="Documents\Tabs\CloseAllDocumentsCommand.cs" />
+    <Compile Include="Documents\Tabs\CloseAllTabGroupsButThisCommand.cs" />
+    <Compile Include="Documents\Tabs\CloseAllTabGroupsButThisCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\CloseAllTabsButThisCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\CloseAllTabsCommand.cs" />
+    <Compile Include="Documents\Tabs\CloseAllTabsCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\CloseTabCommand.cs" />
+    <Compile Include="Documents\Tabs\CloseTabCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\CloseTabGroupCommand.cs" />
+    <Compile Include="Documents\Tabs\CloseTabGroupCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\CopyTokenCommand.cs" />
+    <Compile Include="Documents\Tabs\CtxMenuTabGroupCommand.cs" />
+    <Compile Include="Documents\Tabs\DecompilationCache.cs" />
+    <Compile Include="Documents\Tabs\DecompilationCacheDocumentListListener.cs" />
+    <Compile Include="Documents\Tabs\DefaultDecompileNode.cs" />
+    <Compile Include="Documents\Tabs\DefaultDocumentList.cs" />
+    <Compile Include="Documents\Tabs\DefaultDocumentListFinder.cs" />
+    <Compile Include="Documents\Tabs\DefaultDocumentTabContentProvider.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\ContentTypeDefinitions.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\DecompilerVM.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\DocumentListColumnConverter.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\DocumentListPrinter.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\DocumentListVM.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\DocumentListVM_Comparer.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\ExportToProjectDlg.xaml.cs">
+      <DependentUpon>ExportToProjectDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Documents\Tabs\Dialogs\ExportToProjectSettings.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\ExportToProjectSettingsImpl.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\ExportToProjectVM.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\GACFileColumnConverter.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\GACFileFinder.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\GACFilePrinter.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\GACFileVM.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\GACFileVM_Comparer.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\GACFileVM_EqualityComparer.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\IExportTask.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\IExportToProjectSettings.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\IGACFileReceiver.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\ITabsVMSettings.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\OpenDocumentListDlg.xaml.cs">
+      <DependentUpon>OpenDocumentListDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Documents\Tabs\Dialogs\OpenDocumentListTextClassifier.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\OpenDocumentListTextClassifierContext.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\OpenDocumentListTextClassifierProvider.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\OpenDocumentListVM.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\OpenDocumentsHelper.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\OpenFromGAC.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\OpenFromGACDlg.xaml.cs">
+      <DependentUpon>OpenFromGACDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Documents\Tabs\Dialogs\OpenFromGACTextClassifier.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\OpenFromGACTextClassifierContext.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\OpenFromGACTextClassifierProvider.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\OpenFromGACVM.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\TabColumnConverter.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\TabPrinter.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\TabsDlg.xaml.cs">
+      <DependentUpon>TabsDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Documents\Tabs\Dialogs\TabsVM.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\TabsVMSettings.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\TabsVMSettingsImpl.cs" />
+    <Compile Include="Documents\Tabs\Dialogs\TabVM.cs" />
+    <Compile Include="Documents\Tabs\DocTabReferenceNavigator.cs" />
+    <Compile Include="Documents\Tabs\DocumentList.cs" />
+    <Compile Include="Documents\Tabs\DocumentListLoader.cs" />
+    <Compile Include="Documents\Tabs\DocumentListService.cs" />
+    <Compile Include="Documents\Tabs\DocumentTabContentFactoryContext.cs" />
+    <Compile Include="Documents\Tabs\DocumentTabContentFactoryService.cs" />
+    <Compile Include="Documents\Tabs\DocumentTabSerializer.cs" />
+    <Compile Include="Documents\Tabs\DocumentTabService.cs" />
+    <Compile Include="Documents\Tabs\DocumentTabServiceLoader.cs" />
+    <Compile Include="Documents\Tabs\DocumentTabServiceSettings.cs" />
+    <Compile Include="Documents\Tabs\DocumentTabServiceSettingsImpl.cs" />
+    <Compile Include="Documents\Tabs\DocumentTabUIContextLocator.cs" />
+    <Compile Include="Documents\Tabs\DocumentTabUIContextLocatorProvider.cs" />
+    <Compile Include="Documents\Tabs\DocumentTreeNodeDecompiler.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\BlockStructureCollection.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\BlockStructureDocumentViewerCustomDataProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\BlockStructureDocumentViewerListener.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\BlockStructureServiceDataProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\BracePairCollection.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\BracePairCommandTargetFilter.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\BracePairCommandTargetFilterProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\BracePairDocumentViewerCustomDataProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\BracePairDocumentViewerListener.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\BracePairResult.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\BracePairResultCollection.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\BracePairService.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\BracePairServiceProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\BracePairTag.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\BracePairViewTagger.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\BracePairViewTaggerProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\ContentTypeDefinitions.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\CopyCodeCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DebugInfoDocumentViewerCustomDataProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DecompileDocumentTabContent.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DecompileDocumentTabContentFactory.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DecompileNodeContext.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DecompilerTabContentClassifierContext.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DecompilerTabContentContentTypes.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DecompilerTabContentContext.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DecompilerTabContentTextElementProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewer.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerCommandInfoProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerCommandTargetFilter.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerCommandTargetFilterProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerCommandTargetMenuItemBase.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerContentFactory.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerContentFactoryProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerControl.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerDotNetSpanMap.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerHighlightReferencesTagger.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerMouseProcessor.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerMouseProcessorProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerOutput.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerService.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerUIElement.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerUIElementCollection.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerUIElementConstants.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerUIElementCustomDataProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerUIElementListener.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerUIElementService.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerUIElementServiceProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerUIElementTagger.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentViewerUIElementTaggerProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\DocumentWriterService.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\FindInCodeCommand.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\FindInCodeContextMenuEntry.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\GlyphTextMarkerServiceDocumentViewerListener.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\HighlightCurrentLineCommand.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\HighlightReferencesDocumentViewerListener.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\HighlightReferencesViewTaggerProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\HighlightRelatedKeywordsDocumentViewerReferenceEnabler.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\HighlightRelatedKeywordsDocumentViewerReferenceEnablerProvid.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\IBracePairService.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\IBracePairServiceProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\IBracePairTag.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\IDocumentViewerContentFactory.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\IDocumentViewerContentFactoryProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\IDocumentViewerHelper.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\IDocumentViewerServiceImpl.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\IDocumentViewerUIElementService.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\IDocumentViewerUIElementServiceProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\IDocumentViewerUIElementTagger.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\IncrementalSearchForwardContextMenuEntry.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\LazyBlockStructureCollection.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\LineSeparatorCollection.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\LineSeparatorDocumentViewerCustomDataProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\LineSeparatorDocumentViewerListener.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\LineSeparatorViewTagger.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\LineSeparatorViewTaggerProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\OpCodeReferenceHandler.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\Settings\AdvancedAppSettingsPage.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\Settings\AppSettingsPageContainer.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\Settings\AppSettingsPageProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\Settings\ContentTypeOptionDefinitionProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\Settings\DocumentViewerOptions.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\Settings\DocumentViewerOptionsService.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\Settings\GeneralAppSettingsPage.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\Settings\IDocumentViewerOptions.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\Settings\IDocumentViewerOptionsService.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\Settings\ScrollBarsAppSettingsPage.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\Settings\TabsAppSettingsPage.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\Settings\TextViewOptionsGroupNameProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\SpanDataCollectionUtilities.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\SpanDataReferenceInfoExtensions.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\SpanReferenceDocumentViewerCustomDataProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\ToolTips\CodeToolTipProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\ToolTips\CodeToolTipSettings.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\ToolTips\CodeToolTipSettingsImpl.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\ToolTips\CodeToolTipWriter.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\ToolTips\DnlibReferenceDocumentViewerToolTipProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\ToolTips\DocumentViewerToolTipService.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\ToolTips\DocumentViewerToolTipServiceCommandTargetFilter.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\ToolTips\DocumentViewerToolTipServiceCommandTargetFilterProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\ToolTips\DocumentViewerToolTipServiceProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\ToolTips\DocumentViewerToolTipServiceQuickInfoSource.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\ToolTips\DocumentViewerToolTipServiceQuickInfoSourceProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\ToolTips\ICodeToolTipSettings.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\ToolTips\NumberDocumentViewerToolTipProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\ToolTips\NumberUtils.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\ToolTips\ToolTipProviderContext.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\WaitAdorner.xaml.cs">
+      <DependentUpon>WaitAdorner.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Documents\Tabs\DocViewer\WordWrapCommand.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\WordWrapInit.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\XmlDocumentWriter.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\XmlDocumentWriterProvider.cs" />
+    <Compile Include="Documents\Tabs\DocViewer\XmlParser.cs" />
+    <Compile Include="Documents\Tabs\DsDocumentInfoSerializer.cs" />
+    <Compile Include="Documents\Tabs\ExportProjectCommand.cs" />
+    <Compile Include="Documents\Tabs\FindNodeContext.cs" />
+    <Compile Include="Documents\Tabs\GoToEntryPointCommand.cs" />
+    <Compile Include="Documents\Tabs\GoToGlobalTypeCctorCommand.cs" />
+    <Compile Include="Documents\Tabs\GoToResourceCommand.cs" />
+    <Compile Include="Documents\Tabs\GoToTokenCommand.cs" />
+    <Compile Include="Documents\Tabs\GoToTokenLoader.cs" />
+    <Compile Include="Documents\Tabs\Hex\HexReferenceHandlerImpl.cs" />
+    <Compile Include="Documents\Tabs\IDecompilationCache.cs" />
+    <Compile Include="Documents\Tabs\IDocumentListLoader.cs" />
+    <Compile Include="Documents\Tabs\IDocumentTabContentFactoryService.cs" />
+    <Compile Include="Documents\Tabs\IDocumentTabServiceSettings.cs" />
+    <Compile Include="Documents\Tabs\IDocumentTabUIContextLocatorProvider.cs" />
+    <Compile Include="Documents\Tabs\IDocumentTreeNodeDecompiler.cs" />
+    <Compile Include="Documents\Tabs\InModifiedModuleHelper.cs" />
+    <Compile Include="Documents\Tabs\InstallTabCommands.cs" />
+    <Compile Include="Documents\Tabs\MenuFileOpenCommand.cs" />
+    <Compile Include="Documents\Tabs\MenuSaveCommand.cs" />
+    <Compile Include="Documents\Tabs\MenuTabGroupCommand.cs" />
+    <Compile Include="Documents\Tabs\MenuTabGroupContext.cs" />
+    <Compile Include="Documents\Tabs\MergeAllTabGroupsCommand.cs" />
+    <Compile Include="Documents\Tabs\MergeAllTabGroupsCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\MoveAllToNextTabGroupCommand.cs" />
+    <Compile Include="Documents\Tabs\MoveAllToNextTabGroupCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\MoveAllToPreviousTabGroupCommand.cs" />
+    <Compile Include="Documents\Tabs\MoveAllToPreviousTabGroupCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\MoveTabGroupAfterNextTabGroupCommand.cs" />
+    <Compile Include="Documents\Tabs\MoveTabGroupAfterNextTabGroupCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\MoveTabGroupBeforePreviousTabGroupCommand.cs" />
+    <Compile Include="Documents\Tabs\MoveTabGroupBeforePreviousTabGroupCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\MoveToNextTabGroupCommand.cs" />
+    <Compile Include="Documents\Tabs\MoveToNextTabGroupCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\MoveToPreviousTabGroupCommand.cs" />
+    <Compile Include="Documents\Tabs\MoveToPreviousTabGroupCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\NavigationCommandInstaller.cs" />
+    <Compile Include="Documents\Tabs\NewHorizontalTabGroupCommand.cs" />
+    <Compile Include="Documents\Tabs\NewHorizontalTabGroupCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\NewTabCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\NewVerticalTabGroupCommand.cs" />
+    <Compile Include="Documents\Tabs\NewVerticalTabGroupCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\NewWindowCommand.cs" />
+    <Compile Include="Documents\Tabs\NodeDecompiler.cs" />
+    <Compile Include="Documents\Tabs\NodePathNameSerializer.cs" />
+    <Compile Include="Documents\Tabs\NodeReferenceDocumentTabContentProvider.cs" />
+    <Compile Include="Documents\Tabs\NodeType.cs" />
+    <Compile Include="Documents\Tabs\NullDocumentTabContent.cs" />
+    <Compile Include="Documents\Tabs\NullDocumentTabUIContext.cs" />
+    <Compile Include="Documents\Tabs\OpenContainingFolderCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\OpenFileInit.cs" />
+    <Compile Include="Documents\Tabs\OpenFromGacCommand.cs" />
+    <Compile Include="Documents\Tabs\OpenFromGacCommandLoader.cs" />
+    <Compile Include="Documents\Tabs\OpenInNewTabCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\OpenListCommand.cs" />
+    <Compile Include="Documents\Tabs\OpenReferenceInNewTabCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\RecentFilesCommand.cs" />
+    <Compile Include="Documents\Tabs\RecentFilesCommandItem.cs" />
+    <Compile Include="Documents\Tabs\RedecompileTabs.cs" />
+    <Compile Include="Documents\Tabs\ReferenceFileFinder.cs" />
+    <Compile Include="Documents\Tabs\RefreshResourcesCommand.cs" />
+    <Compile Include="Documents\Tabs\ReloadCommand.cs" />
+    <Compile Include="Documents\Tabs\ResourceRef.cs" />
+    <Compile Include="Documents\Tabs\SaveCommandInit.cs" />
+    <Compile Include="Documents\Tabs\SaveService.cs" />
+    <Compile Include="Documents\Tabs\SaveTabCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\SearchMsdnCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\SerializedPath.cs" />
+    <Compile Include="Documents\Tabs\SerializedTab.cs" />
+    <Compile Include="Documents\Tabs\SerializedTabGroup.cs" />
+    <Compile Include="Documents\Tabs\SerializedTabGroupWindow.cs" />
+    <Compile Include="Documents\Tabs\Settings\AssemblyExplorerAppSettingsPage.cs" />
+    <Compile Include="Documents\Tabs\Settings\AssemblyExplorerAppSettingsPageProvider.cs" />
+    <Compile Include="Documents\Tabs\Settings\DocumentFilterTypeVM.cs" />
+    <Compile Include="Documents\Tabs\Settings\MemberKindVM.cs" />
+    <Compile Include="Documents\Tabs\ShowCodeEditorCommand.cs" />
+    <Compile Include="Documents\Tabs\ShowCodeEditorCommandLoader.cs" />
+    <Compile Include="Documents\Tabs\SortAssembliesCommand.cs" />
+    <Compile Include="Documents\Tabs\SortAssembliesCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\TabContentImpl.cs" />
+    <Compile Include="Documents\Tabs\TabContentState.cs" />
+    <Compile Include="Documents\Tabs\TabGroupContext.cs" />
+    <Compile Include="Documents\Tabs\TabHistory.cs" />
+    <Compile Include="Documents\Tabs\ToolbarFileOpenCommand.cs" />
+    <Compile Include="Documents\Tabs\TreeNodeReferenceDocumentTabContentProvider.cs" />
+    <Compile Include="Documents\Tabs\UseHorizontalTabGroupsCommand.cs" />
+    <Compile Include="Documents\Tabs\UseHorizontalTabGroupsCtxMenuCommand.cs" />
+    <Compile Include="Documents\Tabs\UseVerticalTabGroupsCommand.cs" />
+    <Compile Include="Documents\Tabs\UseVerticalTabGroupsCtxMenuCommand.cs" />
+    <Compile Include="Documents\TargetFrameworkAttributeInfo.cs" />
+    <Compile Include="Documents\TreeView\AssemblyDocumentNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\AssemblyExplorerMostRecentlyUsedList.cs" />
+    <Compile Include="Documents\TreeView\AssemblyExplorerMostRecentlyUsedListImpl.cs" />
+    <Compile Include="Documents\TreeView\AssemblyReferenceNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\AssemblyRefTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\BaseTypeFolderNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\BaseTypeFolderTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\BaseTypeNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\BaseTypeTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\ContentTypeDefinitions.cs" />
+    <Compile Include="Documents\TreeView\DefaultDsDocumentNodeProvider.cs" />
+    <Compile Include="Documents\TreeView\DerivedTypeNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\DerivedTypesFinder.cs" />
+    <Compile Include="Documents\TreeView\DerivedTypesFolderNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\DerivedTypesFolderTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\DerivedTypeTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\DocumentTreeNodeDataContext.cs" />
+    <Compile Include="Documents\TreeView\DocumentTreeNodeGroups.cs" />
+    <Compile Include="Documents\TreeView\DocumentTreeView.cs" />
+    <Compile Include="Documents\TreeView\DocumentTreeViewAppSettingsConstants.cs" />
+    <Compile Include="Documents\TreeView\DocumentTreeViewAppSettingsModifiedListener.cs" />
+    <Compile Include="Documents\TreeView\DocumentTreeViewProvider.cs" />
+    <Compile Include="Documents\TreeView\DocumentTreeViewSettings.cs" />
+    <Compile Include="Documents\TreeView\DocumentTreeViewSettingsImpl.cs" />
+    <Compile Include="Documents\TreeView\EventNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\EventReferenceNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\EventReferencesFolderNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\EventReferencesFolderTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\EventReferenceTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\EventTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\FieldNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\FieldReferenceNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\FieldReferencesFolderNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\FieldReferencesFolderTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\FieldReferenceTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\FieldTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\ITreeNodeGroup2.cs" />
+    <Compile Include="Documents\TreeView\MemberReferenceFinder.cs" />
+    <Compile Include="Documents\TreeView\MessageNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\MessageTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\MethodNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\MethodReferenceNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\MethodReferencesFolderNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\MethodReferencesFolderTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\MethodReferenceTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\MethodTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\ModuleDocumentNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\ModuleReferenceNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\ModuleRefTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\NamespaceNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\NamespaceTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\PEDocumentNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\PropertyNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\PropertyReferenceNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\PropertyReferencesFolderNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\PropertyReferencesFolderTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\PropertyReferenceTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\PropertyTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\ReferencesFolderNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\ReferencesFolderTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\ResourceElementTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\ResourcesFolderNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\ResourcesFolderTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\Resources\BuiltInResourceElementNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\Resources\ImageResourceElementNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\Resources\ImageResourceNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\Resources\ImageResourceNodeProvider.cs" />
+    <Compile Include="Documents\TreeView\Resources\ResourceElementSetNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\Resources\ResourceElementSetNodeProvider.cs" />
+    <Compile Include="Documents\TreeView\Resources\ResourceNodeFactory.cs" />
+    <Compile Include="Documents\TreeView\Resources\SerializedImageListStreamerResourceElementNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\Resources\SerializedImageListStreamerResourceElementNodeProvider.cs" />
+    <Compile Include="Documents\TreeView\Resources\SerializedImageResourceElementNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\Resources\SerializedImageResourceElementNodeProvider.cs" />
+    <Compile Include="Documents\TreeView\Resources\UnknownResourceNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\Resources\UnknownSerializedResourceElementNodeProvider.cs" />
+    <Compile Include="Documents\TreeView\ResourceTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\RootNode.cs" />
+    <Compile Include="Documents\TreeView\TypeNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\TypeReferenceNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\TypeReferencesFolderNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\TypeReferenceTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\TypeRefInfo.cs" />
+    <Compile Include="Documents\TreeView\TypeSpecsFolderNodeImpl.cs" />
+    <Compile Include="Documents\TreeView\TypeSpecsFolderTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\TypeTreeNodeGroup.cs" />
+    <Compile Include="Documents\TreeView\UnknownDocumentNodeImpl.cs" />
+    <Compile Include="Events\WeakEventList.cs" />
+    <Compile Include="Extension\ExtensionConfig.cs" />
+    <Compile Include="Extension\ExtensionConfigReader.cs" />
+    <Compile Include="Extension\ExtensionService.cs" />
+    <Compile Include="Extension\IExtensionService.cs" />
+    <Compile Include="Extension\LoadedExtension.cs" />
+    <Compile Include="Hex\Adornments\HexToolTipProviderFactoryImpl.cs" />
+    <Compile Include="Hex\Adornments\HexToolTipProviderImpl.cs" />
+    <Compile Include="Hex\Bit8ValueFormatter.cs" />
+    <Compile Include="Hex\ByteArrayHexBufferStream.cs" />
+    <Compile Include="Hex\Classification\DnSpy\ContentTypeDefinitions.cs" />
+    <Compile Include="Hex\Classification\DnSpy\HexTextElementCreatorImpl.cs" />
+    <Compile Include="Hex\Classification\DnSpy\HexTextElementCreatorProviderImpl.cs" />
+    <Compile Include="Hex\Classification\HexBufferClassifierAggregator.cs" />
+    <Compile Include="Hex\Classification\HexClassificationFormatMapServiceImpl.cs" />
+    <Compile Include="Hex\Classification\HexClassifierAggregator.cs" />
+    <Compile Include="Hex\Classification\HexClassifierAggregatorServiceImpl.cs" />
+    <Compile Include="Hex\Classification\HexEditorFormatMapServiceImpl.cs" />
+    <Compile Include="Hex\Classification\HexTextView.cs" />
+    <Compile Include="Hex\Classification\HexViewClassificationFormatMap.cs" />
+    <Compile Include="Hex\Classification\HexViewClassifierAggregator.cs" />
+    <Compile Include="Hex\Classification\HexViewClassifierAggregatorServiceImpl.cs" />
+    <Compile Include="Hex\Classification\HexViewEditorFormatMap.cs" />
+    <Compile Include="Hex\Commands\CommandInfoProvider.cs" />
+    <Compile Include="Hex\Commands\CommandTargetFilter.cs" />
+    <Compile Include="Hex\Commands\CommandTargetFilterProvider.cs" />
+    <Compile Include="Hex\Commands\GoToMetadataDlg.xaml.cs">
+      <DependentUpon>GoToMetadataDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Hex\Commands\GoToMetadataKind.cs" />
+    <Compile Include="Hex\Commands\GoToMetadataKindVM.cs" />
+    <Compile Include="Hex\Commands\GoToMetadataVM.cs" />
+    <Compile Include="Hex\Commands\GoToPositionDlg.xaml.cs">
+      <DependentUpon>GoToPositionDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Hex\Commands\GoToPositionVM.cs" />
+    <Compile Include="Hex\Commands\HexBufferDataSaver.cs" />
+    <Compile Include="Hex\Commands\HexCommandConstants.cs" />
+    <Compile Include="Hex\Commands\HexCommandIds.cs" />
+    <Compile Include="Hex\Commands\HexCommandIdsExtensions.cs" />
+    <Compile Include="Hex\Commands\HexCommandOperations.cs" />
+    <Compile Include="Hex\Commands\HexCommandOperationsFactoryService.cs" />
+    <Compile Include="Hex\Commands\HexCommandOperationsFactoryServiceImpl.cs" />
+    <Compile Include="Hex\Commands\HexCommandOperationsImpl.cs" />
+    <Compile Include="Hex\Commands\HexPositionVM.cs" />
+    <Compile Include="Hex\Commands\Integer64VM.cs" />
+    <Compile Include="Hex\Commands\LocalSettingsDlg.xaml.cs">
+      <DependentUpon>LocalSettingsDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Hex\Commands\LocalSettingsVM.cs" />
+    <Compile Include="Hex\Commands\PositionKind.cs" />
+    <Compile Include="Hex\Commands\PositionLengthVM.cs" />
+    <Compile Include="Hex\Commands\PositionVM.cs" />
+    <Compile Include="Hex\Commands\SelectDlg.xaml.cs">
+      <DependentUpon>SelectDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Hex\Commands\SelectPositionLengthKind.cs" />
+    <Compile Include="Hex\Commands\SelectVM.cs" />
+    <Compile Include="Hex\Commands\SettingsConstants.cs" />
+    <Compile Include="Hex\ContextMenuCommands\BytesPerLineContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\BytesPerLineSubContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\Constants.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyAbsoluteFileOffsetContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyCSharpArrayContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyFileOffsetContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyHexViewCommandTargetMenuItemBase.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyOffsetContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyRVAContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopySpecialContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyTextContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyUInt16BigEndianContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyUInt16ContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyUInt32BigEndianContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyUInt32ContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyUInt64BigEndianContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyUInt64ContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyUnicodeStringContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyUtf8StringContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyValueContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\CopyVisualBasicArrayContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\DeleteContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\EditEnumFieldCommand.cs" />
+    <Compile Include="Hex\ContextMenuCommands\EditFieldCommand.cs" />
+    <Compile Include="Hex\ContextMenuCommands\EditFieldCommandContext.cs" />
+    <Compile Include="Hex\ContextMenuCommands\EditFieldCommandTargetMenuItemBase.cs" />
+    <Compile Include="Hex\ContextMenuCommands\EditFieldConstants.cs" />
+    <Compile Include="Hex\ContextMenuCommands\EditFieldCreatorCommand.cs" />
+    <Compile Include="Hex\ContextMenuCommands\EditFlagsFieldCommand.cs" />
+    <Compile Include="Hex\ContextMenuCommands\EditLocalSettingsContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\FillSelectionContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\FindCommandContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\FollowFieldValueReferenceContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\GoToCodeOrStructureContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\GoToMetadataTableContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\GoToPositionContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\HexViewCommandTargetMenuItemBase.cs" />
+    <Compile Include="Hex\ContextMenuCommands\HexViewCommandTargetMenuItemBase2.cs" />
+    <Compile Include="Hex\ContextMenuCommands\HexViewContext.cs" />
+    <Compile Include="Hex\ContextMenuCommands\IncrementalSearchForwardContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\MyMenuItem.cs" />
+    <Compile Include="Hex\ContextMenuCommands\PasteBlobContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\PasteContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\PasteHexViewCommandTargetMenuItemBase.cs" />
+    <Compile Include="Hex\ContextMenuCommands\PasteSpecialContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\PasteUnicodeString7BitEncodedLengthPrefixContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\PasteUnicodeStringContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\PasteUtf8String7BitEncodedLengthPrefixContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\PasteUtf8StringContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\RefreshContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\SaveSelectionContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\SelectContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\SelectFileContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\SelectNestedFileContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\SelectSpecialContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\SelectStructureContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\ShowAllBytesContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\ShowOnlySelectedBytesContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\ValueFormatContextMenuEntry.cs" />
+    <Compile Include="Hex\ContextMenuCommands\ValueFormatSubContextMenuEntry.cs" />
+    <Compile Include="Hex\DecimalByteValueFormatter.cs" />
+    <Compile Include="Hex\DecimalInt16BigEndianValueFormatter.cs" />
+    <Compile Include="Hex\DecimalInt16ValueFormatter.cs" />
+    <Compile Include="Hex\DecimalInt32BigEndianValueFormatter.cs" />
+    <Compile Include="Hex\DecimalInt32ValueFormatter.cs" />
+    <Compile Include="Hex\DecimalInt64BigEndianValueFormatter.cs" />
+    <Compile Include="Hex\DecimalInt64ValueFormatter.cs" />
+    <Compile Include="Hex\DecimalSByteValueFormatter.cs" />
+    <Compile Include="Hex\DecimalUInt16BigEndianValueFormatter.cs" />
+    <Compile Include="Hex\DecimalUInt16ValueFormatter.cs" />
+    <Compile Include="Hex\DecimalUInt32BigEndianValueFormatter.cs" />
+    <Compile Include="Hex\DecimalUInt32ValueFormatter.cs" />
+    <Compile Include="Hex\DecimalUInt64BigEndianValueFormatter.cs" />
+    <Compile Include="Hex\DecimalUInt64ValueFormatter.cs" />
+    <Compile Include="Hex\DoubleBigEndianValueFormatter.cs" />
+    <Compile Include="Hex\DoubleValueFormatter.cs" />
+    <Compile Include="Hex\Editor\ActiveColumnHighlighterService.cs" />
+    <Compile Include="Hex\Editor\ActiveColumnHighlighterServiceProvider.cs" />
+    <Compile Include="Hex\Editor\ActiveColumnHighlighterServiceProviderImpl.cs" />
+    <Compile Include="Hex\Editor\ActiveColumnHighlighterWpfHexViewCreationListener.cs" />
+    <Compile Include="Hex\Editor\BottomControlMarginProvider.cs" />
+    <Compile Include="Hex\Editor\BottomRightCornerMargin.cs" />
+    <Compile Include="Hex\Editor\BottomRightCornerMarginProvider.cs" />
+    <Compile Include="Hex\Editor\ColumnLineSeparatorService.cs" />
+    <Compile Include="Hex\Editor\ColumnLineSeparatorServiceProvider.cs" />
+    <Compile Include="Hex\Editor\ColumnLineSeparatorServiceProviderImpl.cs" />
+    <Compile Include="Hex\Editor\ColumnLineSeparatorWpfHexViewCreationListener.cs" />
+    <Compile Include="Hex\Editor\CopyWpfHexViewCreationListener.cs" />
+    <Compile Include="Hex\Editor\CurrentLineHighlighter.cs" />
+    <Compile Include="Hex\Editor\CurrentLineHighlighterElement.cs" />
+    <Compile Include="Hex\Editor\CurrentLineHighlighterWpfHexViewCreationListener.cs" />
+    <Compile Include="Hex\Editor\CurrentValueHighlighter.cs" />
+    <Compile Include="Hex\Editor\CurrentValueHighlighterHexViewTaggerProvider.cs" />
+    <Compile Include="Hex\Editor\CurrentValueHighlighterProvider.cs" />
+    <Compile Include="Hex\Editor\CurrentValueHighlighterProviderImpl.cs" />
+    <Compile Include="Hex\Editor\CurrentValueHighlighterTagger.cs" />
+    <Compile Include="Hex\Editor\DefaultHexEditorCommandInfoProvider.cs" />
+    <Compile Include="Hex\Editor\DefaultHexMouseProcessor.cs" />
+    <Compile Include="Hex\Editor\DefaultHexViewCommandTarget.cs" />
+    <Compile Include="Hex\Editor\DefaultHexViewCommandTargetFilterProvider.cs" />
+    <Compile Include="Hex\Editor\DefaultHexViewMouseProcessor.cs" />
+    <Compile Include="Hex\Editor\GlyphMarginProvider.cs" />
+    <Compile Include="Hex\Editor\HexAdornmentLayerCollection.cs" />
+    <Compile Include="Hex\Editor\HexAdornmentLayerDefinitionService.cs" />
+    <Compile Include="Hex\Editor\HexAdornmentLayerDefinitionServiceImpl.cs" />
+    <Compile Include="Hex\Editor\HexAdornmentLayerElementImpl.cs" />
+    <Compile Include="Hex\Editor\HexAdornmentLayerImpl.cs" />
+    <Compile Include="Hex\Editor\HexCaretImpl.cs" />
+    <Compile Include="Hex\Editor\HexCaretLayer.cs" />
+    <Compile Include="Hex\Editor\HexContextMenuInitializer.cs" />
+    <Compile Include="Hex\Editor\HexEditorFactoryServiceImpl.cs" />
+    <Compile Include="Hex\Editor\HexEditorOptions.cs" />
+    <Compile Include="Hex\Editor\HexEditorOptionsFactoryServiceImpl.cs" />
+    <Compile Include="Hex\Editor\HexGlyphMargin.cs" />
+    <Compile Include="Hex\Editor\HexGroups\HexEditorGroupFactoryServiceImpl.cs" />
+    <Compile Include="Hex\Editor\HexImageReferenceGlyphFactory.cs" />
+    <Compile Include="Hex\Editor\HexImageReferenceGlyphFactoryProvider.cs" />
+    <Compile Include="Hex\Editor\HexIntraTextAdornmentService.cs" />
+    <Compile Include="Hex\Editor\HexIntraTextAdornmentServiceImpl.cs" />
+    <Compile Include="Hex\Editor\HexIntraTextAdornmentServiceProvider.cs" />
+    <Compile Include="Hex\Editor\HexIntraTextAdornmentServiceProviderImpl.cs" />
+    <Compile Include="Hex\Editor\HexKeyProcessorCollection.cs" />
+    <Compile Include="Hex\Editor\HexMarginContextMenuServiceImpl.cs" />
+    <Compile Include="Hex\Editor\HexMarkerHelper.cs" />
+    <Compile Include="Hex\Editor\HexMarkerService.cs" />
+    <Compile Include="Hex\Editor\HexMarkerServiceWpfHexViewCreationListener.cs" />
+    <Compile Include="Hex\Editor\HexMouseLocation.cs" />
+    <Compile Include="Hex\Editor\HexMouseProcessorCollection.cs" />
+    <Compile Include="Hex\Editor\HexPopupHelper.cs" />
+    <Compile Include="Hex\Editor\HexPopupSpaceReservationAgent.cs" />
+    <Compile Include="Hex\Editor\HexReferenceHandlerServiceImpl.cs" />
+    <Compile Include="Hex\Editor\HexScrollMapFactoryServiceImpl.cs" />
+    <Compile Include="Hex\Editor\HexScrollMapImpl.cs" />
+    <Compile Include="Hex\Editor\HexSelectionExtensions.cs" />
+    <Compile Include="Hex\Editor\HexSelectionImpl.cs" />
+    <Compile Include="Hex\Editor\HexSelectionLayer.cs" />
+    <Compile Include="Hex\Editor\HexSpaceReservationManagerImpl.cs" />
+    <Compile Include="Hex\Editor\HexSpaceReservationStack.cs" />
+    <Compile Include="Hex\Editor\HexSpaceReservationStackImpl.cs" />
+    <Compile Include="Hex\Editor\HexSpaceReservationStackProvider.cs" />
+    <Compile Include="Hex\Editor\HexSpaceReservationStackProviderImpl.cs" />
+    <Compile Include="Hex\Editor\HexStructureInfoAggregatorFactoryImpl.cs" />
+    <Compile Include="Hex\Editor\HexStructureInfoAggregatorImpl.cs" />
+    <Compile Include="Hex\Editor\HexToolTipStructureSpanTagger.cs" />
+    <Compile Include="Hex\Editor\HexToolTipStructureSpanTaggerProvider.cs" />
+    <Compile Include="Hex\Editor\HexViewExtensions.cs" />
+    <Compile Include="Hex\Editor\HexViewLineExtensions.cs" />
+    <Compile Include="Hex\Editor\HexViewMouseProcessorCollection.cs" />
+    <Compile Include="Hex\Editor\HexViewScrollerImpl.cs" />
+    <Compile Include="Hex\Editor\HorizontalScrollBarContainerMargin.cs" />
+    <Compile Include="Hex\Editor\HorizontalScrollBarContainerMarginProvider.cs" />
+    <Compile Include="Hex\Editor\HorizontalScrollBarMargin.cs" />
+    <Compile Include="Hex\Editor\HorizontalScrollBarMarginProvider.cs" />
+    <Compile Include="Hex\Editor\IIntraTextAdornmentServiceSpaceNegotiatingAdornmentTagger.cs" />
+    <Compile Include="Hex\Editor\IntraTextAdornmentServiceSpaceNegotiatingAdornmentTagger.cs" />
+    <Compile Include="Hex\Editor\IntraTextAdornmentServiceSpaceNegotiatingAdornmentTaggerProv.cs" />
+    <Compile Include="Hex\Editor\KeyboardWpfHexViewCreationListener.cs" />
+    <Compile Include="Hex\Editor\LeftSelectionMargin.cs" />
+    <Compile Include="Hex\Editor\LeftSelectionMarginProvider.cs" />
+    <Compile Include="Hex\Editor\MetadataAndOrder.cs" />
+    <Compile Include="Hex\Editor\MouseWpfHexViewCreationListener.cs" />
+    <Compile Include="Hex\Editor\OffsetCursorProvider.cs" />
+    <Compile Include="Hex\Editor\OffsetCursorProviderService.cs" />
+    <Compile Include="Hex\Editor\OffsetCursorProviderServiceImpl.cs" />
+    <Compile Include="Hex\Editor\OffsetHexCursorProvider.cs" />
+    <Compile Include="Hex\Editor\OffsetHexCursorProviderFactory.cs" />
+    <Compile Include="Hex\Editor\OffsetHexMouseProcessor.cs" />
+    <Compile Include="Hex\Editor\OffsetHexMouseProcessorProvider.cs" />
+    <Compile Include="Hex\Editor\RightControlMarginProvider.cs" />
+    <Compile Include="Hex\Editor\Search\CommandTargetFilter.cs" />
+    <Compile Include="Hex\Editor\Search\CommandTargetFilterFocus.cs" />
+    <Compile Include="Hex\Editor\Search\CommandTargetFilterProvider.cs" />
+    <Compile Include="Hex\Editor\Search\CommandTargetFilterProviderFocus.cs" />
+    <Compile Include="Hex\Editor\Search\DataKindVM.cs" />
+    <Compile Include="Hex\Editor\Search\DataParser.cs" />
+    <Compile Include="Hex\Editor\Search\HexDataKind.cs" />
+    <Compile Include="Hex\Editor\Search\HexMarkerTagger.cs" />
+    <Compile Include="Hex\Editor\Search\HexMarkerTaggerProvider.cs" />
+    <Compile Include="Hex\Editor\Search\HexSearchServiceFactory.cs" />
+    <Compile Include="Hex\Editor\Search\HexSearchServiceFactoryImpl.cs" />
+    <Compile Include="Hex\Editor\Search\HexViewSearchService.cs" />
+    <Compile Include="Hex\Editor\Search\HexViewSearchServiceImpl.cs" />
+    <Compile Include="Hex\Editor\Search\HexViewSearchServiceProvider.cs" />
+    <Compile Include="Hex\Editor\Search\HexViewSearchServiceProviderImpl.cs" />
+    <Compile Include="Hex\Editor\Search\IHexMarkerListener.cs" />
+    <Compile Include="Hex\Editor\Search\NumberParser.cs" />
+    <Compile Include="Hex\Editor\Search\SearchControl.xaml.cs">
+      <DependentUpon>SearchControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Hex\Editor\Search\SearchSettings.cs" />
+    <Compile Include="Hex\Editor\Search\SearchSettingsImpl.cs" />
+    <Compile Include="Hex\Editor\SelectionUtilities.cs" />
+    <Compile Include="Hex\Editor\SpacerMargin.cs" />
+    <Compile Include="Hex\Editor\SpacerMarginProvider.cs" />
+    <Compile Include="Hex\Editor\TextLayer.cs" />
+    <Compile Include="Hex\Editor\VerticalScrollBarContainerMarginProvider.cs" />
+    <Compile Include="Hex\Editor\VerticalScrollBarMargin.cs" />
+    <Compile Include="Hex\Editor\VerticalScrollBarMarginProvider.cs" />
+    <Compile Include="Hex\Editor\WpfHexViewConstants.cs" />
+    <Compile Include="Hex\Editor\WpfHexViewContainerMargin.cs" />
+    <Compile Include="Hex\Editor\WpfHexViewHostImpl.cs" />
+    <Compile Include="Hex\Editor\WpfHexViewImpl.cs" />
+    <Compile Include="Hex\Editor\WpfHexViewLineCollectionImpl.cs" />
+    <Compile Include="Hex\Editor\WpfHexViewMarginInfo.cs" />
+    <Compile Include="Hex\Editor\WpfHexViewMarginProviderCollection.cs" />
+    <Compile Include="Hex\Editor\WpfHexViewMarginProviderCollectionImpl.cs" />
+    <Compile Include="Hex\Editor\WpfHexViewMarginProviderCollectionProvider.cs" />
+    <Compile Include="Hex\Editor\WpfHexViewMarginProviderCollectionProviderImpl.cs" />
+    <Compile Include="Hex\Editor\ZoomControlMargin.cs" />
+    <Compile Include="Hex\Editor\ZoomControlMarginProvider.cs" />
+    <Compile Include="Hex\Files\DefaultHexStructureInfoProvider.cs" />
+    <Compile Include="Hex\Files\DefaultHexStructureInfoProviderFactory.cs" />
+    <Compile Include="Hex\Files\DnSpy\BufferToDocumentNodeService.cs" />
+    <Compile Include="Hex\Files\DnSpy\BufferToDocumentNodeServiceImpl.cs" />
+    <Compile Include="Hex\Files\DnSpy\DefaultHexFileStructureInfoProvider.cs" />
+    <Compile Include="Hex\Files\DnSpy\DefaultHexFileStructureInfoProviderFactory.cs" />
+    <Compile Include="Hex\Files\DnSpy\DotNetHexFileImageReferenceProvider.cs" />
+    <Compile Include="Hex\Files\DnSpy\DotNetHexFileStructureInfoProvider.cs" />
+    <Compile Include="Hex\Files\DnSpy\DotNetHexFileStructureInfoProviderFactory.cs" />
+    <Compile Include="Hex\Files\DnSpy\HexMethodReference.cs" />
+    <Compile Include="Hex\Files\DnSpy\HexReferenceConverterImpl.cs" />
+    <Compile Include="Hex\Files\DnSpy\ImageReferenceUtils.cs" />
+    <Compile Include="Hex\Files\DnSpy\ToolTipCreatorFactoryImpl.cs" />
+    <Compile Include="Hex\Files\DnSpy\ToolTipCreatorImpl.cs" />
+    <Compile Include="Hex\Files\DnSpy\ToolTipObjectFactoryImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\AssemblyRefTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\AssemblyTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\Bit7String.cs" />
+    <Compile Include="Hex\Files\DotNet\BlobHeapImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\ConstantTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\DeclSecurityTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\DotNetCor20DataImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\DotNetEmbeddedResourceImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\DotNetHeadersImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\DotNetHeapsReader.cs" />
+    <Compile Include="Hex\Files\DotNet\DotNetHexFileStructureInfoProvider.cs" />
+    <Compile Include="Hex\Files\DotNet\DotNetHexFileStructureInfoProviderFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\DotNetMetadataHeaderDataImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\DotNetMetadataHeaderReader.cs" />
+    <Compile Include="Hex\Files\DotNet\DotNetMetadataHeadersImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\DotNetMethodProviderImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\DotNetMultiFileResourceHeaderDataImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\DotNetMultiFileResourcesImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\DotNetResourceProviderImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\DotNetStorageStreamImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\DotNetStructureProvider.cs" />
+    <Compile Include="Hex\Files\DotNet\DotNetStructureProviderFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\DotNetTableSizes.cs" />
+    <Compile Include="Hex\Files\DotNet\ENCLogTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\ENCMapTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\EventTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\ExportedTypeTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\FatExceptionClauseImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\FatExceptionHandlerTableImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\FatMethodBodyImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\FatSectionImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\FieldRVATableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\FieldTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\FileTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\GenericParamTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\GUIDHeapImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\HotHeapImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\IDotNetHeap.cs" />
+    <Compile Include="Hex\Files\DotNet\ImplMapTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\InvalidMethodBodyImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\LocalVariableTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\ManifestResourceTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\MethodBodyInfo.cs" />
+    <Compile Include="Hex\Files\DotNet\MethodBodyInfoFlags.cs" />
+    <Compile Include="Hex\Files\DotNet\MethodBodyReader.cs" />
+    <Compile Include="Hex\Files\DotNet\MethodSemanticsTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\MethodTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\MultiResourceStructureProvider.cs" />
+    <Compile Include="Hex\Files\DotNet\MultiResourceStructureProviderFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\NameUtils.cs" />
+    <Compile Include="Hex\Files\DotNet\ParamTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\PdbHeapImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\PdbStreamHeaderDataImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\PropertyTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\SmallExceptionClauseImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\SmallExceptionHandlerTableImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\SmallSectionImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\StorageStreamHeader.cs" />
+    <Compile Include="Hex\Files\DotNet\StringsHeapImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\TableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\TablesHeaderDataImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\TablesHeapImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\TinyMethodBodyImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\TypeDefTableRecordDataFactory.cs" />
+    <Compile Include="Hex\Files\DotNet\UnknownHeapImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\USHeapImpl.cs" />
+    <Compile Include="Hex\Files\DotNet\USString.cs" />
+    <Compile Include="Hex\Files\HexBufferFileImpl.cs" />
+    <Compile Include="Hex\Files\HexBufferFileServiceFactoryImpl.cs" />
+    <Compile Include="Hex\Files\HexBufferFileServiceImpl.cs" />
+    <Compile Include="Hex\Files\HexFieldFormatterFactoryImpl.cs" />
+    <Compile Include="Hex\Files\HexFieldFormatterImpl.cs" />
+    <Compile Include="Hex\Files\HexFileStructureInfoServiceFactoryImpl.cs" />
+    <Compile Include="Hex\Files\HexFileStructureInfoServiceImpl.cs" />
+    <Compile Include="Hex\Files\NumberFormatter.cs" />
+    <Compile Include="Hex\Files\PE\DataDirectoryDataUtils.cs" />
+    <Compile Include="Hex\Files\PE\ImageSectionHeader.cs" />
+    <Compile Include="Hex\Files\PE\PeDosHeaderDataImpl.cs" />
+    <Compile Include="Hex\Files\PE\PeFileHeaderDataImpl.cs" />
+    <Compile Include="Hex\Files\PE\PeHeadersImpl.cs" />
+    <Compile Include="Hex\Files\PE\PeHeadersReader.cs" />
+    <Compile Include="Hex\Files\PE\PeHexFileStructureInfoProvider.cs" />
+    <Compile Include="Hex\Files\PE\PeHexFileStructureInfoProviderFactory.cs" />
+    <Compile Include="Hex\Files\PE\PeOptionalHeader32DataImpl.cs" />
+    <Compile Include="Hex\Files\PE\PeOptionalHeader64DataImpl.cs" />
+    <Compile Include="Hex\Files\PE\PeSectionDataImpl.cs" />
+    <Compile Include="Hex\Files\PE\PeStructureProvider.cs" />
+    <Compile Include="Hex\Files\PE\PeStructureProviderFactory.cs" />
+    <Compile Include="Hex\Files\SpanData.cs" />
+    <Compile Include="Hex\Files\SpanDataCollection.cs" />
+    <Compile Include="Hex\Files\ToolTips\HexToolTipContentCreatorFactoryImpl.cs" />
+    <Compile Include="Hex\Files\ToolTips\HexToolTipContentCreatorImpl.cs" />
+    <Compile Include="Hex\Formatting\FormattedHexSourceFactoryServiceImpl.cs" />
+    <Compile Include="Hex\Formatting\HexAndAdornmentSequencerFactoryServiceImpl.cs" />
+    <Compile Include="Hex\Formatting\HexAndAdornmentSequencerImpl.cs" />
+    <Compile Include="Hex\Formatting\HexFormattedLineImpl.cs" />
+    <Compile Include="Hex\Formatting\HexFormattedLineSourceImpl.cs" />
+    <Compile Include="Hex\Formatting\HexHtmlBuilder.cs" />
+    <Compile Include="Hex\Formatting\HexHtmlBuilderServiceImpl.cs" />
+    <Compile Include="Hex\Formatting\HexLinePart.cs" />
+    <Compile Include="Hex\Formatting\HexLinePartsCollection.cs" />
+    <Compile Include="Hex\Formatting\HexLinePartsTextSource.cs" />
+    <Compile Include="Hex\Formatting\HexLineTransformProvider.cs" />
+    <Compile Include="Hex\Formatting\HexLineTransformProviderService.cs" />
+    <Compile Include="Hex\Formatting\HexLineTransformProviderServiceImpl.cs" />
+    <Compile Include="Hex\Formatting\PhysicalLine.cs" />
+    <Compile Include="Hex\Formatting\PhysicalLineCache.cs" />
+    <Compile Include="Hex\HexAssemblyOffsetFormatter.cs" />
+    <Compile Include="Hex\HexBufferFactoryServiceImpl.cs" />
+    <Compile Include="Hex\HexBufferImpl.cs" />
+    <Compile Include="Hex\HexBufferLineFormatterFactoryServiceImpl.cs" />
+    <Compile Include="Hex\HexBufferLineFormatterImpl.cs" />
+    <Compile Include="Hex\HexBufferLineImpl.cs" />
+    <Compile Include="Hex\HexBufferStreamFactoryServiceImpl.cs" />
+    <Compile Include="Hex\HexByteValueFormatter.cs" />
+    <Compile Include="Hex\HexCachedBufferStreamImpl.cs" />
+    <Compile Include="Hex\HexCSharpOffsetFormatter.cs" />
+    <Compile Include="Hex\HexEditImpl.cs" />
+    <Compile Include="Hex\HexEditor\AdvancedAppSettingsPage.cs" />
+    <Compile Include="Hex\HexEditor\AppSettingsPageContainer.cs" />
+    <Compile Include="Hex\HexEditor\AppSettingsPageProvider.cs" />
+    <Compile Include="Hex\HexEditor\GeneralAppSettingsPage.cs" />
+    <Compile Include="Hex\HexEditor\HexEditorOptions.cs" />
+    <Compile Include="Hex\HexEditor\HexEditorOptionsDefinitions.cs" />
+    <Compile Include="Hex\HexEditor\HexEditorOptionsService.cs" />
+    <Compile Include="Hex\HexEditor\HexEditorOptionsServiceImpl.cs" />
+    <Compile Include="Hex\HexEditor\HexViewOptionsGroupNameProviderImpl.cs" />
+    <Compile Include="Hex\HexEditor\MainAppSettingsPage.cs" />
+    <Compile Include="Hex\HexEditor\ScrollBarsAppSettingsPage.cs" />
+    <Compile Include="Hex\HexEditor\TagOptionDefinitionProviderImpl.cs" />
+    <Compile Include="Hex\HexGroups\HexEditorFactoryServiceListenerImpl.cs" />
+    <Compile Include="Hex\HexGroups\HexViewGroupOption.cs" />
+    <Compile Include="Hex\HexGroups\HexViewGroupOptionCollection.cs" />
+    <Compile Include="Hex\HexGroups\HexViewOptionsGroupImpl.cs" />
+    <Compile Include="Hex\HexGroups\HexViewOptionsGroupServiceImpl.cs" />
+    <Compile Include="Hex\HexGroups\OptionsStorage.cs" />
+    <Compile Include="Hex\HexInt16BigEndianValueFormatter.cs" />
+    <Compile Include="Hex\HexInt16ValueFormatter.cs" />
+    <Compile Include="Hex\HexInt32BigEndianValueFormatter.cs" />
+    <Compile Include="Hex\HexInt32ValueFormatter.cs" />
+    <Compile Include="Hex\HexInt64BigEndianValueFormatter.cs" />
+    <Compile Include="Hex\HexInt64ValueFormatter.cs" />
+    <Compile Include="Hex\HexOffsetFormatter.cs" />
+    <Compile Include="Hex\HexProcessSimpleBufferStream.cs" />
+    <Compile Include="Hex\HexSByteValueFormatter.cs" />
+    <Compile Include="Hex\HexUInt16BigEndianValueFormatter.cs" />
+    <Compile Include="Hex\HexUInt16ValueFormatter.cs" />
+    <Compile Include="Hex\HexUInt32BigEndianValueFormatter.cs" />
+    <Compile Include="Hex\HexUInt32ValueFormatter.cs" />
+    <Compile Include="Hex\HexUInt64BigEndianValueFormatter.cs" />
+    <Compile Include="Hex\HexUInt64ValueFormatter.cs" />
+    <Compile Include="Hex\HexValueFormatter.cs" />
+    <Compile Include="Hex\HexValueFormatterFlags.cs" />
+    <Compile Include="Hex\HexVersionImpl.cs" />
+    <Compile Include="Hex\HexVisualBasicOffsetFormatter.cs" />
+    <Compile Include="Hex\Intellisense\DnSpy\QuickInfoCommandTargetFilter.cs" />
+    <Compile Include="Hex\Intellisense\DnSpy\QuickInfoCommandTargetFilterProvider.cs" />
+    <Compile Include="Hex\Intellisense\HexIntellisenseControllerService.cs" />
+    <Compile Include="Hex\Intellisense\HexIntellisensePresenterFactoryService.cs" />
+    <Compile Include="Hex\Intellisense\HexIntellisensePresenterFactoryServiceImpl.cs" />
+    <Compile Include="Hex\Intellisense\HexIntellisenseSessionStackImpl.cs" />
+    <Compile Include="Hex\Intellisense\HexIntellisenseSessionStackMapServiceImpl.cs" />
+    <Compile Include="Hex\Intellisense\HexQuickInfoBrokerImpl.cs" />
+    <Compile Include="Hex\Intellisense\HexQuickInfoController.cs" />
+    <Compile Include="Hex\Intellisense\HexQuickInfoControllerProvider.cs" />
+    <Compile Include="Hex\Intellisense\HexQuickInfoPresenter.cs" />
+    <Compile Include="Hex\Intellisense\HexQuickInfoPresenterBase.cs" />
+    <Compile Include="Hex\Intellisense\HexQuickInfoPresenterControl.xaml.cs">
+      <DependentUpon>HexQuickInfoPresenterControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Hex\Intellisense\HexQuickInfoPresenterProvider.cs" />
+    <Compile Include="Hex\Intellisense\HexQuickInfoSessionImpl.cs" />
+    <Compile Include="Hex\Intellisense\HexSpaceReservationQuickInfoPresenter.cs" />
+    <Compile Include="Hex\Intellisense\HexToolTipInfo.cs" />
+    <Compile Include="Hex\Intellisense\HexToolTipInfoCollection.cs" />
+    <Compile Include="Hex\Intellisense\HexToolTipService.cs" />
+    <Compile Include="Hex\Intellisense\HexToolTipServiceFactory.cs" />
+    <Compile Include="Hex\Intellisense\HexToolTipServiceFactoryImpl.cs" />
+    <Compile Include="Hex\Intellisense\HexToolTipServiceImpl.cs" />
+    <Compile Include="Hex\Intellisense\HexToolTipServiceQuickInfoSource.cs" />
+    <Compile Include="Hex\Intellisense\HexToolTipServiceQuickInfoSourceProvider.cs" />
+    <Compile Include="Hex\Intellisense\HexToolTipServiceTagger.cs" />
+    <Compile Include="Hex\Intellisense\HexToolTipServiceViewTaggerProvider.cs" />
+    <Compile Include="Hex\Intellisense\IHexToolTipServiceTagger.cs" />
+    <Compile Include="Hex\Intellisense\SpaceReservationManagerDefinitions.cs" />
+    <Compile Include="Hex\MEF\IAdornmentLayersMetadata.cs" />
+    <Compile Include="Hex\MEF\IDeferrableTextViewRoleMetadata.cs" />
+    <Compile Include="Hex\MEF\IGlyphMarginMetadata.cs" />
+    <Compile Include="Hex\MEF\IGlyphMetadata.cs" />
+    <Compile Include="Hex\MEF\IGlyphMouseProcessorProviderMetadata.cs" />
+    <Compile Include="Hex\MEF\IMarginContextMenuHandlerProviderMetadata.cs" />
+    <Compile Include="Hex\MEF\INameAndReplacesMetadata.cs" />
+    <Compile Include="Hex\MEF\INamedTaggerMetadata.cs" />
+    <Compile Include="Hex\MEF\IOrderableTextViewRoleMetadata.cs" />
+    <Compile Include="Hex\MEF\ITaggerMetadata.cs" />
+    <Compile Include="Hex\MEF\ITextViewRoleMetadata.cs" />
+    <Compile Include="Hex\MEF\IViewTaggerMetadata.cs" />
+    <Compile Include="Hex\MEF\IWpfHexViewMarginMetadata.cs" />
+    <Compile Include="Hex\NativeMethods.cs" />
+    <Compile Include="Hex\NormalizedHexBufferSpanCollectionExtensions.cs" />
+    <Compile Include="Hex\OnlyHexOffsetFormatter.cs" />
+    <Compile Include="Hex\Operations\BigEndianUtf16StringHexSearchService.cs" />
+    <Compile Include="Hex\Operations\ByteHexSearchService.cs" />
+    <Compile Include="Hex\Operations\ClipboardUtils.cs" />
+    <Compile Include="Hex\Operations\HexEditorOperationsFactoryServiceImpl.cs" />
+    <Compile Include="Hex\Operations\HexEditorOperationsImpl.cs" />
+    <Compile Include="Hex\Operations\HexSearchServiceImpl.cs" />
+    <Compile Include="Hex\Operations\HexSearchServiceProviderImpl.cs" />
+    <Compile Include="Hex\Operations\MDUtils.cs" />
+    <Compile Include="Hex\Operations\StringHexSearchService.cs" />
+    <Compile Include="Hex\Operations\Utf16StringHexSearchService.cs" />
+    <Compile Include="Hex\Operations\Utf8StringHexSearchService.cs" />
+    <Compile Include="Hex\Settings\AdvancedAppSettingsPageBase.cs" />
+    <Compile Include="Hex\Settings\CommonEditorOptions.cs" />
+    <Compile Include="Hex\Settings\GeneralAppSettingsPageBase.cs" />
+    <Compile Include="Hex\Settings\ScrollBarsAppSettingsPageBase.cs" />
+    <Compile Include="Hex\SingleBigEndianValueFormatter.cs" />
+    <Compile Include="Hex\SingleValueFormatter.cs" />
+    <Compile Include="Hex\Tagging\DefaultTagger.cs" />
+    <Compile Include="Hex\Tagging\DefaultTaggerProvider.cs" />
+    <Compile Include="Hex\Tagging\HexBufferTagAggregator.cs" />
+    <Compile Include="Hex\Tagging\HexBufferTagAggregatorFactoryServiceImpl.cs" />
+    <Compile Include="Hex\Tagging\HexClassificationTags.cs" />
+    <Compile Include="Hex\Tagging\HexTaggerFactory.cs" />
+    <Compile Include="Hex\Tagging\HexViewTagAggregator.cs" />
+    <Compile Include="Hex\Tagging\HexViewTagAggregatorFactoryServiceImpl.cs" />
+    <Compile Include="Hex\Tagging\TagAggregator.cs" />
+    <Compile Include="Images\DefaultImageSourceInfoProvider.cs" />
+    <Compile Include="Images\DotNetImageService.cs" />
+    <Compile Include="Images\DsImageBitmapScalingModeConverter.cs" />
+    <Compile Include="Images\DsImageConverter.cs" />
+    <Compile Include="Images\ImageReferenceHelper.cs" />
+    <Compile Include="Images\ImageService.cs" />
+    <Compile Include="Images\ThemedImageCreator.cs" />
+    <Compile Include="IWshRuntimeLibrary\IWshShell.cs" />
+    <Compile Include="IWshRuntimeLibrary\IWshShell2.cs" />
+    <Compile Include="IWshRuntimeLibrary\IWshShell3.cs" />
+    <Compile Include="IWshRuntimeLibrary\IWshShortcut.cs" />
+    <Compile Include="IWshRuntimeLibrary\WshShell.cs" />
+    <Compile Include="Language\Intellisense\CollectionBooleanToVisibilityConverter.cs" />
+    <Compile Include="Language\Intellisense\CompletionBroker.cs" />
+    <Compile Include="Language\Intellisense\CompletionCollectionVM.cs" />
+    <Compile Include="Language\Intellisense\CompletionIconVM.cs" />
+    <Compile Include="Language\Intellisense\CompletionPresenter.cs" />
+    <Compile Include="Language\Intellisense\CompletionPresenterControl.xaml.cs">
+      <DependentUpon>CompletionPresenterControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Language\Intellisense\CompletionPresenterProvider.cs" />
+    <Compile Include="Language\Intellisense\CompletionSession.cs" />
+    <Compile Include="Language\Intellisense\CompletionSessionCommandTargetFilter.cs" />
+    <Compile Include="Language\Intellisense\CompletionSuffixTextClassifier.cs" />
+    <Compile Include="Language\Intellisense\CompletionSuffixTextClassifierProvider.cs" />
+    <Compile Include="Language\Intellisense\CompletionTextConverter.cs" />
+    <Compile Include="Language\Intellisense\CompletionTextElementProvider.cs" />
+    <Compile Include="Language\Intellisense\CompletionTextElementProviderService.cs" />
+    <Compile Include="Language\Intellisense\CompletionVM.cs" />
+    <Compile Include="Language\Intellisense\ContentTypeDefinitions.cs" />
+    <Compile Include="Language\Intellisense\CurrentLineSpaceReservationAgent.cs" />
+    <Compile Include="Language\Intellisense\CurrentLineSpaceReservationService.cs" />
+    <Compile Include="Language\Intellisense\FilterMatchCompletionClassifier.cs" />
+    <Compile Include="Language\Intellisense\FilterMatchCompletionClassifierProvider.cs" />
+    <Compile Include="Language\Intellisense\FilterToolTipConverter.cs" />
+    <Compile Include="Language\Intellisense\FilterVM.cs" />
+    <Compile Include="Language\Intellisense\ICompletionTextElementProvider.cs" />
+    <Compile Include="Language\Intellisense\ICompletionTextElementProviderService.cs" />
+    <Compile Include="Language\Intellisense\ICurrentLineSpaceReservationService.cs" />
+    <Compile Include="Language\Intellisense\IIntellisensePresenterFactoryService.cs" />
+    <Compile Include="Language\Intellisense\IntellisenseControllerService.cs" />
+    <Compile Include="Language\Intellisense\IntellisensePresenterFactoryService.cs" />
+    <Compile Include="Language\Intellisense\IntellisenseSessionHelper.cs" />
+    <Compile Include="Language\Intellisense\IntellisenseSessionStack.cs" />
+    <Compile Include="Language\Intellisense\IntellisenseSessionStackMapService.cs" />
+    <Compile Include="Language\Intellisense\PresenterMouseProcessor.cs" />
+    <Compile Include="Language\Intellisense\PresenterMouseProcessorProvider.cs" />
+    <Compile Include="Language\Intellisense\QuickInfoBroker.cs" />
+    <Compile Include="Language\Intellisense\QuickInfoController.cs" />
+    <Compile Include="Language\Intellisense\QuickInfoControllerProvider.cs" />
+    <Compile Include="Language\Intellisense\QuickInfoPresenter.cs" />
+    <Compile Include="Language\Intellisense\QuickInfoPresenterBase.cs" />
+    <Compile Include="Language\Intellisense\QuickInfoPresenterControl.xaml.cs">
+      <DependentUpon>QuickInfoPresenterControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Language\Intellisense\QuickInfoPresenterProvider.cs" />
+    <Compile Include="Language\Intellisense\QuickInfoSession.cs" />
+    <Compile Include="Language\Intellisense\SignatureHelpBroker.cs" />
+    <Compile Include="Language\Intellisense\SignatureHelpCurrentParameterTagger.cs" />
+    <Compile Include="Language\Intellisense\SignatureHelpCurrentParameterTaggerEx.cs" />
+    <Compile Include="Language\Intellisense\SignatureHelpCurrentParameterTaggerProvider.cs" />
+    <Compile Include="Language\Intellisense\SignatureHelpPresenter.cs" />
+    <Compile Include="Language\Intellisense\SignatureHelpPresenterControl.xaml.cs">
+      <DependentUpon>SignatureHelpPresenterControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Language\Intellisense\SignatureHelpPresenterProvider.cs" />
+    <Compile Include="Language\Intellisense\SignatureHelpSession.cs" />
+    <Compile Include="Language\Intellisense\SpaceReservationManagerDefinitions.cs" />
+    <Compile Include="Language\Intellisense\SpaceReservationQuickInfoPresenter.cs" />
+    <Compile Include="Language\Intellisense\TrackingSpanHelpers.cs" />
+    <Compile Include="Language\Intellisense\WpfUtils.cs" />
+    <Compile Include="MainApp\AboutHelpers.cs" />
+    <Compile Include="MainApp\AboutScreenDocumentTabContent.cs" />
+    <Compile Include="MainApp\AboutScreenDocumentTabContentFactory.cs" />
+    <Compile Include="MainApp\AboutScreenMenuItem.cs" />
+    <Compile Include="MainApp\App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MainApp\AppCommandLineArgs.cs" />
+    <Compile Include="MainApp\AppCommandLineArgsHandler.cs" />
+    <Compile Include="MainApp\AppSettings.cs" />
+    <Compile Include="MainApp\AppSettingsImpl.cs" />
+    <Compile Include="MainApp\AppStatusBar.cs" />
+    <Compile Include="MainApp\AppToolBar.cs" />
+    <Compile Include="MainApp\AppWindow.cs" />
+    <Compile Include="MainApp\AskDlg.xaml.cs">
+      <DependentUpon>AskDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MainApp\AskVM.cs" />
+    <Compile Include="MainApp\BGJitUtils.cs" />
+    <Compile Include="MainApp\CachedMefInfo.cs" />
+    <Compile Include="MainApp\CloseAllTabGroupsButThisCtxMenuCommand.cs" />
+    <Compile Include="MainApp\CloseAllTabsTWCtxMenuCommand.cs" />
+    <Compile Include="MainApp\CloseTabGroupCtxMenuCommand.cs" />
+    <Compile Include="MainApp\CmdConstants.cs" />
+    <Compile Include="MainApp\CollapseTreeViewCommand.cs" />
+    <Compile Include="MainApp\Constants.cs" />
+    <Compile Include="MainApp\CtxMenuToolWindowGroupCommand.cs" />
+    <Compile Include="MainApp\DocumentTreeViewWindowContent.cs" />
+    <Compile Include="MainApp\DocumentTreeViewWindowContentProvider.cs" />
+    <Compile Include="MainApp\DotNetAssemblyLoader.cs" />
+    <Compile Include="MainApp\DsLoaderControl.xaml.cs">
+      <DependentUpon>DsLoaderControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MainApp\DsLoaderService.cs" />
+    <Compile Include="MainApp\FullScreenCommand.cs" />
+    <Compile Include="MainApp\FullScreenInit.cs" />
+    <Compile Include="MainApp\FullScreenToolbarCommand.cs" />
+    <Compile Include="MainApp\HideTWCtxMenuCommand.cs" />
+    <Compile Include="MainApp\IDsLoaderContentProvider.cs" />
+    <Compile Include="MainApp\IDsLoaderService.cs" />
+    <Compile Include="MainApp\LanguageComboBoxToolbarCommand.cs" />
+    <Compile Include="MainApp\MainMenuToolbarCommand.cs" />
+    <Compile Include="MainApp\MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MainApp\MainWindowControl.cs" />
+    <Compile Include="MainApp\MainWindowControlState.cs" />
+    <Compile Include="MainApp\MenuFileExitCommand.cs" />
+    <Compile Include="MainApp\MergeAllTabGroupsCtxMenuCommand.cs" />
+    <Compile Include="MainApp\MessageBoxService.cs" />
+    <Compile Include="MainApp\MessageBoxServiceLoader.cs" />
+    <Compile Include="MainApp\MoveAllToNextTabGroupCtxMenuCommand.cs" />
+    <Compile Include="MainApp\MoveAllToPreviousTabGroupCtxMenuCommand.cs" />
+    <Compile Include="MainApp\MoveGroupTWBottomCtxMenuCommand.cs" />
+    <Compile Include="MainApp\MoveGroupTWCtxMenuCommand.cs" />
+    <Compile Include="MainApp\MoveGroupTWLeftCtxMenuCommand.cs" />
+    <Compile Include="MainApp\MoveGroupTWRightCtxMenuCommand.cs" />
+    <Compile Include="MainApp\MoveGroupTWTopCtxMenuCommand.cs" />
+    <Compile Include="MainApp\MoveTabGroupAfterNextTabGroupCtxMenuCommand.cs" />
+    <Compile Include="MainApp\MoveTabGroupBeforePreviousTabGroupCtxMenuCommand.cs" />
+    <Compile Include="MainApp\MoveToNextTabGroupCtxMenuCommand.cs" />
+    <Compile Include="MainApp\MoveToPreviousTabGroupCtxMenuCommand.cs" />
+    <Compile Include="MainApp\MoveTWBottomCtxMenuCommand.cs" />
+    <Compile Include="MainApp\MoveTWCtxMenuCommand.cs" />
+    <Compile Include="MainApp\MoveTWLeftCtxMenuCommand.cs" />
+    <Compile Include="MainApp\MoveTWRightCtxMenuCommand.cs" />
+    <Compile Include="MainApp\MoveTWTopCtxMenuCommand.cs" />
+    <Compile Include="MainApp\MsgBoxDlg.xaml.cs">
+      <DependentUpon>MsgBoxDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MainApp\MsgBoxVM.cs" />
+    <Compile Include="MainApp\NewHorizontalTabGroupCtxMenuCommand.cs" />
+    <Compile Include="MainApp\NewVerticalTabGroupCtxMenuCommand.cs" />
+    <Compile Include="MainApp\OpenIssuesUrlCommand.cs" />
+    <Compile Include="MainApp\OpenLatestBuildUrlCommand.cs" />
+    <Compile Include="MainApp\OpenReleasesUrlCommand.cs" />
+    <Compile Include="MainApp\OpenSourceCodeUrlCommand.cs" />
+    <Compile Include="MainApp\OpenWikiUrlCommand.cs" />
+    <Compile Include="MainApp\ResourceManagerTokenCacheImpl.cs" />
+    <Compile Include="MainApp\SavedWindowState.cs" />
+    <Compile Include="MainApp\SavedWindowStateRestorer.cs" />
+    <Compile Include="MainApp\Settings\EnvironmentAppSettingsPageContainer.cs" />
+    <Compile Include="MainApp\Settings\FontAndColorOptionsVM.cs" />
+    <Compile Include="MainApp\Settings\FontAppSettingsPage.cs" />
+    <Compile Include="MainApp\Settings\FontAppSettingsPageOptions.cs" />
+    <Compile Include="MainApp\Settings\FontAppSettingsPageProvider.cs" />
+    <Compile Include="MainApp\Settings\FontCollection.cs" />
+    <Compile Include="MainApp\Settings\FontFamilyVM.cs" />
+    <Compile Include="MainApp\Settings\FontFamilyVMConverter.cs" />
+    <Compile Include="MainApp\Settings\GeneralAppSettingsPage.cs" />
+    <Compile Include="MainApp\Settings\GeneralAppSettingsPageProvider.cs" />
+    <Compile Include="MainApp\Settings\IWindowsExplorerIntegrationService.cs" />
+    <Compile Include="MainApp\Settings\ThemeVM.cs" />
+    <Compile Include="MainApp\Settings\WindowsExplorerIntegrationService.cs" />
+    <Compile Include="MainApp\ShowDocumentTreeViewCommand.cs" />
+    <Compile Include="MainApp\ShowDocumentTreeViewCommandLoader.cs" />
+    <Compile Include="MainApp\StartUpClass.cs" />
+    <Compile Include="MainApp\ToolWindowContentState.cs" />
+    <Compile Include="MainApp\ToolWindowGroupContext.cs" />
+    <Compile Include="MainApp\ToolWindowGroupState.cs" />
+    <Compile Include="MainApp\ToolWindowUIState.cs" />
+    <Compile Include="MainApp\UseHorizontalTabGroupsCtxMenuCommand.cs" />
+    <Compile Include="MainApp\UseVerticalTabGroupsCtxMenuCommand.cs" />
+    <Compile Include="MainApp\WindowLoader.cs" />
+    <Compile Include="Menus\ContextMenuProvider.cs" />
+    <Compile Include="Menus\EditMenu.cs" />
+    <Compile Include="Menus\FileMenu.cs" />
+    <Compile Include="Menus\HelpMenu.cs" />
+    <Compile Include="Menus\MenuItemContext.cs" />
+    <Compile Include="Menus\MenuItemGroupMD.cs" />
+    <Compile Include="Menus\MenuItemMD.cs" />
+    <Compile Include="Menus\MenuMD.cs" />
+    <Compile Include="Menus\MenuService.cs" />
+    <Compile Include="Menus\MenuWpfFocusChecker.cs" />
+    <Compile Include="Menus\ViewMenu.cs" />
+    <Compile Include="Menus\WindowMenu.cs" />
+    <Compile Include="Metadata\ModuleIdProvider.cs" />
+    <Compile Include="Microsoft\CodeAnalysis\EmbeddedAttribute.cs" />
+    <Compile Include="MVVM\InitializeDataTemplateContextMenu.cs" />
+    <Compile Include="Output\CachedWriter.cs" />
+    <Compile Include="Output\ClearAllOutputEditorCtxMenuCommand.cs" />
+    <Compile Include="Output\CopyOutputEditorCtxMenuCommand.cs" />
+    <Compile Include="Output\DefaultOutputOptions.cs" />
+    <Compile Include="Output\IOutputContent.cs" />
+    <Compile Include="Output\IOutputServiceInternal.cs" />
+    <Compile Include="Output\IOutputServiceSettings.cs" />
+    <Compile Include="Output\LogEditorCtxMenuCommand.cs" />
+    <Compile Include="Output\LogEditorCtxMenuContext.cs" />
+    <Compile Include="Output\NotPresentOutputWriter.cs" />
+    <Compile Include="Output\NullOutputTextPane.cs" />
+    <Compile Include="Output\OutputBufferVM.cs" />
+    <Compile Include="Output\OutputCommands.cs" />
+    <Compile Include="Output\OutputContent.cs" />
+    <Compile Include="Output\OutputControl.xaml.cs">
+      <DependentUpon>OutputControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Output\OutputService.cs" />
+    <Compile Include="Output\OutputServiceSettings.cs" />
+    <Compile Include="Output\OutputServiceSettingsImpl.cs" />
+    <Compile Include="Output\OutputToolWindowContent.cs" />
+    <Compile Include="Output\OutputToolWindowContentProvider.cs" />
+    <Compile Include="Output\Settings\AdvancedAppSettingsPage.cs" />
+    <Compile Include="Output\Settings\AppSettingsPageContainer.cs" />
+    <Compile Include="Output\Settings\AppSettingsPageProvider.cs" />
+    <Compile Include="Output\Settings\ContentTypeOptionDefinitionProvider.cs" />
+    <Compile Include="Output\Settings\GeneralAppSettingsPage.cs" />
+    <Compile Include="Output\Settings\IOutputWindowOptions.cs" />
+    <Compile Include="Output\Settings\IOutputWindowOptionsService.cs" />
+    <Compile Include="Output\Settings\OptionChangedEventArgs.cs" />
+    <Compile Include="Output\Settings\OutputWindowOptions.cs" />
+    <Compile Include="Output\Settings\OutputWindowOptionsService.cs" />
+    <Compile Include="Output\Settings\ScrollBarsAppSettingsPage.cs" />
+    <Compile Include="Output\Settings\TabsAppSettingsPage.cs" />
+    <Compile Include="Output\Settings\TextViewOptionsGroupNameProvider.cs" />
+    <Compile Include="Output\ShowCSharpInteractiveCommand.cs" />
+    <Compile Include="Output\ShowOutputWindowCommandLoader.cs" />
+    <Compile Include="Output\ShowTimestampsEditorOptionDefinition.cs" />
+    <Compile Include="Output\TextAppearanceCategoryDefinitions.cs" />
+    <Compile Include="Output\ThemeFontSettingsDefinitions.cs" />
+    <Compile Include="Output\TimestampDateTimeFormatEditorOptionDefinition.cs" />
+    <Compile Include="Output\ToggleShowLineNumbersOutputEditorCtxMenuCommand.cs" />
+    <Compile Include="Output\ToggleShowTimestampsOutputEditorCtxMenuCommand.cs" />
+    <Compile Include="Output\ToggleWordWrapOutputEditorCtxMenuCommand.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\dnSpy_Resources.cs" />
+    <Compile Include="Scripting\ServiceLocator.cs" />
+    <Compile Include="Search\AppCommandLineArgsHandler.cs" />
+    <Compile Include="Search\BooleanToThicknessConverter.cs" />
+    <Compile Include="Search\CaseSensitiveCtxMenuCommand.cs" />
+    <Compile Include="Search\ContentTypeDefinitions.cs" />
+    <Compile Include="Search\DecompileResourcesCtxMenuCommand.cs" />
+    <Compile Include="Search\DocumentSearcher.cs" />
+    <Compile Include="Search\DocumentSearcherProvider.cs" />
+    <Compile Include="Search\ErrorMessage.cs" />
+    <Compile Include="Search\FilterSearcher.cs" />
+    <Compile Include="Search\FilterSearcherOptions.cs" />
+    <Compile Include="Search\FrameworkFileUtils.cs" />
+    <Compile Include="Search\ISearchService.cs" />
+    <Compile Include="Search\ISearchSettings.cs" />
+    <Compile Include="Search\MatchAnyCtxMenuCommand.cs" />
+    <Compile Include="Search\MatchWholeWordsCtxMenuCommand.cs" />
+    <Compile Include="Search\MessageSearchResult.cs" />
+    <Compile Include="Search\OpenReferenceCtxMenuCommand.cs" />
+    <Compile Include="Search\OpenReferenceCtxMenuCommandBase.cs" />
+    <Compile Include="Search\OpenReferenceNewTabCtxMenuCommand.cs" />
+    <Compile Include="Search\SearchAssembliesMenuItemCommand.cs" />
+    <Compile Include="Search\SearchAssembliesToolBarButtonCommand.cs" />
+    <Compile Include="Search\SearchCommandLoader.cs" />
+    <Compile Include="Search\SearchControl.xaml.cs">
+      <DependentUpon>SearchControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Search\SearchControlVM.cs" />
+    <Compile Include="Search\SearchFrameworkAssembliesCtxMenuCommand.cs" />
+    <Compile Include="Search\SearchLocation.cs" />
+    <Compile Include="Search\SearchResult.cs" />
+    <Compile Include="Search\SearchResultContext.cs" />
+    <Compile Include="Search\SearchResult_Comparer.cs" />
+    <Compile Include="Search\SearchService.cs" />
+    <Compile Include="Search\SearchSettings.cs" />
+    <Compile Include="Search\SearchSettingsImpl.cs" />
+    <Compile Include="Search\SearchToolWindowContent.cs" />
+    <Compile Include="Search\SearchToolWindowContentProvider.cs" />
+    <Compile Include="Search\SearchType.cs" />
+    <Compile Include="Search\SearchTypeVM.cs" />
+    <Compile Include="Search\SyntaxHighlightCtxMenuCommand.cs" />
+    <Compile Include="Search\TooManyResultsException.cs" />
+    <Compile Include="Settings\AppearanceCategory\FontAndColorOptionsImpl.cs" />
+    <Compile Include="Settings\AppearanceCategory\FontAndColorOptionsProviderImpl.cs" />
+    <Compile Include="Settings\AppearanceCategory\ITextAppearanceCategory.cs" />
+    <Compile Include="Settings\AppearanceCategory\ITextAppearanceCategoryService.cs" />
+    <Compile Include="Settings\AppearanceCategory\TextAppearanceCategory.cs" />
+    <Compile Include="Settings\AppearanceCategory\TextAppearanceCategoryDefinitions.cs" />
+    <Compile Include="Settings\AppearanceCategory\TextAppearanceCategoryService.cs" />
+    <Compile Include="Settings\Dialog\AppRefreshSettings.cs" />
+    <Compile Include="Settings\Dialog\AppSettingsDlg.xaml.cs">
+      <DependentUpon>AppSettingsDlg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Settings\Dialog\AppSettingsPageVM.cs" />
+    <Compile Include="Settings\Dialog\AppSettingsSearchTextClassifier.cs" />
+    <Compile Include="Settings\Dialog\AppSettingsSearchTextClassifierProvider.cs" />
+    <Compile Include="Settings\Dialog\AppSettingsService.cs" />
+    <Compile Include="Settings\Dialog\AppSettingsTextClassifierContext.cs" />
+    <Compile Include="Settings\Dialog\AppSettingsTreeViewNodeClassifierContext.cs" />
+    <Compile Include="Settings\Dialog\AppSettingsTreeViewNodeSearchTextClassifier.cs" />
+    <Compile Include="Settings\Dialog\AppSettingsTreeViewNodeSearchTextClassifierProvider.cs" />
+    <Compile Include="Settings\Dialog\ContentConverterPresenter.cs" />
+    <Compile Include="Settings\Dialog\ContentConverterProperties.cs" />
+    <Compile Include="Settings\Dialog\ContentTypeDefinitions.cs" />
+    <Compile Include="Settings\Dialog\IContentConverter.cs" />
+    <Compile Include="Settings\Dialog\IPageUIObjectLoader.cs" />
+    <Compile Include="Settings\Dialog\PageContext.cs" />
+    <Compile Include="Settings\Dialog\SearchMatcher.cs" />
+    <Compile Include="Settings\Dialog\SettingsAppCommandLineArgsHandler.cs" />
+    <Compile Include="Settings\Dialog\ShowAppSettingsDialog.cs" />
+    <Compile Include="Settings\Dialog\ShowOptionsCommand.cs" />
+    <Compile Include="Settings\Dialog\UIHelpers.cs" />
+    <Compile Include="Settings\Fonts\DefaultFontInfo.cs" />
+    <Compile Include="Settings\Fonts\FontSettingsCreatedEventArgs.cs" />
+    <Compile Include="Settings\Fonts\FontSettingsData.cs" />
+    <Compile Include="Settings\Fonts\FontSettingsImpl.cs" />
+    <Compile Include="Settings\Fonts\ThemeFontSettingsData.cs" />
+    <Compile Include="Settings\Fonts\ThemeFontSettingsDefinitions.cs" />
+    <Compile Include="Settings\Fonts\ThemeFontSettingsImpl.cs" />
+    <Compile Include="Settings\Fonts\ThemeFontSettingsSerializer.cs" />
+    <Compile Include="Settings\Fonts\ThemeFontSettingsSerializerImpl.cs" />
+    <Compile Include="Settings\Fonts\ThemeFontSettingsServiceImpl.cs" />
+    <Compile Include="Settings\SectionAttributes.cs" />
+    <Compile Include="Settings\SettingsSection.cs" />
+    <Compile Include="Settings\SettingsSectionProvider.cs" />
+    <Compile Include="Settings\SettingsService.cs" />
+    <Compile Include="Settings\SettingsService2.cs" />
+    <Compile Include="Settings\SettingsServiceFactory.cs" />
+    <Compile Include="Settings\XmlSettingsConstants.cs" />
+    <Compile Include="Settings\XmlSettingsReader.cs" />
+    <Compile Include="Settings\XmlSettingsWriter.cs" />
+    <Compile Include="Settings\XmlUtils.cs" />
+    <Compile Include="System\Runtime\CompilerServices\NullableAttribute.cs" />
+    <Compile Include="System\Runtime\CompilerServices\NullableContextAttribute.cs" />
+    <Compile Include="System\Runtime\CompilerServices\NullablePublicOnlyAttribute.cs" />
+    <Compile Include="Tabs\TabElementZoomer.cs" />
+    <Compile Include="Tabs\TabGroup.cs" />
+    <Compile Include="Tabs\TabGroupService.cs" />
+    <Compile Include="Tabs\TabGroupState.cs" />
+    <Compile Include="Tabs\TabItemImpl.cs" />
+    <Compile Include="Tabs\TabService.cs" />
+    <Compile Include="Tabs\TabServiceProvider.cs" />
+    <Compile Include="Tabs\TabUtils.cs" />
+    <Compile Include="Text\Adornments\ToolTipProvider.cs" />
+    <Compile Include="Text\Adornments\ToolTipProviderFactory.cs" />
+    <Compile Include="Text\AvalonEdit\CharRope.cs" />
+    <Compile Include="Text\AvalonEdit\DocumentLine.cs" />
+    <Compile Include="Text\AvalonEdit\DocumentLineTree.cs" />
+    <Compile Include="Text\AvalonEdit\FunctionNode.cs" />
+    <Compile Include="Text\AvalonEdit\ImmutableStack.cs" />
+    <Compile Include="Text\AvalonEdit\ITextSource.cs" />
+    <Compile Include="Text\AvalonEdit\LineManager.cs" />
+    <Compile Include="Text\AvalonEdit\NewLineFinder.cs" />
+    <Compile Include="Text\AvalonEdit\Rope.cs" />
+    <Compile Include="Text\AvalonEdit\RopeNode.cs" />
+    <Compile Include="Text\AvalonEdit\RopeTextSource.cs" />
+    <Compile Include="Text\AvalonEdit\SimpleSegment.cs" />
+    <Compile Include="Text\AvalonEdit\StringTextSource.cs" />
+    <Compile Include="Text\AvalonEdit\TextDocument.cs" />
+    <Compile Include="Text\CachedColorsList.cs" />
+    <Compile Include="Text\CachedColorsListTagger.cs" />
+    <Compile Include="Text\CachedColorsListTaggerProvider.cs" />
+    <Compile Include="Text\Classification\CategoryClassificationFormatMap.cs" />
+    <Compile Include="Text\Classification\CategoryEditorFormatMap.cs" />
+    <Compile Include="Text\Classification\CategoryEditorFormatMapUpdater.cs" />
+    <Compile Include="Text\Classification\ClassificationFontUtils.cs" />
+    <Compile Include="Text\Classification\ClassificationFormatMapService.cs" />
+    <Compile Include="Text\Classification\ClassificationFormatMapServiceImpl.cs" />
+    <Compile Include="Text\Classification\ClassificationType.cs" />
+    <Compile Include="Text\Classification\ClassificationTypeRegistryService.cs" />
+    <Compile Include="Text\Classification\ClassifierAggregator.cs" />
+    <Compile Include="Text\Classification\ClassifierAggregatorBase.cs" />
+    <Compile Include="Text\Classification\ClassifierAggregatorService.cs" />
+    <Compile Include="Text\Classification\ClassifierTagger.cs" />
+    <Compile Include="Text\Classification\ClassifierTaggerProvider.cs" />
+    <Compile Include="Text\Classification\DefaultTextClassifier.cs" />
+    <Compile Include="Text\Classification\DefaultTextClassifierProvider.cs" />
+    <Compile Include="Text\Classification\EditorFormatDefinitionExtensions.cs" />
+    <Compile Include="Text\Classification\EditorFormatDefinitionService.cs" />
+    <Compile Include="Text\Classification\EditorFormatMapService.cs" />
+    <Compile Include="Text\Classification\EditorFormatMapServiceImpl.cs" />
+    <Compile Include="Text\Classification\IEditorFormatDefinitionService.cs" />
+    <Compile Include="Text\Classification\NullClassifier.cs" />
+    <Compile Include="Text\Classification\TextClassifierAggregator.cs" />
+    <Compile Include="Text\Classification\TextClassifierAggregatorService.cs" />
+    <Compile Include="Text\Classification\TextElementProvider.cs" />
+    <Compile Include="Text\Classification\TextViewClassificationFormatMap.cs" />
+    <Compile Include="Text\Classification\TextViewEditorFormatMap.cs" />
+    <Compile Include="Text\Classification\ThemeClassificationFormatDefinitions.cs" />
+    <Compile Include="Text\Classification\ThemeClassificationTypeService.cs" />
+    <Compile Include="Text\Classification\ViewClassificationFormatMap.cs" />
+    <Compile Include="Text\Classification\ViewClassifierAggregator.cs" />
+    <Compile Include="Text\Classification\ViewClassifierAggregatorService.cs" />
+    <Compile Include="Text\Classification\ViewEditorFormatMap.cs" />
+    <Compile Include="Text\CodeEditor\AdvancedAppSettingsPage.cs" />
+    <Compile Include="Text\CodeEditor\AppSettingsPageContainer.cs" />
+    <Compile Include="Text\CodeEditor\AppSettingsPageProvider.cs" />
+    <Compile Include="Text\CodeEditor\CodeEditorOptions.cs" />
+    <Compile Include="Text\CodeEditor\CodeEditorOptionsService.cs" />
+    <Compile Include="Text\CodeEditor\ContentTypeOptionDefinitionProvider.cs" />
+    <Compile Include="Text\CodeEditor\GeneralAppSettingsPage.cs" />
+    <Compile Include="Text\CodeEditor\ICodeEditorOptions.cs" />
+    <Compile Include="Text\CodeEditor\ICodeEditorOptionsService.cs" />
+    <Compile Include="Text\CodeEditor\LanguageAppSettingsPage.cs" />
+    <Compile Include="Text\CodeEditor\ScrollBarsAppSettingsPage.cs" />
+    <Compile Include="Text\CodeEditor\TabsAppSettingsPage.cs" />
+    <Compile Include="Text\CodeEditor\TextViewOptionsGroupNameProvider.cs" />
+    <Compile Include="Text\ColorUtils.cs" />
+    <Compile Include="Text\ContentType.cs" />
+    <Compile Include="Text\ContentTypeDefinitions.cs" />
+    <Compile Include="Text\ContentTypeExtensions.cs" />
+    <Compile Include="Text\ContentTypeRegistryService.cs" />
+    <Compile Include="Text\ContentTypeRegistryServiceExtensions.cs" />
+    <Compile Include="Text\Editor\AdornmentLayer.cs" />
+    <Compile Include="Text\Editor\AdornmentLayerCollection.cs" />
+    <Compile Include="Text\Editor\AdornmentLayerDefinitionService.cs" />
+    <Compile Include="Text\Editor\AdornmentLayerElement.cs" />
+    <Compile Include="Text\Editor\AllowBoxSelectionEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\BlockStructureLineKindEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\BlockStructureService.cs" />
+    <Compile Include="Text\Editor\BlockStructureServiceProvider.cs" />
+    <Compile Include="Text\Editor\BottomControlMarginProvider.cs" />
+    <Compile Include="Text\Editor\BottomRightCornerMargin.cs" />
+    <Compile Include="Text\Editor\BottomRightCornerMarginProvider.cs" />
+    <Compile Include="Text\Editor\BoxSelectionHelper.cs" />
+    <Compile Include="Text\Editor\BraceMatchingEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\CachedTextColorsCollectionBuilder.cs" />
+    <Compile Include="Text\Editor\CanChangeOverwriteModeEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\CanChangeUseVisibleWhitespaceEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\CanChangeWordWrapStyleEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\CodeEditor.cs" />
+    <Compile Include="Text\Editor\CodeEditorProvider.cs" />
+    <Compile Include="Text\Editor\CommandTextChangedState.cs" />
+    <Compile Include="Text\Editor\CommonGuidObjectsProvider.cs" />
+    <Compile Include="Text\Editor\CompressEmptyOrWhitespaceLinesEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\CompressNonLetterLinesEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\ContextMenuInitializer.cs" />
+    <Compile Include="Text\Editor\CopyWpfTextViewCreationListener.cs" />
+    <Compile Include="Text\Editor\CurrentLineHighlighter.cs" />
+    <Compile Include="Text\Editor\CurrentLineHighlighterElement.cs" />
+    <Compile Include="Text\Editor\CurrentLineHighlighterWpfTextViewCreationListener.cs" />
+    <Compile Include="Text\Editor\CustomLineNumberMarginImpl.cs" />
+    <Compile Include="Text\Editor\CustomLineNumberMarginProvider.cs" />
+    <Compile Include="Text\Editor\DefaultMouseProcessor.cs" />
+    <Compile Include="Text\Editor\DefaultSmartIndent.cs" />
+    <Compile Include="Text\Editor\DefaultTextEditorCommandInfoProvider.cs" />
+    <Compile Include="Text\Editor\DefaultTextViewCommandTarget.cs" />
+    <Compile Include="Text\Editor\DefaultTextViewCommandTargetFilterProvider.cs" />
+    <Compile Include="Text\Editor\DefaultTextViewMouseProcessor.cs" />
+    <Compile Include="Text\Editor\DsScrollBar.cs" />
+    <Compile Include="Text\Editor\EditorOptions.cs" />
+    <Compile Include="Text\Editor\EditorOptionsFactoryService.cs" />
+    <Compile Include="Text\Editor\EditorPositionState.cs" />
+    <Compile Include="Text\Editor\EnableColorizationEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\ForceClearTypeIfNeededEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\GetFirstGlyphTextMarkerAndSpanEventArgs.cs" />
+    <Compile Include="Text\Editor\GetGlyphTextMarkerAndSpanEventArgs.cs" />
+    <Compile Include="Text\Editor\GlyphMargin.cs" />
+    <Compile Include="Text\Editor\GlyphMarginProvider.cs" />
+    <Compile Include="Text\Editor\GlyphTextMarkerAddedEventArgs.cs" />
+    <Compile Include="Text\Editor\GlyphTextMarkerContextMenuHandlerProvider.cs" />
+    <Compile Include="Text\Editor\GlyphTextMarkerEventArgs.cs" />
+    <Compile Include="Text\Editor\GlyphTextMarkerRemovedEventArgs.cs" />
+    <Compile Include="Text\Editor\GlyphTextMarkerService.cs" />
+    <Compile Include="Text\Editor\GlyphTextMarkerServiceMouseProcessor.cs" />
+    <Compile Include="Text\Editor\GlyphTextMarkerServiceMouseProcessorProvider.cs" />
+    <Compile Include="Text\Editor\GlyphTextMarkersRemovedEventArgs.cs" />
+    <Compile Include="Text\Editor\GlyphTextViewMarkerClassificationTagger.cs" />
+    <Compile Include="Text\Editor\GlyphTextViewMarkerClassificationTaggerProvider.cs" />
+    <Compile Include="Text\Editor\GlyphTextViewMarkerGlyphFactory.cs" />
+    <Compile Include="Text\Editor\GlyphTextViewMarkerGlyphFactoryProvider.cs" />
+    <Compile Include="Text\Editor\GlyphTextViewMarkerGlyphTagger.cs" />
+    <Compile Include="Text\Editor\GlyphTextViewMarkerGlyphTaggerProvider.cs" />
+    <Compile Include="Text\Editor\GlyphTextViewMarkerGlyphTextMarkerTagger.cs" />
+    <Compile Include="Text\Editor\GlyphTextViewMarkerGlyphTextMarkerTaggerProvider.cs" />
+    <Compile Include="Text\Editor\GlyphTextViewMarkerService.cs" />
+    <Compile Include="Text\Editor\GoToCommandTargetFilter.cs" />
+    <Compile Include="Text\Editor\GoToCommandTargetFilterProvider.cs" />
+    <Compile Include="Text\Editor\HighlightRelatedKeywordsEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\HorizontalScrollBarContainerMargin.cs" />
+    <Compile Include="Text\Editor\HorizontalScrollBarContainerMarginProvider.cs" />
+    <Compile Include="Text\Editor\HorizontalScrollBarMargin.cs" />
+    <Compile Include="Text\Editor\HorizontalScrollBarMarginProvider.cs" />
+    <Compile Include="Text\Editor\IAdornmentLayerDefinitionService.cs" />
+    <Compile Include="Text\Editor\IDsWpfTextViewImpl.cs" />
+    <Compile Include="Text\Editor\IGlyphTextDotNetTokenMarkerImpl.cs" />
+    <Compile Include="Text\Editor\IGlyphTextMarkerImpl.cs" />
+    <Compile Include="Text\Editor\IGlyphTextMarkerListener.cs" />
+    <Compile Include="Text\Editor\IGlyphTextMarkerServiceImpl.cs" />
+    <Compile Include="Text\Editor\IGlyphTextMethodMarkerImpl.cs" />
+    <Compile Include="Text\Editor\IGlyphTextViewMarkerService.cs" />
+    <Compile Include="Text\Editor\IIntraTextAdornmentService.cs" />
+    <Compile Include="Text\Editor\IIntraTextAdornmentServiceProvider.cs" />
+    <Compile Include="Text\Editor\IIntraTextAdornmentServiceSpaceNegotiatingAdornmentTagger.cs" />
+    <Compile Include="Text\Editor\ILineSeparatorServiceProvider.cs" />
+    <Compile Include="Text\Editor\IncrementalSearch\IncrementalSearch.cs" />
+    <Compile Include="Text\Editor\IncrementalSearch\IncrementalSearchFactoryService.cs" />
+    <Compile Include="Text\Editor\IndentHelper.cs" />
+    <Compile Include="Text\Editor\IndentStyleEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\IntraTextAdornmentService.cs" />
+    <Compile Include="Text\Editor\IntraTextAdornmentServiceProvider.cs" />
+    <Compile Include="Text\Editor\IntraTextAdornmentServiceSpaceNegotiatingAdornmentTagger.cs" />
+    <Compile Include="Text\Editor\IntraTextAdornmentServiceSpaceNegotiatingAdornmentTaggerProv.cs" />
+    <Compile Include="Text\Editor\IReplEditor2.cs" />
+    <Compile Include="Text\Editor\ISpaceReservationStack.cs" />
+    <Compile Include="Text\Editor\ISpaceReservationStackProvider.cs" />
+    <Compile Include="Text\Editor\IWpfTextViewConnectionListenerServiceProvider.cs" />
+    <Compile Include="Text\Editor\IWpfTextViewMarginProviderCollection.cs" />
+    <Compile Include="Text\Editor\IWpfTextViewMarginProviderCollectionProvider.cs" />
+    <Compile Include="Text\Editor\KeyboardWpfTextViewCreationListener.cs" />
+    <Compile Include="Text\Editor\KeyProcessorCollection.cs" />
+    <Compile Include="Text\Editor\LeftSelectionMargin.cs" />
+    <Compile Include="Text\Editor\LeftSelectionMarginProvider.cs" />
+    <Compile Include="Text\Editor\LineCompressor.cs" />
+    <Compile Include="Text\Editor\LineCompressorProvider.cs" />
+    <Compile Include="Text\Editor\LineNumberMargin.cs" />
+    <Compile Include="Text\Editor\LineNumberMarginBase.cs" />
+    <Compile Include="Text\Editor\LineNumberMarginProvider.cs" />
+    <Compile Include="Text\Editor\LineSeparatorEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\LineSeparatorService.cs" />
+    <Compile Include="Text\Editor\LineSeparatorServiceProvider.cs" />
+    <Compile Include="Text\Editor\LineSeparatorWpfTextViewCreationListener.cs" />
+    <Compile Include="Text\Editor\LogEditor.cs" />
+    <Compile Include="Text\Editor\LogEditorProvider.cs" />
+    <Compile Include="Text\Editor\MarginContextMenuService.cs" />
+    <Compile Include="Text\Editor\MarkerHelper.cs" />
+    <Compile Include="Text\Editor\MetadataAndOrder.cs" />
+    <Compile Include="Text\Editor\MouseLocation.cs" />
+    <Compile Include="Text\Editor\MouseProcessorCollection.cs" />
+    <Compile Include="Text\Editor\MouseWpfTextViewCreationListener.cs" />
+    <Compile Include="Text\Editor\NullCommandTargetCollection.cs" />
+    <Compile Include="Text\Editor\NullRegisteredCommandElement.cs" />
+    <Compile Include="Text\Editor\Operations\TextViewUndoManager.cs" />
+    <Compile Include="Text\Editor\Operations\TextViewUndoManagerProvider.cs" />
+    <Compile Include="Text\Editor\Operations\UndoRedoCommandTargetFilter.cs" />
+    <Compile Include="Text\Editor\OptionsHelpers.cs" />
+    <Compile Include="Text\Editor\OutputTextPaneCommandInfoProvider.cs" />
+    <Compile Include="Text\Editor\OutputTextPaneCommandTargetFilter.cs" />
+    <Compile Include="Text\Editor\OutputTextPaneCommandTargetFilterProvider.cs" />
+    <Compile Include="Text\Editor\OutputTextPaneUtils.cs" />
+    <Compile Include="Text\Editor\PopupHelper.cs" />
+    <Compile Include="Text\Editor\PopupSpaceReservationAgent.cs" />
+    <Compile Include="Text\Editor\ReferenceHighlightingEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\RefreshScreenOnChangeEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\RefreshScreenOnChangeReplEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\RefreshScreenOnChangeWaitMilliSecondsEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\RefreshScreenOnChangeWaitMilliSecsReplEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\RemoveExtraTextLineVerticalPixelsEditorOptionDefinition.cs" />
+    <Compile Include="Text\Editor\ReplBufferKind.cs" />
+    <Compile Include="Text\Editor\ReplCommandInfoProvider.cs" />
+    <Compile Include="Text\Editor\ReplCommandInput.cs" />
+    <Compile Include="Text\Editor\ReplCommands.cs" />
+    <Compile Include="Text\Editor\ReplCommandTargetFilter.cs" />
+    <Compile Include="Text\Editor\ReplCommandTargetFilterProvider.cs" />
+    <Compile Include="Text\Editor\ReplCustomLineNumberMarginOwner.cs" />
+    <Compile Include="Text\Editor\ReplEditor.cs" />
+    <Compile Include="Text\Editor\ReplEditorProvider.cs" />
+    <Compile Include="Text\Editor\ReplEditorReplaceListener.cs" />
+    <Compile Include="Text\Editor\ReplEditorReplaceListenerProvider.cs" />
+    <Compile Include="Text\Editor\ReplSubBuffer.cs" />
+    <Compile Include="Text\Editor\ReplSubBufferInfo.cs" />
+    <Compile Include="Text\Editor\ResourceDictionaryUtilities.cs" />
+    <Compile Include="Text\Editor\RightControlMarginProvider.cs" />
+    <Compile Include="Text\Editor\ScrollMap.cs" />
+    <Compile Include="Text\Editor\ScrollMapFactoryService.cs" />
+    <Compile Include="Text\Editor\Search\CommandTargetFilter.cs" />
+    <Compile Include="Text\Editor\Search\CommandTargetFilterFocus.cs" />
+    <Compile Include="Text\Editor\Search\CommandTargetFilterProvider.cs" />
+    <Compile Include="Text\Editor\Search\CommandTargetFilterProviderFocus.cs" />
+    <Compile Include="Text\Editor\Search\ISearchService.cs" />
+    <Compile Include="Text\Editor\Search\ISearchServiceProvider.cs" />
+    <Compile Include="Text\Editor\Search\ISearchSettings.cs" />
+    <Compile Include="Text\Editor\Search\ITextMarkerListener.cs" />
+    <Compile Include="Text\Editor\Search\SearchControl.xaml.cs">
+      <DependentUpon>SearchControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Text\Editor\Search\SearchService.cs" />
+    <Compile Include="Text\Editor\Search\SearchServiceProvider.cs" />
+    <Compile Include="Text\Editor\Search\SearchSettings.cs" />
+    <Compile Include="Text\Editor\Search\TextMarkerTagger.cs" />
+    <Compile Include="Text\Editor\Search\TextMarkerTaggerProvider.cs" />
+    <Compile Include="Text\Editor\Search\WpfTextViewCreationListener.cs" />
+    <Compile Include="Text\Editor\SelectionUtilities.cs" />
+    <Compile Include="Text\Editor\SmartIndentationService.cs" />
+    <Compile Include="Text\Editor\SpaceReservationManager.cs" />
+    <Compile Include="Text\Editor\SpaceReservationStack.cs" />
+    <Compile Include="Text\Editor\SpaceReservationStackProvider.cs" />
+    <Compile Include="Text\Editor\SpacerMargin.cs" />
+    <Compile Include="Text\Editor\SpacerMarginProvider.cs" />
+    <Compile Include="Text\Editor\SpanAndClassificationType.cs" />
+    <Compile Include="Text\Editor\SystemTextCaret.cs" />
+    <Compile Include="Text\Editor\TextCaret.cs" />
+    <Compile Include="Text\Editor\TextCaretLayer.cs" />
+    <Compile Include="Text\Editor\TextEditorFactoryService.cs" />
+    <Compile Include="Text\Editor\TextFormattingUtilities.cs" />
+    <Compile Include="Text\Editor\TextLayer.cs" />
+    <Compile Include="Text\Editor\TextMarkerProviderFactory.cs" />
+    <Compile Include="Text\Editor\TextMarkerService.cs" />
+    <Compile Include="Text\Editor\TextMarkerServiceTaggerProvider.cs" />
+    <Compile Include="Text\Editor\TextMarkerServiceWpfTextViewCreationListener.cs" />
+    <Compile Include="Text\Editor\TextReferenceCommandInfoProvider.cs" />
+    <Compile Include="Text\Editor\TextSelection.cs" />
+    <Compile Include="Text\Editor\TextSelectionExtensions.cs" />
+    <Compile Include="Text\Editor\TextSelectionLayer.cs" />
+    <Compile Include="Text\Editor\TextSnapshotLineExtensions.cs" />
+    <Compile Include="Text\Editor\TextViewExtensions.cs" />
+    <Compile Include="Text\Editor\TextViewLineExtensions.cs" />
+    <Compile Include="Text\Editor\TextViewModel.cs" />
+    <Compile Include="Text\Editor\TextViewMouseProcessorCollection.cs" />
+    <Compile Include="Text\Editor\TextViewRoleSet.cs" />
+    <Compile Include="Text\Editor\UriClassificationTagger.cs" />
+    <Compile Include="Text\Editor\UriClassificationTaggerProvider.cs" />
+    <Compile Include="Text\Editor\UriFinder.cs" />
+    <Compile Include="Text\Editor\UriHelper.cs" />
+    <Compile Include="Text\Editor\UriMouseProcessor.cs" />
+    <Compile Include="Text\Editor\UriMouseProcessorProvider.cs" />
+    <Compile Include="Text\Editor\UriQuickInfoSource.cs" />
+    <Compile Include="Text\Editor\UriQuickInfoSourceProvider.cs" />
+    <Compile Include="Text\Editor\UriTagger.cs" />
+    <Compile Include="Text\Editor\UriTaggerProvider.cs" />
+    <Compile Include="Text\Editor\UriWpfTextViewCreationListener.cs" />
+    <Compile Include="Text\Editor\VerticalScrollBarContainerMarginProvider.cs" />
+    <Compile Include="Text\Editor\VerticalScrollBarMargin.cs" />
+    <Compile Include="Text\Editor\VerticalScrollBarMarginProvider.cs" />
+    <Compile Include="Text\Editor\ViewScroller.cs" />
+    <Compile Include="Text\Editor\WpfTextView.cs" />
+    <Compile Include="Text\Editor\WpfTextViewConnectionListenerService.cs" />
+    <Compile Include="Text\Editor\WpfTextViewConnectionListenerServiceProvider.cs" />
+    <Compile Include="Text\Editor\WpfTextViewConstants.cs" />
+    <Compile Include="Text\Editor\WpfTextViewContainerMargin.cs" />
+    <Compile Include="Text\Editor\WpfTextViewExtensions.cs" />
+    <Compile Include="Text\Editor\WpfTextViewHost.cs" />
+    <Compile Include="Text\Editor\WpfTextViewLineCollection.cs" />
+    <Compile Include="Text\Editor\WpfTextViewMarginInfo.cs" />
+    <Compile Include="Text\Editor\WpfTextViewMarginProviderCollection.cs" />
+    <Compile Include="Text\Editor\WpfTextViewMarginProviderCollectionProvider.cs" />
+    <Compile Include="Text\Editor\ZoomControlMargin.cs" />
+    <Compile Include="Text\Editor\ZoomControlMarginProvider.cs" />
+    <Compile Include="Text\Formatting\FormattedLineSource.cs" />
+    <Compile Include="Text\Formatting\FormattedTextCache.cs" />
+    <Compile Include="Text\Formatting\FormattedTextSourceFactoryService.cs" />
+    <Compile Include="Text\Formatting\HtmlBuilder.cs" />
+    <Compile Include="Text\Formatting\HtmlBuilderService.cs" />
+    <Compile Include="Text\Formatting\ILineTransformProvider.cs" />
+    <Compile Include="Text\Formatting\ILineTransformProviderService.cs" />
+    <Compile Include="Text\Formatting\ITextFormatterProvider.cs" />
+    <Compile Include="Text\Formatting\ITextParagraphPropertiesFactoryServiceSelector.cs" />
+    <Compile Include="Text\Formatting\LinePart.cs" />
+    <Compile Include="Text\Formatting\LinePartsCollection.cs" />
+    <Compile Include="Text\Formatting\LinePartsTextSource.cs" />
+    <Compile Include="Text\Formatting\LineTransformProviderService.cs" />
+    <Compile Include="Text\Formatting\PhysicalLine.cs" />
+    <Compile Include="Text\Formatting\PhysicalLineCache.cs" />
+    <Compile Include="Text\Formatting\TextAndAdornmentCollection.cs" />
+    <Compile Include="Text\Formatting\TextAndAdornmentSequencer.cs" />
+    <Compile Include="Text\Formatting\TextAndAdornmentSequencerFactoryService.cs" />
+    <Compile Include="Text\Formatting\TextFormatterProvider.cs" />
+    <Compile Include="Text\Formatting\TextFormattingRunPropertiesExtensions.cs" />
+    <Compile Include="Text\Formatting\TextLineExtensions.cs" />
+    <Compile Include="Text\Formatting\TextParagraphPropertiesFactoryServiceSelector.cs" />
+    <Compile Include="Text\Formatting\TextSequenceElement.cs" />
+    <Compile Include="Text\Formatting\WpfTextViewLine.cs" />
+    <Compile Include="Text\Groups\ITextViewOptionsGroupServiceImpl.cs" />
+    <Compile Include="Text\Groups\OptionsStorage.cs" />
+    <Compile Include="Text\Groups\TextViewGroupOption.cs" />
+    <Compile Include="Text\Groups\TextViewGroupOptionCollection.cs" />
+    <Compile Include="Text\Groups\TextViewOptionsGroup.cs" />
+    <Compile Include="Text\Groups\TextViewOptionsGroupService.cs" />
+    <Compile Include="Text\Groups\TextViewOptionsGroupServiceLoader.cs" />
+    <Compile Include="Text\MappingPoint.cs" />
+    <Compile Include="Text\MappingSpan.cs" />
+    <Compile Include="Text\MEF\IAdornmentLayersMetadata.cs" />
+    <Compile Include="Text\MEF\IClassificationFormatMetadata.cs" />
+    <Compile Include="Text\MEF\IClassificationTypeDefinitionMetadata.cs" />
+    <Compile Include="Text\MEF\IContentTypeAndTextViewRoleMetadata.cs" />
+    <Compile Include="Text\MEF\IContentTypeDefinitionMetadata.cs" />
+    <Compile Include="Text\MEF\IDeferrableContentTypeAndTextViewRoleMetadata.cs" />
+    <Compile Include="Text\MEF\IEditorFormatMetadata.cs" />
+    <Compile Include="Text\MEF\IGlyphMarginMetadata.cs" />
+    <Compile Include="Text\MEF\IGlyphMetadata.cs" />
+    <Compile Include="Text\MEF\IGlyphMouseProcessorProviderMetadata.cs" />
+    <Compile Include="Text\MEF\IGlyphTextMarkerMouseProcessorProviderMetadata.cs" />
+    <Compile Include="Text\MEF\IMarginContextMenuHandlerProviderMetadata.cs" />
+    <Compile Include="Text\MEF\INamedTaggerMetadata.cs" />
+    <Compile Include="Text\MEF\IOrderableContentTypeAndTextViewRoleMetadata.cs" />
+    <Compile Include="Text\MEF\IOrderableContentTypeMetadata.cs" />
+    <Compile Include="Text\MEF\ITaggerMetadata.cs" />
+    <Compile Include="Text\MEF\ITextViewRoleMetadata.cs" />
+    <Compile Include="Text\MEF\IViewTaggerMetadata.cs" />
+    <Compile Include="Text\MEF\IWpfTextViewMarginMetadata.cs" />
+    <Compile Include="Text\NormalizedTextChangeCollection.cs" />
+    <Compile Include="Text\OffsetAndCachedColors.cs" />
+    <Compile Include="Text\Operations\AnyTextStructureNavigator.cs" />
+    <Compile Include="Text\Operations\AnyTextStructureNavigatorProvider.cs" />
+    <Compile Include="Text\Operations\ChangeInfo.cs" />
+    <Compile Include="Text\Operations\EditorOperations.cs" />
+    <Compile Include="Text\Operations\EditorOperationsFactoryService.cs" />
+    <Compile Include="Text\Operations\EditorOptionsExtensions.cs" />
+    <Compile Include="Text\Operations\ReplEditorOperations.cs" />
+    <Compile Include="Text\Operations\TextBufferUndoManager.cs" />
+    <Compile Include="Text\Operations\TextBufferUndoManagerProvider.cs" />
+    <Compile Include="Text\Operations\TextSearchNavigator.cs" />
+    <Compile Include="Text\Operations\TextSearchNavigatorFactoryService.cs" />
+    <Compile Include="Text\Operations\TextSearchService.cs" />
+    <Compile Include="Text\Operations\TextStructureNavigator.cs" />
+    <Compile Include="Text\Operations\TextStructureNavigatorSelectorService.cs" />
+    <Compile Include="Text\Operations\TextUndoHistory.cs" />
+    <Compile Include="Text\Operations\TextUndoHistoryRegistry.cs" />
+    <Compile Include="Text\Operations\TextUndoPrimitive.cs" />
+    <Compile Include="Text\Operations\TextUndoTransaction.cs" />
+    <Compile Include="Text\Operations\WordParser.cs" />
+    <Compile Include="Text\Projection\BufferGraph.cs" />
+    <Compile Include="Text\Projection\BufferGraphFactoryService.cs" />
+    <Compile Include="Text\ProviderSelector.cs" />
+    <Compile Include="Text\Repl\AdvancedAppSettingsPage.cs" />
+    <Compile Include="Text\Repl\AppSettingsPageContainer.cs" />
+    <Compile Include="Text\Repl\AppSettingsPageProvider.cs" />
+    <Compile Include="Text\Repl\ContentTypeOptionDefinitionProvider.cs" />
+    <Compile Include="Text\Repl\GeneralAppSettingsPage.cs" />
+    <Compile Include="Text\Repl\IReplOptions.cs" />
+    <Compile Include="Text\Repl\IReplOptionsService.cs" />
+    <Compile Include="Text\Repl\LanguageAppSettingsPage.cs" />
+    <Compile Include="Text\Repl\ReplOptions.cs" />
+    <Compile Include="Text\Repl\ReplOptionsService.cs" />
+    <Compile Include="Text\Repl\ScrollBarsAppSettingsPage.cs" />
+    <Compile Include="Text\Repl\TabsAppSettingsPage.cs" />
+    <Compile Include="Text\Repl\TextViewOptionsGroupNameProvider.cs" />
+    <Compile Include="Text\Settings\AdvancedAppSettingsPageBase.cs" />
+    <Compile Include="Text\Settings\CommonEditorOptions.cs" />
+    <Compile Include="Text\Settings\GeneralAppSettingsPageBase.cs" />
+    <Compile Include="Text\Settings\ICommonEditorOptions.cs" />
+    <Compile Include="Text\Settings\ScrollBarsAppSettingsPageBase.cs" />
+    <Compile Include="Text\Settings\TabsAppSettingsPageBase.cs" />
+    <Compile Include="Text\SimpleTextImage.cs" />
+    <Compile Include="Text\Tagging\BufferTagAggregatorFactoryService.cs" />
+    <Compile Include="Text\Tagging\ITaggerFactory.cs" />
+    <Compile Include="Text\Tagging\TagAggregatorBase.cs" />
+    <Compile Include="Text\Tagging\TaggerFactory.cs" />
+    <Compile Include="Text\Tagging\TextBufferTagAggregator.cs" />
+    <Compile Include="Text\Tagging\TextViewTagAggregator.cs" />
+    <Compile Include="Text\Tagging\ViewTagAggregatorFactoryService.cs" />
+    <Compile Include="Text\Tagging\Xml\TaggerClassificationTypes.cs" />
+    <Compile Include="Text\Tagging\Xml\XamlAttributeValueClassifier.cs" />
+    <Compile Include="Text\Tagging\Xml\XamlKind.cs" />
+    <Compile Include="Text\Tagging\Xml\XamlSpan.cs" />
+    <Compile Include="Text\Tagging\Xml\XamlTagger.cs" />
+    <Compile Include="Text\Tagging\Xml\XamlTaggerClassificationTypes.cs" />
+    <Compile Include="Text\Tagging\Xml\XamlTaggerProvider.cs" />
+    <Compile Include="Text\Tagging\Xml\XmlClassifier.cs" />
+    <Compile Include="Text\Tagging\Xml\XmlKind.cs" />
+    <Compile Include="Text\Tagging\Xml\XmlSpanKind.cs" />
+    <Compile Include="Text\Tagging\Xml\XmlTagger.cs" />
+    <Compile Include="Text\Tagging\Xml\XmlTaggerBase.cs" />
+    <Compile Include="Text\Tagging\Xml\XmlTaggerClassificationTypes.cs" />
+    <Compile Include="Text\Tagging\Xml\XmlTaggerProvider.cs" />
+    <Compile Include="Text\TextBuffer.cs" />
+    <Compile Include="Text\TextBufferFactoryService.cs" />
+    <Compile Include="Text\TextChange.cs" />
+    <Compile Include="Text\TextDataModel.cs" />
+    <Compile Include="Text\TextEdit.cs" />
+    <Compile Include="Text\TextImage.cs" />
+    <Compile Include="Text\TextImageFactoryService.cs" />
+    <Compile Include="Text\TextImageUtils.cs" />
+    <Compile Include="Text\TextImageVersion.cs" />
+    <Compile Include="Text\TextSnapshot.cs" />
+    <Compile Include="Text\TextSnapshotLine.cs" />
+    <Compile Include="Text\TextVersion.cs" />
+    <Compile Include="Text\TrackingPoint.cs" />
+    <Compile Include="Text\TrackingSpan.cs" />
+    <Compile Include="Text\UnicodeUtilities.cs" />
+    <Compile Include="Text\WPF\BrushComparer.cs" />
+    <Compile Include="Themes\AppCommandLineArgsHandler.cs" />
+    <Compile Include="Themes\BrushColorInfo.cs" />
+    <Compile Include="Themes\Color.cs" />
+    <Compile Include="Themes\ColorColorInfo.cs" />
+    <Compile Include="Themes\ColorInfo.cs" />
+    <Compile Include="Themes\ColorInfos.cs" />
+    <Compile Include="Themes\DrawingBrushColorInfo.cs" />
+    <Compile Include="Themes\IThemeServiceImpl.cs" />
+    <Compile Include="Themes\LinearGradientColorInfo.cs" />
+    <Compile Include="Themes\Theme.cs" />
+    <Compile Include="Themes\ThemeColor.cs" />
+    <Compile Include="Themes\ThemeHelpers.cs" />
+    <Compile Include="Themes\ThemesConstants.cs" />
+    <Compile Include="Themes\ThemeService.cs" />
+    <Compile Include="Themes\ThemeSettings.cs" />
+    <Compile Include="Themes\ThemesMenu.cs" />
+    <Compile Include="Themes\ThemesMenuItem.cs" />
+    <Compile Include="ToolBars\ToolBarButtonMD.cs" />
+    <Compile Include="ToolBars\ToolBarButtonVM.cs" />
+    <Compile Include="ToolBars\ToolBarItemContext.cs" />
+    <Compile Include="ToolBars\ToolBarItemGroupMD.cs" />
+    <Compile Include="ToolBars\ToolBarItemMD.cs" />
+    <Compile Include="ToolBars\ToolBarObjectMD.cs" />
+    <Compile Include="ToolBars\ToolBarService.cs" />
+    <Compile Include="ToolWindows\TabContentImpl.cs" />
+    <Compile Include="ToolWindows\ToolWindowGroup.cs" />
+    <Compile Include="ToolWindows\ToolWindowGroupService.cs" />
+    <Compile Include="ToolWindows\ToolWindowService.cs" />
+    <Compile Include="ToolWindows\ToolWindowServiceProvider.cs" />
+    <Compile Include="TreeView\DsSharpTreeNode.cs" />
+    <Compile Include="TreeView\ITreeViewServiceImpl.cs" />
+    <Compile Include="TreeView\SharpTreeNodeChildrenList.cs" />
+    <Compile Include="TreeView\Text\ContentTypeDefinitions.cs" />
+    <Compile Include="TreeView\Text\TreeViewNodeTextElementProvider.cs" />
+    <Compile Include="TreeView\TreeNodeDataImpl.cs" />
+    <Compile Include="TreeView\TreeNodeImpl.cs" />
+    <Compile Include="TreeView\TreeViewImpl.cs" />
+    <Compile Include="TreeView\TreeViewService.cs" />
+    <Compile Include="UI\UIDispatcher.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="dnSpy.LicenseInfo.CREDITS.txt" />
+    <EmbeddedResource Include="Properties\dnSpy\Resources.resources" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\dnlib\dnlib.csproj">
+      <Project>{6A55D97D-28AF-4C9F-A2C3-5CA1026226C0}</Project>
+      <Name>dnlib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PresentationCore\PresentationCore.csproj">
+      <Project>{6A55D97D-28AF-4C9F-A2C3-5CA1026226C3}</Project>
+      <Name>PresentationCore</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PresentationFramework\PresentationFramework.csproj">
+      <Project>{6A55D97D-28AF-4C9F-A2C3-5CA1026226C4}</Project>
+      <Name>PresentationFramework</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\System.Linq\System.Linq.csproj">
+      <Project>{6A55D97D-28AF-4C9F-A2C3-5CA1026226C5}</Project>
+      <Name>System.Linq</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\System.Runtime\System.Runtime.csproj">
+      <Project>{6A55D97D-28AF-4C9F-A2C3-5CA1026226C9}</Project>
+      <Name>System.Runtime</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\System.Xaml\System.Xaml.csproj">
+      <Project>{6A55D97D-28AF-4C9F-A2C3-5CA1026226CA}</Project>
+      <Name>System.Xaml</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\WindowsBase\WindowsBase.csproj">
+      <Project>{6A55D97D-28AF-4C9F-A2C3-5CA1026226CB}</Project>
+      <Name>WindowsBase</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Bookmarks\ToolWindows\Bookmarks\BookmarksControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Documents\Tabs\Dialogs\ExportToProjectDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Documents\Tabs\Dialogs\OpenDocumentListDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Documents\Tabs\Dialogs\OpenFromGACDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Documents\Tabs\Dialogs\TabsDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Documents\Tabs\DocViewer\WaitAdorner.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Hex\Commands\GoToMetadataDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Hex\Commands\GoToPositionDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Hex\Commands\LocalSettingsDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Hex\Commands\SelectDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Hex\Editor\Search\SearchControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Hex\Intellisense\HexQuickInfoPresenterControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Language\Intellisense\CompletionPresenterControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Language\Intellisense\QuickInfoPresenterControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Language\Intellisense\SignatureHelpPresenterControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainApp\App.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainApp\AskDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainApp\DsLoaderControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainApp\MainWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainApp\MsgBoxDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Output\OutputControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Search\SearchControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Settings\Dialog\AppSettingsDlg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Text\Editor\Search\SearchControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\wpf.styles.templates.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\dnspy.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
