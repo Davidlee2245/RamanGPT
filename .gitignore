@@ -11,6 +11,8 @@ backend/**/__pycache__/
 venv/
 env/
 ENV/
+*venv*/
+
 
 # Build files
 dist/
